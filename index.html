@@ -212,6 +212,72 @@ select{flex:1 1 150px;font:inherit;font-size:16px;min-height:44px;padding:8px 12
 .card .row.pop .b-move:hover{background:#dfe2e7}
 .card .row.pop .b-move:disabled{opacity:.35}
 .card.mine .badge::after{content:"나";margin-left:6px;padding:0 6px;border-radius:99px;background:#1c1f24;color:#fff;font-size:11px;line-height:18px}
+/* 시즌 · 벌금 */
+.stabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.stab{min-height:34px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer}
+.stab[aria-selected=true]{background:#1c1f24;border-color:#1c1f24;color:#3dff8e}
+.wk small{font-size:10.5px;font-weight:700;opacity:.7;margin-right:4px}
+.wk.f{border:1.5px dashed var(--offline);color:var(--mute);background:transparent}
+.fbox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.fbox>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:12px;background:light-dark(#f4f5f7,#24262c);font-size:12.5px;color:var(--mute)}
+.fbox b{font-family:Jua,sans-serif;font-weight:400;font-size:20px;color:var(--ink)}
+.fbox .due{background:light-dark(#fff0ee,#3a1f1c)}.fbox .due b{color:light-dark(#b3200b,#ff8a78)}
+.wsum .fz{color:var(--mute)}
+.att tfoot td{background:light-dark(#fafafa,#1f2126);font-weight:700;border-bottom:1px solid var(--line)}
+.att tfoot td:first-child{background:light-dark(#fafafa,#1f2126)}
+.att tfoot tr.top td{border-top:2px solid var(--line)}
+.att tfoot td small,.att tbody td small{font-weight:500;color:var(--mute);font-size:11.5px}
+.att td.neg{color:light-dark(#b3200b,#ff8a78)}.att td.okc{color:light-dark(#0a6b57,#5fe0b8)}
+.att tr.fut td{opacity:.55}
+.att small.ing{color:light-dark(#8a6d00,#ffd23f)}
+.payb{display:inline-flex;gap:4px}
+.payb button{width:30px;height:30px;min-height:30px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;font-weight:700;cursor:pointer}
+.payb button[data-d="1"]{background:#1c1f24;border-color:#1c1f24;color:#3dff8e}
+.payb button:disabled{opacity:.35;cursor:default}
+/* 로그인 화면 */
+body.locked .top .meta,body.locked .tbl-btn,body.locked .findbar,body.locked main{display:none}
+body.locked .top{padding-bottom:40px}
+.gate{display:grid;place-items:start center;padding:32px 16px 80px}.gate[hidden]{display:none}
+.gbox{width:min(100%,400px);background:var(--sun);color:var(--sunink);border-radius:18px;padding:26px 24px;box-shadow:0 24px 50px -24px rgba(0,0,0,.45);--line:rgba(26,22,0,.22);--mute:rgba(26,22,0,.72);--ink:var(--sunink)}
+.gbox h2{font-size:28px;margin:0 0 4px}
+.gbox .gsub{margin:0 0 16px;font-size:14px;opacity:.8}
+.gbox .loginf{display:flex;flex-wrap:wrap;gap:10px}
+.gbox .loginf select,.gbox .loginf input,.gbox .loginf button{flex:1 1 100%;min-height:48px;font-size:16px}
+.gbox .addmsg{margin:10px 0 0}
+/* 배너 시즌 정보 */
+.sinfo .ssub{margin-top:3px;font-size:13px;font-weight:500;opacity:.8;white-space:nowrap}
+/* 시즌 고르기 */
+.spick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
+.ssel select{min-height:40px;padding:0 36px 0 14px;border-radius:10px;border:1.5px solid #1c1f24;background:#1c1f24;color:#3dff8e;font:700 15px/1 "Noto Sans KR",sans-serif;cursor:pointer;appearance:none;-webkit-appearance:none;
+background-image:linear-gradient(45deg,transparent 50%,#3dff8e 50%),linear-gradient(135deg,#3dff8e 50%,transparent 50%);background-position:calc(100% - 18px) 17px,calc(100% - 13px) 17px;background-size:5px 5px;background-repeat:no-repeat}
+.ssel select option{background:#fff;color:#1c1f24}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sspan{margin:0;font-size:14px;font-weight:700;color:var(--ink)}
+/* 카드 시즌 점 · 벌금 칩 · 벌금 표 */
+.sdots{display:flex;align-items:center;justify-content:center;gap:10px}
+.sdots .slbl{font-size:12.5px;font-weight:700;color:var(--mute);white-space:nowrap}
+.sdots ol{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.sdots li{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sdots li small{font-size:10.5px;color:var(--mute);line-height:1}
+.sdots li.now small{color:var(--ink);font-weight:700}
+.sdots .c{width:26px;height:26px;font-size:13px}
+@container (max-width:230px){.sdots{flex-direction:column;gap:4px}.sdots .c{width:24px;height:24px}}
+.c.e{border:1.5px solid var(--offline);color-scheme:inherit}
+.card.ok .sdots .c.y{background:#0b3d2c}
+.card.ok .sdots .c.e,.card.ok .sdots .c.p{border-color:rgba(11,42,31,.35);color:rgba(11,42,31,.7)}
+.fchip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap;color-scheme:light}
+.fchip.due{background:#fff0ee;color:#b3200b;border:1px solid #f2b3aa}
+.fchip.ok{background:#e3f7ef;color:#0a6b57}
+.fchip.z{background:transparent;color:var(--mute);border:1px dashed var(--offline);color-scheme:inherit}
+.card.ok .fchip.z{border-color:rgba(11,42,31,.35);color:rgba(11,42,31,.75)}
+.fh{margin:20px 0 8px;font-size:17px}.fh small{font-size:12.5px;font-weight:500;color:var(--mute);margin-left:6px}
+table.fine{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.fine th,.fine td{padding:9px 10px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+.fine thead th{background:light-dark(#f4f5f7,#24262c);font-weight:700}
+.fine tbody th,.fine tfoot th{text-align:left;font-weight:700}
+.fine tfoot th,.fine tfoot td{background:light-dark(#fafafa,#1f2126);font-weight:700;border-bottom:0}
+.fine .neg,.att .neg{color:light-dark(#b3200b,#ff8a78)}.fine .okc{color:light-dark(#0a6b57,#5fe0b8)}
+.att tfoot td small.neg{display:block;font-size:11px;font-weight:700}
 /* 기록 버튼 · 창(모달) */
 .wsum .hist-btn{font-weight:700}
 .card.ok .wsum .hist-btn{background:rgba(255,255,255,.5);border-color:transparent}.card.ok .wsum .hist-btn:hover{background:#fff}
@@ -234,7 +300,7 @@ select{flex:1 1 150px;font:inherit;font-size:16px;min-height:44px;padding:8px 12
 .hsum b{font-family:Jua,sans-serif;font-weight:400;font-size:24px;margin-left:4px}
 .hsum .yy b{color:light-dark(#0a6b57,#5fe0b8)}.hsum .nn b{color:light-dark(#b3200b,#ff8a78)}
 .mon{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--mute)}.mon:first-of-type{margin-top:0}
-.hist .weeks{justify-content:flex-start}
+.hist .weeks{display:grid;grid-template-columns:1fr 1fr;gap:6px}.hist .wk{height:34px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:12.5px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .tw{overflow:auto;border:1px solid var(--line);border-radius:12px}
@@ -261,11 +327,12 @@ table.att{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;
 <header class="band top">
   <div class="wrap">
     <button type="button" class="tbl-btn" data-act="table"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="2"/><path d="M1.5 6h13M6 6v8"/></svg>주차별 출석표</button>
-    <p class="kicker">매주 월요일 23:59 마감 · 일주일에 최소 한 장</p>
     <h1>PROPIC<span class="bar-sep">|</span>ONE WEEK 출석부</h1>
     <div class="meta">
       <div><span class="lbl">이번 주</span><strong id="range">-</strong></div>
       <div><span class="lbl">마감까지</span><strong id="left">-</strong></div>
+      <div class="sinfo"><span class="lbl" id="seasonLbl">시즌</span><strong id="season">-</strong><span class="ssub" id="seasonSub"></span></div>
+      <div class="sinfo"><span class="lbl">다음 시즌</span><strong id="nextSeason">-</strong></div>
       <div class="prog"><span class="lbl">출석</span><strong id="count">-</strong><div class="pips" id="pips" aria-hidden="true"></div></div>
     </div>
   </div>
@@ -277,21 +344,25 @@ table.att{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;
     <ul id="mlist" class="mlist"></ul>
   </div>
 </section>
+<section id="gate" class="gate" hidden>
+  <div class="gbox">
+      <div id="lock">
+        <h2>로그인</h2><p class="gsub">이름을 고르고 패스워드(PIN)를 입력해 주세요.</p>
+        <form id="loginForm" class="add loginf">
+          <select id="who" aria-label="이름 선택"><option value="">이름 선택</option></select>
+          <input id="pw" type="password" inputmode="text" autocomplete="current-password" placeholder="패스워드(PIN) 입력" aria-label="패스워드(PIN) 입력">
+          <button id="loginBtn">로그인</button>
+        </form>
+        <p id="loginMsg" class="addmsg" hidden></p>
+      </div>
+  </div>
+</section>
 <div id="notice" class="notice" hidden></div>
 <div id="modal"></div>
 <main class="band">
   <div class="wrap layout">
     <section id="board" class="board" aria-live="polite"><p class="loading">출석부를 불러오는 중…</p></section>
     <aside class="side" id="manage">
-      <div id="lock">
-        <h2>로그인</h2>
-        <form id="loginForm" class="add loginf">
-          <select id="who" aria-label="이름 선택"><option value="">이름 선택</option></select>
-          <input id="pw" type="password" inputmode="text" autocomplete="current-password" placeholder="PIN 또는 관리자 비밀번호" aria-label="PIN 또는 관리자 비밀번호">
-          <button id="loginBtn">로그인</button>
-        </form>
-        <p id="loginMsg" class="addmsg" hidden></p>
-      </div>
       <div id="meArea" hidden>
         <div class="mehead"><h2 id="meName">-</h2><button class="ghost" data-act="logout">로그아웃</button></div>
         <p class="mynote">내 카드에서 이번 주 X 게시글 링크를 넣거나 바꿀 수 있어요.</p>
@@ -321,10 +392,11 @@ table.att{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;
         <p id="pwMsg" class="msg" hidden></p>
       </div>
       <ul class="help">
-        <li>로그인하면 내 카드에 직접 링크를 넣을 수 있어요. PIN은 관리자에게 받아 주세요.</li>
-        <li>출석은 링크를 붙여넣은 시각이 아니라 X에 게시글을 올린 시각으로 판정해요. 월요일 밤에 올리고 화요일에 링크를 붙여넣어도 지난 주 출석으로 기록돼요.</li>
+        <li>내 카드에 이번 주 X 게시글 링크를 넣으면 출석이에요. PIN은 관리자에게 받아 주세요.</li>
+        <li>출석은 링크를 붙여넣은 시각이 아니라 X에 글을 올린 시각으로 판정해요. 예) 월요일 22:00(마감 전)에 글을 올리고 링크는 깜빡해서 화요일에 붙여넣어도, 마감 전에 올린 글이라 그 주 출석으로 인정돼요. 반대로 화요일 00:00 이후에 올린 글은 다음 주 출석이 돼요.</li>
         <li>새 주가 시작되면 링크는 자동으로 비워지고, 출석 횟수만 누적돼요.</li>
-        <li>카드의 ‘기록 보기’를 누르면 지금까지의 출석(✓ 게시한 날)과 결석(✕ 그 주 마감 월요일)을 모두 볼 수 있어요. 맨 위 ‘주차별 출석표’에서는 모든 멤버를 주차별로 한눈에 볼 수 있어요.</li>
+        <li>4주가 한 시즌이고, 시즌이 끝나면 2주 쉬어요. 결석 1회마다 벌금 5만원이에요.</li>
+          <li>카드의 ‘기록 보기’에서 시즌별 출석과 내 벌금·미납액을, 맨 위 ‘주차별 출석표’에서 모든 멤버의 시즌별 출석과 벌금을 한눈에 볼 수 있어요.</li>
       </ul>
     </aside>
   </div>
@@ -338,7 +410,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S=null;
 const ui={edit:{},msg:{},draft:{},busy:false,err:'',confirm:null,rename:null,pinFor:null,where:null,crename:null,cdel:null,
-  stampId:null,hist:null,table:false,addMsg:'',q:'',more:{},menu:{},loginMsg:'',pwMsg:'',myPinMsg:''};
+  stampId:null,hist:null,table:false,hs:0,ts:0,addMsg:'',q:'',more:{},menu:{},loginMsg:'',pwMsg:'',myPinMsg:''};
 
 /* ── 로그인 토큰 (이 기기 브라우저에 30일 보관) ── */
 const tok={get(){try{return localStorage.getItem(TOKEN_KEY)||''}catch(e){return ''}},
@@ -377,16 +449,46 @@ async function refresh(silent){
 }
 
 /* ── 주차 계산 (한국 시간) ── */
-const key=ms=>{const d=new Date(ms+H9);const add=(8-d.getUTCDay())%7;return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+add)).toISOString().slice(0,10)};
+/* 시즌: 시즌 1은 12/7(월) 00:00부터, 4주 출석 + 2주 휴식을 반복. 결석 1회 = 5만원 */
+const S1_FIRST='2026-12-14',S1_START=Date.UTC(2026,11,7)-9*3600e3,SEASON_WEEKS=4,BREAK_WEEKS=2,FINE=50000;
+const key=ms=>{if(ms>=S1_START&&ms<S1_START+864e5)return S1_FIRST;const d=new Date(ms+H9);const add=(8-d.getUTCDay())%7;return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+add)).toISOString().slice(0,10)};
 const endOf=k=>{const [y,m,d]=k.split('-').map(Number);return Date.UTC(y,m-1,d+1)-H9};
-const startOf=k=>endOf(k)-7*DAY;
+const startOf=k=>k===S1_FIRST?S1_START:endOf(k)-7*DAY;
+const addW=(k,n)=>key(endOf(k)-1+n*7*DAY);
 const prevKey=k=>key(startOf(k)-1);
 const WD='일월화수목금토',p2=n=>String(n).padStart(2,'0');
 const fmt=(ms,t)=>{const d=new Date(ms+H9);let s=`${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${WD[d.getUTCDay()]})`;if(t)s+=` ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`;return s};
 const short=k=>{const [,m,d]=k.split('-').map(Number);return `${m}/${d}`};
 const tweetOk=raw=>/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status(?:es)?\/\d{15,20}/i.test(String(raw).trim());
 
-const totalOf=(V,id)=>Object.keys((V.att||{})[id]||{}).length+(V.links[id]?1:0);
+/* k 주차가 어느 시즌의 몇 주차인지: {n,w} (w=1~4) / {brk:true,n:직전 시즌} / {pre:true} */
+function seasonOf(k){
+  const i=Math.round((endOf(k)-endOf(S1_FIRST))/(7*DAY));
+  if(i<0)return {pre:true,n:0};
+  const c=SEASON_WEEKS+BREAK_WEEKS,n=Math.floor(i/c)+1,w=i%c+1;
+  return w<=SEASON_WEEKS?{n,w}:{brk:true,n};
+}
+const seasonKeys=n=>Array.from({length:SEASON_WEEKS},(_,i)=>addW(S1_FIRST,(n-1)*(SEASON_WEEKS+BREAK_WEEKS)+i));
+const lastSeason=V=>Math.max(1,seasonOf(V.week).n);           /* 지금까지 시작된 마지막 시즌 */
+const won=n=>n%10000===0?`${(n/10000).toLocaleString()}만원`:`${n.toLocaleString()}원`;
+/* 한 멤버의 한 시즌 기록 */
+function seasonRec(V,m,n){
+  const att=(V.att||{})[m.id]||{},since=m.since||'';
+  const ws=seasonKeys(n).map((k,i)=>{
+    const now=k===V.week,fut=k>V.week,before=since&&k<since&&!(k in att);
+    const y=now?!!V.links[m.id]:k in att;
+    return {k,i:i+1,now,fut,na:before,y,ms:now?(V.links[m.id]||{}).ms:att[k],no:!now&&!fut&&!before&&!y};
+  });
+  const yes=ws.filter(w=>w.y).length,no=ws.filter(w=>w.no).length;
+  return {ws,yes,no,fine:no*FINE};
+}
+/* 모든 시즌을 합친 누적 */
+function totals(V,m){
+  let yes=0,no=0;for(let n=1;n<=lastSeason(V);n++){const r=seasonRec(V,m,n);yes+=r.yes;no+=r.no}
+  const fine=no*FINE,paid=m.paid||0;
+  return {yes,no,fine,paid,due:Math.max(0,fine-paid),over:Math.max(0,paid-fine)};
+}
+const totalOf=(V,id)=>{const m=V.members.find(x=>x.id===id);return m?totals(V,m).yes:0};
 function weeksOf(V,m){
   const att=(V.att||{})[m.id]||{},first=[m.since,...Object.keys(att)].filter(Boolean).sort()[0]||V.week,out=[];
   let k=V.week;for(let i=0;i<520&&k>=first;i++){out.unshift(k);k=prevKey(k)}
@@ -401,68 +503,117 @@ function wkChip(w){
   if(w.now)return `<span class="wk now" title="이번 주 진행 중">이번 주</span>`;
   return `<span class="wk n" title="${short(w.k)}(월) 마감 주 · 결석">✕ ${short(w.k)}</span>`;
 }
-function tally(V,m){const all=weeksOf(V,m);return {all,yes:all.filter(w=>w.y).length,no:all.filter(w=>!w.now&&!w.y).length}}
+function wkChip(w){
+  const md=ms=>{const d=new Date(ms+H9);return `${d.getUTCMonth()+1}/${d.getUTCDate()}`};
+  const h=`<small>${w.i}주차</small>`;
+  if(w.y){const lab=w.ms?md(w.ms):short(w.k);return `<span class="wk y" title="${w.ms?fmt(w.ms,1)+' 게시':short(w.k)+' 마감 주'} · 출석">${h}✓ ${lab}</span>`}
+  if(w.now)return `<span class="wk now" title="이번 주 진행 중 · ${short(w.k)}(월) 마감">${h}이번 주</span>`;
+  if(w.fut)return `<span class="wk f" title="${short(w.k)}(월) 마감 예정">${h}${short(w.k)} 예정</span>`;
+  if(w.na)return `<span class="wk f" title="가입 전">${h}가입 전</span>`;
+  return `<span class="wk n" title="${short(w.k)}(월) 마감 주 · 결석">${h}✕ ${short(w.k)}</span>`;
+}
+/* 카드: 이번 시즌 1~4주차를 점으로 (✓ 출석 · ✕ 결석 · … 이번 주 미제출 · 빈 칸 예정) */
+function dots(n,r){
+  const one=w=>{const st=w.y?['y','✓','출석']:w.no?['n','✕','결석']:w.now?['p','…','이번 주 아직 미제출']:w.na?['x','–','가입 전']:['e','','예정'];
+    return `<li class="${w.now?'now':''}"><span class="c ${st[0]}" title="${w.i}주차 · ${st[2]}">${st[1]}</span><small>${w.i}주</small></li>`};
+  return `<div class="sdots"><span class="slbl">시즌 ${n}</span><ol aria-label="시즌 ${n} 출석: 출석 ${r.yes}회, 결석 ${r.no}회">${r.ws.map(one).join('')}</ol></div>`;
+}
 function chips(V,m){
-  const {yes,no}=tally(V,m);
-  return `<div class="wsum"><span><b class="yy">출석 ${yes}</b> · <b class="nn">결석 ${no}</b></span><button type="button" class="hist-btn" data-act="hist" aria-haspopup="dialog">기록 보기</button></div>`;
+  const t=totals(V,m);
+  const f=!t.fine?'<span class="fchip z">벌금 없음</span>':t.due?`<span class="fchip due">벌금 미납 ${won(t.due)}</span>`:'<span class="fchip ok">벌금 완납</span>';
+  return `<div class="wsum">${f}<button type="button" class="hist-btn" data-act="hist" aria-haspopup="dialog">기록 보기</button></div>`;
 }
-/* 한 사람의 전체 기록 */
+const fmtY=ms=>{const d=new Date(ms+H9);return `${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${WD[d.getUTCDay()]})`};
+const seasonSpan=n=>{const ks=seasonKeys(n);return {from:startOf(ks[0]),to:endOf(ks[3])-60e3}};
+/* 시즌 고르기: 펼쳐서 고르는 목록 + 그 시즌 기간 */
+function seasonTabs(V,cur,act){
+  const sp=seasonSpan(cur);
+  return `<div class="spick"><label class="ssel"><span class="sr">시즌 선택</span><select data-act="${act}" aria-label="시즌 선택">${Array.from({length:lastSeason(V)},(_,i)=>lastSeason(V)-i).map(n=>`<option value="${n}" ${n===cur?'selected':''}>시즌 ${n}${n===seasonOf(V.week).n&&!seasonOf(V.week).brk?' (진행 중)':''}</option>`).join('')}</select></label>
+  <p class="sspan">${fmtY(sp.from)} ~ ${fmtY(sp.to)}</p></div>`;
+}
+const pickSeason=(V,want)=>Math.min(Math.max(1,want||lastSeason(V)),lastSeason(V));
+function fineBox(t){
+  return `<div class="fbox"><div><span>누적 벌금</span><b>${won(t.fine)}</b></div><div><span>낸 벌금</span><b>${won(t.paid)}</b></div><div class="${t.due?'due':''}"><span>미납</span><b>${won(t.due)}</b></div></div>${t.over?`<p class="sheet-f">미리 낸 금액 ${won(t.over)}이 있어요.</p>`:''}`;
+}
+/* 한 사람의 기록: 시즌별 */
 function histModal(V,m){
-  const {all,yes,no}=tally(V,m),groups=[];
-  [...all].reverse().forEach(w=>{const d=new Date((w.y&&w.ms?w.ms:endOf(w.k)-1)+H9),g=`${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월`;
-    if(!groups.length||groups[groups.length-1].g!==g)groups.push({g,ws:[]});groups[groups.length-1].ws.push(w)});
-  return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">${esc(m.name)}의 출석 기록</h2><p>${short(all[0].k)} 마감 주부터 · 날짜는 게시한 날 (결석은 그 주 마감 월요일)</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>
-  <div class="sheet-b hist"><p class="hsum"><span>누적 출석<b>${totalOf(V,m.id)}</b>회</span><span class="yy">출석<b>${yes}</b></span><span class="nn">결석<b>${no}</b></span></p>
-  ${groups.map(g=>`<p class="mon">${g.g}</p><div class="weeks">${g.ws.map(wkChip).join('')}</div>`).join('')}</div></div>`;
+  const n=pickSeason(V,ui.hs),r=seasonRec(V,m,n),t=totals(V,m),ks=seasonKeys(n);
+  return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">${esc(m.name)}의 출석 기록</h2><p>시즌마다 4주 · 결석 1회에 벌금 ${won(FINE)}</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>
+  <div class="sheet-b hist">${seasonTabs(V,n,'hs')}
+  <p class="hsum"><span class="yy">출석<b>${r.yes}</b>/${SEASON_WEEKS}</span><span class="nn">결석<b>${r.no}</b></span><span>벌금<b>${won(r.fine)}</b></span></p>
+  <div class="weeks">${r.ws.map(wkChip).join('')}</div>
+  <p class="mon">전체 시즌 합계</p>
+  <p class="hsum"><span>누적 출석<b>${t.yes}</b>회</span><span class="nn">누적 결석<b>${t.no}</b>회</span></p>
+  ${fineBox(t)}</div></div>`;
 }
-/* 모든 멤버 × 마감 주차 표 */
+/* 모든 멤버 × 시즌 주차 표 + 벌금 */
 function tableModal(V){
-  const ms=V.members;
-  if(!ms.length)return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><h2 id="mh">주차별 출석표</h2><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div><div class="sheet-b"><p>아직 멤버가 없어요.</p></div></div>`;
-  const per=ms.map(m=>{const t=tally(V,m),map={};t.all.forEach(w=>map[w.k]=w);return {m,map,first:t.all[0].k}});
-  const first=per.map(p=>p.first).sort()[0],keys=[];let k=V.week;for(let i=0;i<520&&k>=first;i++){keys.push(k);k=prevKey(k)}
-  const rows=keys.map(k=>{
-    const now=k===V.week,cells=per.map(p=>{const w=p.map[k];
-      if(!w)return '<td><span class="c x" title="가입 전">–</span></td>';
-      if(w.y)return `<td><span class="c y" title="${esc(p.m.name)} · ${w.ms?fmt(w.ms,1)+' 게시':'출석'}">✓</span></td>`;
-      if(w.now)return `<td><span class="c p" title="${esc(p.m.name)} · 아직 미제출">…</span></td>`;
-      return `<td><span class="c n" title="${esc(p.m.name)} · 결석">✕</span></td>`}).join('');
-    const tot=per.filter(p=>p.map[k]).length,ok=per.filter(p=>p.map[k]&&p.map[k].y).length;
-    return `<tr class="${now?'cur':''}"><td>${short(k)} (월)${now?' <small>진행 중</small>':''}</td>${cells}<td><span class="rate${tot&&ok===tot?' full':''}">${ok}/${tot}</span></td></tr>`}).join('');
-  return `<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">주차별 출석표</h2><p>마감(월요일 23:59) 기준 · 최근 주가 위</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>
-  <div class="sheet-b"><div class="legend"><span><i class="c y">✓</i>출석</span><span><i class="c n">✕</i>결석</span><span><i class="c p">…</i>이번 주 아직 미제출</span><span><i class="c x">–</i>가입 전</span></div>
-  <div class="tw"><table class="att"><thead><tr><th scope="col">마감일</th>${per.map(p=>`<th scope="col">${esc(p.m.name)}<small>누적 ${totalOf(V,p.m.id)}회</small></th>`).join('')}<th scope="col">출석</th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
+  const ms=V.members,A=isAdmin(),dis=ui.busy?'disabled':'';
+  const head=`<div class="sheet-h"><div style="flex:1"><h2 id="mh">주차별 출석표</h2><p>시즌별 · 마감(월요일 23:59) 기준 · 결석 1회에 ${won(FINE)}</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>`;
+  if(!ms.length)return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head}<div class="sheet-b"><p>아직 멤버가 없어요.</p></div></div>`;
+  const n=pickSeason(V,ui.ts),per=ms.map(m=>({m,r:seasonRec(V,m,n),t:totals(V,m)}));
+  const rows=seasonKeys(n).map((k,i)=>{
+    const now=k===V.week,fut=k>V.week;
+    const cells=per.map(p=>{const w=p.r.ws[i],nm=esc(p.m.name);
+      if(w.y)return `<td><span class="c y" title="${nm} · ${w.ms?fmt(w.ms,1)+' 게시':'출석'}">✓</span></td>`;
+      if(w.na)return '<td><span class="c x" title="가입 전">–</span></td>';
+      if(w.now)return `<td><span class="c p" title="${nm} · 아직 미제출">…</span></td>`;
+      if(w.fut)return '<td><span class="c x" title="예정">·</span></td>';
+      return `<td><span class="c n" title="${nm} · 결석">✕</span></td>`}).join('');
+    const app=per.filter(p=>!p.r.ws[i].na).length,ok=per.filter(p=>p.r.ws[i].y).length;
+    return `<tr class="${now?'cur':''}${fut?' fut':''}"><td>${i+1}주차 <small>${short(k)}(월)</small>${now?' <small class="ing">진행 중</small>':''}</td>${cells}<td>${fut?'':`<span class="rate${app&&ok===app?' full':''}">${ok}/${app}</span>`}</td></tr>`}).join('');
+  const sum=(f)=>per.reduce((a,p)=>a+f(p),0);
+  const foot=`<tr class="sum"><td>시즌 ${n} 결과</td>${per.map(p=>`<td>${p.r.yes}/${SEASON_WEEKS}${p.r.no?`<small class="neg">결석 ${p.r.no}</small>`:''}</td>`).join('')}<td></td></tr>`;
+  const fr=per.map(p=>{const st=p.t.due?`<span class="fchip due">미납 ${won(p.t.due)}</span>`:p.t.fine?'<span class="fchip ok">완납</span>':'<span class="fchip z">없음</span>';
+    return `<tr><th scope="row">${esc(p.m.name)}</th><td>${p.t.no}회</td><td>${p.t.fine?won(p.t.fine):'–'}</td><td>${p.t.paid?won(p.t.paid):'–'}</td><td>${st}</td>${A?`<td><span class="payb"><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="-1" aria-label="${esc(p.m.name)} 낸 금액 5만원 빼기" ${dis||!p.t.paid?'disabled':''}>−</button><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="1" aria-label="${esc(p.m.name)} 낸 금액 5만원 더하기" ${dis}>+</button></span></td>`:''}</tr>`}).join('');
+  const fineTbl=`<h3 class="fh">벌금 현황 <small>모든 시즌 합계 · 결석 1회 = ${won(FINE)}</small></h3>
+  <div class="tw"><table class="fine"><thead><tr><th scope="col">멤버</th><th scope="col">결석</th><th scope="col">내야 할 벌금</th><th scope="col">낸 금액</th><th scope="col">남은 금액</th>${A?'<th scope="col">낸 금액 기입</th>':''}</tr></thead>
+  <tbody>${fr}</tbody><tfoot><tr><th scope="row">합계</th><td>${sum(p=>p.t.no)}회</td><td>${won(sum(p=>p.t.fine))}</td><td>${won(sum(p=>p.t.paid))}</td><td>${sum(p=>p.t.due)?`<b class="neg">미납 ${won(sum(p=>p.t.due))}</b>`:'<b class="okc">모두 완납</b>'}</td>${A?'<td><small>+/− 한 번에 5만원</small></td>':''}</tr></tfoot></table></div>`;
+  return `<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="mh">${head}
+  <div class="sheet-b">${seasonTabs(V,n,'ts')}<div class="legend"><span><i class="c y">✓</i>출석</span><span><i class="c n">✕</i>결석</span><span><i class="c p">…</i>이번 주 아직 미제출</span><span><i class="c x">·</i>예정</span><span><i class="c x">–</i>가입 전</span></div>
+  <div class="tw"><table class="att"><thead><tr><th scope="col">주차</th>${per.map(p=>`<th scope="col">${esc(p.m.name)}<small>누적 ${p.t.yes}회</small></th>`).join('')}<th scope="col">합계</th></tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>
+  ${fineTbl}
+  ${A?'<p class="sheet-f">멤버가 벌금을 내면 ‘낸 금액 기입’의 + 를 눌러 5만원씩 기록해 주세요. 잘못 눌렀으면 − 로 되돌리면 돼요.</p>':''}</div></div>`;
 }
 
 let lastWeek='';
 function header(){
-  if(!S)return;
+  if(!S||S.locked||!S.me)return;
   const now=Date.now(),cur=key(now);
   if(lastWeek&&lastWeek!==cur){lastWeek=cur;refresh(true);return}
   lastWeek=cur;
-  $('#range').textContent=`${fmt(startOf(cur))} – ${fmt(endOf(cur)-60e3,1)}`;
+  $('#range').textContent=`${fmt(startOf(cur),1)} ~ ${fmt(endOf(cur)-60e3,1)}`;
+  const so=seasonOf(cur);
+  const md=ms=>{const d=new Date(ms+H9);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${WD[d.getUTCDay()]})`};
+  const nx=so.pre?1:so.n+1,nsp=seasonSpan(nx);
+  if(so.brk||so.pre){$('#seasonLbl').textContent='지금';$('#season').textContent='휴식 주간';$('#seasonSub').textContent=so.pre?'':`시즌 ${so.n} 끝 (${fmtY(seasonSpan(so.n).to).replace(/\(.\)$/,'')})`}
+  else{const sp=seasonSpan(so.n);$('#seasonLbl').textContent='진행 중인 시즌';$('#season').textContent=`시즌 ${so.n} · ${so.w}주차 / ${SEASON_WEEKS}주`;$('#seasonSub').textContent=`${fmtY(sp.from).replace(/\(.\)$/,'')} ~ ${fmtY(sp.to).replace(/\(.\)$/,'')}`}
+  $('#nextSeason').textContent=`시즌 ${nx} · ${fmtY(nsp.from)} 시작`;
   const diff=endOf(cur)-now,d=Math.floor(diff/DAY),h=Math.floor(diff%DAY/3600e3),mi=Math.floor(diff%3600e3/60e3);
   const L=$('#left');L.textContent=d?`${d}일 ${h}시간 ${mi}분`:`${h}시간 ${mi}분`;L.classList.toggle('urgent',diff<DAY);
-  const n=S.members.length,ok=S.members.filter(m=>S.links[m.id]).length;
+  const n=S.members.length,ok=so.brk||so.pre?0:S.members.filter(m=>S.links[m.id]).length;
   $('#count').textContent=n?`${ok} / ${n}명`:'멤버 없음';
   const P=$('#pips');
   if(P.childElementCount!==n||P.dataset.ok!==String(ok)){P.dataset.ok=ok;P.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<ok?'on':''}"></i>`).join('')}
 }
 
 function card(V,m,dis){
-  const A=isAdmin(),E=canEdit(m),l=V.links[m.id],ed=E&&(!l||ui.edit[m.id]),msg=ui.msg[m.id],mine=S.me&&S.me.id===m.id;
+  const so=seasonOf(V.week),off=so.brk||so.pre;
+  const A=isAdmin(),E=canEdit(m),l=off?null:V.links[m.id],ed=!off&&E&&(!l||ui.edit[m.id]),msg=ui.msg[m.id],mine=S.me&&S.me.id===m.id;
+  const sn=Math.max(1,so.n),sr=seasonRec(V,m,sn);
   const menuBtn=(A||(E&&l))?`<button type="button" class="more-btn" data-act="menu" aria-expanded="${ui.menu[m.id]?'true':'false'}" aria-label="${esc(m.name)} ${l?'링크':'멤버'} 관리">⋯</button>`:'';
   return `<article class="card ${l?'ok':''}${mine?' mine':''}" data-id="${esc(m.id)}">${l?'<span class="halo" aria-hidden="true"><i></i></span><span class="ring" aria-hidden="true"><i></i></span>':''}<div class="face">
     ${l?'<span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span>':''}
-    <div class="ctop"><span class="badge">${l?'<i></i>이번 주 출석':'미제출'}</span>${menuBtn}</div>
+    <div class="ctop"><span class="badge">${l?'<i></i>이번 주 출석':off?'휴식 주간':'미제출'}</span>${menuBtn}</div>
     <div class="who">${A&&ui.crename===m.id?`<form class="ren cren" data-id="${esc(m.id)}"><input name="n" maxlength="20" value="${esc(m.name)}" aria-label="새 이름" ${dis}><button ${dis}>저장</button><button type="button" class="ghost" data-act="rcancel">취소</button></form>`:`<h3>${esc(m.name)}</h3>`}<p class="when">${l?esc(fmt(l.ms,1))+' 게시':''}</p></div>
     ${ed?`<form class="sub${l?' re':''}" data-id="${esc(m.id)}" novalidate><input name="u" type="text" inputmode="url" autocomplete="off" placeholder="X 게시글 링크" aria-label="${esc(m.name)}의 X 게시글 링크" value="${esc(ui.draft[m.id]||'')}" ${dis}><button ${dis}>${l?'바꾸기':'제출'}</button>${l?'<button type="button" class="ghost" data-act="cancel">닫기</button>':''}</form>`
       :l?`<a class="post" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(m.name)}의 이번 주 그림 보러가기">그림 보러가기</a>`
+      :off?`<p class="waiting"><span>지금은 휴식 주간이에요</span> <span>${fmt(startOf(seasonKeys(so.pre?1:so.n+1)[0])).replace(/\(.\)$/,'')}부터 시즌 ${so.pre?1:so.n+1}</span></p>`
       :'<p class="waiting"><span>아직 이번 주</span> <span>게시글이 없어요</span></p>'}
     ${E&&l&&!ed&&ui.menu[m.id]?`<div class="row pop"><button class="b-edit" data-act="edit" ${dis}>링크 바꾸기</button><button class="b-clear" data-act="clear" ${dis}>제출 취소</button>${A?moveBtns(V,m,dis):''}</div>`:''}
     ${A&&!l&&ui.menu[m.id]?`<div class="row pop">${ui.cdel===m.id?`<p class="popq">카드를 삭제할까요?</p><button class="b-clear" data-act="del" ${dis}>정말 삭제</button><button class="b-cancel" data-act="cdcancel">취소</button>`:`<button class="b-edit" data-act="crename" ${dis}>이름 수정</button><button class="b-clear" data-act="cask" ${dis}>삭제</button>${moveBtns(V,m,dis)}`}</div>`:''}
     ${msg?`<p class="msg ${msg.bad?'bad':''}">${esc(msg.t)}</p>`:''}
-    <div class="foot"><div class="total"><span>누적 출석</span><b>${totalOf(V,m.id)}<small>회</small></b></div>${chips(V,m)}</div>
+    <div class="foot">${dots(sn,sr)}${chips(V,m)}</div>
   </div></article>`;
 }
 
@@ -477,6 +628,14 @@ function render(){
   if(ui.busy)msgs.push('저장하는 중…');
   nt.hidden=!msgs.length;nt.textContent=msgs.join(' ');
   if(!S)return;
+  /* 로그인 전: 로그인 창만 보여요 */
+  const locked=!!S.locked||!S.me;
+  document.body.classList.toggle('locked',locked);$('#gate').hidden=!locked;
+  const lm=$('#loginMsg');lm.hidden=!ui.loginMsg;lm.textContent=ui.loginMsg;
+  const sel0=$('#who'),cur0=sel0.value,opts0='<option value="">이름 선택</option>'+S.members.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')+'<option value="__admin__">관리자</option>';
+  if(sel0.dataset.v!==opts0){sel0.innerHTML=opts0;sel0.dataset.v=opts0;sel0.value=cur0}
+  $('#gate').querySelectorAll('input,select,button').forEach(el=>{el.disabled=ui.busy});
+  if(locked){$('#board').innerHTML='';$('#modal').innerHTML='';$('#modal').dataset.v='';document.body.style.overflow='';return}
   const V=S,dis=ui.busy?'disabled':'',A=isAdmin(),me=S.me;
   const qq=ui.q.trim().toLowerCase(),shown=qq?V.members.filter(m=>m.name.toLowerCase().includes(qq)):V.members;
   $('#board').innerHTML=qq&&!shown.length?`<div class="empty"><h3>검색 결과가 없어요</h3><p>‘${esc(ui.q.trim())}’ 이름의 멤버가 없어요.</p></div>`
@@ -484,11 +643,9 @@ function render(){
     :`<div class="empty"><h3>아직 멤버가 없어요</h3>${A?'<p>오른쪽에서 이름과 PIN을 넣어 멤버를 추가해 주세요.</p>':'<p>관리자가 멤버를 등록하면 출석 카드가 생겨요.</p>'}</div>`;
   $('#board').classList.toggle('admin',A);
   /* 오른쪽 패널 */
-  $('#lock').hidden=!!me;$('#meArea').hidden=!(me&&me.role==='member');$('#adminArea').hidden=!A;
+  $('#meArea').hidden=!(me&&me.role==='member');$('#adminArea').hidden=!A;
   if(me&&me.role==='member')$('#meName').textContent=me.name+' 님';
-  const sel=$('#who'),cur=sel.value,opts='<option value="">이름 선택</option>'+V.members.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')+'<option value="__admin__">관리자</option>';
-  if(sel.dataset.v!==opts){sel.innerHTML=opts;sel.dataset.v=opts;sel.value=cur}
-  [['#loginMsg','loginMsg'],['#pwMsg','pwMsg'],['#myPinMsg','myPinMsg'],['#addMsg','addMsg']].forEach(([s,k])=>{const el=$(s);el.hidden=!ui[k];el.textContent=ui[k]});
+  [['#pwMsg','pwMsg'],['#myPinMsg','myPinMsg'],['#addMsg','addMsg']].forEach(([s,k])=>{const el=$(s);el.hidden=!ui[k];el.textContent=ui[k]});
   document.querySelectorAll('#manage input,#manage select,#manage button').forEach(el=>{el.disabled=ui.busy});
   renderList(V,dis);
   const M=$('#modal'),hm=ui.hist&&V.members.find(m=>m.id===ui.hist),html=ui.table?tableModal(V):hm?histModal(V,hm):'';
@@ -572,8 +729,10 @@ document.addEventListener('click',e=>{
   else if(a==='crename'){ui.crename=id;ui.menu={};render();document.querySelector('form.cren input')?.focus()}
   else if(a==='cask'){ui.cdel=id;render()}
   else if(a==='cdcancel'){ui.cdel=null;render()}
-  else if(a==='hist'){ui.hist=id;ui.table=false;ui.menu={};render()}
-  else if(a==='table'){ui.table=true;ui.hist=null;ui.menu={};render()}
+  else if(a==='hs'||a==='ts'){}
+  else if(a==='pay'){const m=S.members.find(x=>x.id===id);if(m)act('setPaid',[tok.get(),id,Math.max(0,(m.paid||0)+FINE*Number(b.dataset.d))])}
+  else if(a==='hist'){ui.hs=0;ui.hist=id;ui.table=false;ui.menu={};render()}
+  else if(a==='table'){ui.ts=0;ui.table=true;ui.hist=null;ui.menu={};render()}
   else if(a==='mclose'||(a==='mback'&&e.target===b)){ui.hist=null;ui.table=false;render()}
   else if(a==='up'||a==='down'){act('moveMember',[tok.get(),id,a==='up'?-1:1])}
   else if(a==='ask'){ui.confirm=id;render()}
@@ -584,6 +743,7 @@ document.addEventListener('click',e=>{
   else if(a==='rcancel'||a==='pcancel'){ui.rename=null;ui.crename=null;ui.pinFor=null;render()}
   else if(a==='logout'){tok.set('');resetUi();ui.q='';$('#q').value='';ui.pwMsg=ui.myPinMsg=ui.addMsg='';refresh()}
 });
+document.addEventListener('change',e=>{const t=e.target;if(t.matches('select[data-act=hs]')){ui.hs=Number(t.value);render()}else if(t.matches('select[data-act=ts]')){ui.ts=Number(t.value);render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.hist||ui.table)){ui.hist=null;ui.table=false;render()}});
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;ui.confirm=null;ui.rename=null;ui.pinFor=null;render()});
 
