@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROPIC | ONE WEEK 출석부</title>
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,14 +14,13 @@
    PICTURE: 회색 카드가 출석하면 에메랄드로 바뀌며 도장이 찍히는 보드
    COLOUR and TYPE: 연필 노랑 띠 + 먹색 잉크 + 에메랄드 / Jua 제목, Noto Sans KR 본문
    LAYOUT: 노랑 헤더 → 왼쪽 카드 그리드, 오른쪽 세로 관리 패널 (좁으면 아래로) */
-:root{color-scheme:light dark;
---bg:light-dark(#fcfcfa,#141519);--grid:light-dark(#eceff3,#1d1f25);
---ink:light-dark(#18181b,#f1f0ea);--mute:light-dark(#5b5e66,#a3a6ad);
---card:light-dark(#ffffff,#1c1d22);--line:light-dark(#d8dae0,#33353d);
---off:light-dark(#eceef1,#23252b);--offline:light-dark(#d3d6dc,#363941);
---em:light-dark(#d4f5e6,#0e3327);--emline:light-dark(#10b981,#34d399);--emink:light-dark(#046c4e,#7ef0c0);
---sun:#ffd23f;--sunink:#1a1600;--red:light-dark(#d93a24,#ff6b55);--warn:light-dark(#a55f00,#ffb44d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;   /* 기기의 라이트/다크 설정과 상관없이 항상 같은 어두운 화면 */
+--bg:#1d2027;--grid:#23262e;
+--ink:#eceae4;--mute:#a9acb4;
+--card:#272a32;--line:#3b3f49;
+--off:#2d3038;--offline:#4a4e59;
+--em:#0e3327;--emline:#34d399;--emink:#7ef0c0;
+--sun:#ffd23f;--sunink:#1a1600;--red:#ff6b55;--warn:#ffb44d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;
 }
@@ -199,6 +199,14 @@ button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
 /* ── 웹앱 전용 추가 ── */
 select{flex:1 1 150px;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .side select{background:#fff;color:var(--sunink);border-color:rgba(26,22,0,.3)}
+/* 노란 패널·로그인 창 안의 입력칸은 항상 흰 바탕 + 진한 글씨 (어떤 기기에서도 잘 보이게) */
+.side input,.side select,.gbox input,.gbox select{background:#fff;color:#1a1600;border:1.5px solid rgba(26,22,0,.35);color-scheme:light;-webkit-text-fill-color:#1a1600;opacity:1}
+.side input::placeholder,.gbox input::placeholder{color:#6f6a55;-webkit-text-fill-color:#6f6a55;opacity:1}
+.side select option,.gbox select option{background:#fff;color:#1a1600}
+.side input:focus,.side select:focus,.gbox input:focus,.gbox select:focus{outline:3px solid #1a1600;outline-offset:1px}
+.gbox button,.side .add button{background:#1a1600;border-color:#1a1600;color:#ffd23f}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:#1a1600}
+.card input{background:#1d2027;color:var(--ink);border-color:var(--offline)}.card input::placeholder{color:#8d919a}
 .loginf select,.loginf input{flex:1 1 100%}.loginf button{flex:1 1 100%}
 .mehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .mehead h2{margin:0}
@@ -263,6 +271,10 @@ background-image:linear-gradient(45deg,transparent 50%,#3dff8e 50%),linear-gradi
 .sdots .c{width:26px;height:26px;font-size:13px}
 @container (max-width:230px){.sdots{flex-direction:column;gap:4px}.sdots .c{width:24px;height:24px}}
 .c.e{border:1.5px solid var(--offline);color-scheme:inherit}
+.c.j{background:repeating-linear-gradient(135deg,transparent 0 4px,var(--offline) 4px 5px);border:1.5px solid var(--offline);color-scheme:inherit}
+.card.ok .sdots .c.j{border-color:rgba(11,42,31,.3);background:repeating-linear-gradient(135deg,transparent 0 4px,rgba(11,42,31,.25) 4px 5px)}
+small.join{display:block;font-size:11px;font-weight:700;color:var(--warn)}
+.fine th small.join{display:block;margin-top:2px}
 .card.ok .sdots .c.y{background:#0b3d2c}
 .card.ok .sdots .c.e,.card.ok .sdots .c.p{border-color:rgba(11,42,31,.35);color:rgba(11,42,31,.7)}
 .fchip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap;color-scheme:light}
@@ -277,7 +289,7 @@ table.fine{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px
 .fine tbody th,.fine tfoot th{text-align:left;font-weight:700}
 .fine tfoot th,.fine tfoot td{background:light-dark(#fafafa,#1f2126);font-weight:700;border-bottom:0}
 .fine .neg,.att .neg{color:light-dark(#b3200b,#ff8a78)}.fine .okc{color:light-dark(#0a6b57,#5fe0b8)}
-.att tfoot td small.neg{display:block;font-size:11px;font-weight:700}
+.att tfoot td small{display:block}.att tfoot td small.neg{display:block;font-size:11px;font-weight:700}
 /* 기록 버튼 · 창(모달) */
 .wsum .hist-btn{font-weight:700}
 .card.ok .wsum .hist-btn{background:rgba(255,255,255,.5);border-color:transparent}.card.ok .wsum .hist-btn:hover{background:#fff}
@@ -469,6 +481,12 @@ function seasonOf(k){
   return w<=SEASON_WEEKS?{n,w}:{brk:true,n};
 }
 const seasonKeys=n=>Array.from({length:SEASON_WEEKS},(_,i)=>addW(S1_FIRST,(n-1)*(SEASON_WEEKS+BREAK_WEEKS)+i));
+/* 가입 시점 안내: 시즌 1이 시작된 뒤에 들어온 멤버만 "시즌 N · W주차부터" */
+function joinInfo(m){
+  if(!m.since||m.since<=S1_FIRST)return '';
+  const so=seasonOf(m.since);
+  return so.brk?`시즌 ${so.n+1}부터 참여`:`시즌 ${so.n} · ${so.w}주차부터 참여`;
+}
 const lastSeason=V=>Math.max(1,seasonOf(V.week).n);           /* 지금까지 시작된 마지막 시즌 */
 const won=n=>n%10000===0?`${(n/10000).toLocaleString()}만원`:`${n.toLocaleString()}원`;
 /* 한 멤버의 한 시즌 기록 */
@@ -479,8 +497,8 @@ function seasonRec(V,m,n){
     const y=now?!!V.links[m.id]:k in att;
     return {k,i:i+1,now,fut,na:before,y,ms:now?(V.links[m.id]||{}).ms:att[k],no:!now&&!fut&&!before&&!y};
   });
-  const yes=ws.filter(w=>w.y).length,no=ws.filter(w=>w.no).length;
-  return {ws,yes,no,fine:no*FINE};
+  const yes=ws.filter(w=>w.y).length,no=ws.filter(w=>w.no).length,app=ws.filter(w=>!w.na).length;
+  return {ws,yes,no,app,fine:no*FINE};
 }
 /* 모든 시즌을 합친 누적 */
 function totals(V,m){
@@ -514,7 +532,7 @@ function wkChip(w){
 }
 /* 카드: 이번 시즌 1~4주차를 점으로 (✓ 출석 · ✕ 결석 · … 이번 주 미제출 · 빈 칸 예정) */
 function dots(n,r){
-  const one=w=>{const st=w.y?['y','✓','출석']:w.no?['n','✕','결석']:w.now?['p','…','이번 주 아직 미제출']:w.na?['x','–','가입 전']:['e','','예정'];
+  const one=w=>{const st=w.y?['y','✓','출석']:w.no?['n','✕','결석']:w.now?['p','…','이번 주 아직 미제출']:w.na?['j','','가입 전 (출석·결석에 안 들어가요)']:['e','','예정'];
     return `<li class="${w.now?'now':''}"><span class="c ${st[0]}" title="${w.i}주차 · ${st[2]}">${st[1]}</span><small>${w.i}주</small></li>`};
   return `<div class="sdots"><span class="slbl">시즌 ${n}</span><ol aria-label="시즌 ${n} 출석: 출석 ${r.yes}회, 결석 ${r.no}회">${r.ws.map(one).join('')}</ol></div>`;
 }
@@ -540,7 +558,8 @@ function histModal(V,m){
   const n=pickSeason(V,ui.hs),r=seasonRec(V,m,n),t=totals(V,m),ks=seasonKeys(n);
   return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">${esc(m.name)}의 출석 기록</h2><p>시즌마다 4주 · 결석 1회에 벌금 ${won(FINE)}</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>
   <div class="sheet-b hist">${seasonTabs(V,n,'hs')}
-  <p class="hsum"><span class="yy">출석<b>${r.yes}</b>/${SEASON_WEEKS}</span><span class="nn">결석<b>${r.no}</b></span><span>벌금<b>${won(r.fine)}</b></span></p>
+  ${joinInfo(m)?`<p class="sheet-f">${joinInfo(m)} · 가입 전 주는 결석이나 벌금으로 치지 않아요.</p>`:''}
+  <p class="hsum"><span class="yy">출석<b>${r.yes}</b>/${r.app}</span><span class="nn">결석<b>${r.no}</b></span><span>벌금<b>${won(r.fine)}</b></span></p>
   <div class="weeks">${r.ws.map(wkChip).join('')}</div>
   <p class="mon">전체 시즌 합계</p>
   <p class="hsum"><span>누적 출석<b>${t.yes}</b>회</span><span class="nn">누적 결석<b>${t.no}</b>회</span></p>
@@ -563,15 +582,15 @@ function tableModal(V){
     const app=per.filter(p=>!p.r.ws[i].na).length,ok=per.filter(p=>p.r.ws[i].y).length;
     return `<tr class="${now?'cur':''}${fut?' fut':''}"><td>${i+1}주차 <small>${short(k)}(월)</small>${now?' <small class="ing">진행 중</small>':''}</td>${cells}<td>${fut?'':`<span class="rate${app&&ok===app?' full':''}">${ok}/${app}</span>`}</td></tr>`}).join('');
   const sum=(f)=>per.reduce((a,p)=>a+f(p),0);
-  const foot=`<tr class="sum"><td>시즌 ${n} 결과</td>${per.map(p=>`<td>${p.r.yes}/${SEASON_WEEKS}${p.r.no?`<small class="neg">결석 ${p.r.no}</small>`:''}</td>`).join('')}<td></td></tr>`;
+  const foot=`<tr class="sum"><td>시즌 ${n} 결과</td>${per.map(p=>!p.r.app?'<td><small>가입 전</small></td>':`<td>${p.r.yes}/${p.r.app}${p.r.app<SEASON_WEEKS?`<small>${SEASON_WEEKS-p.r.app}주는 가입 전</small>`:''}${p.r.no?`<small class="neg">결석 ${p.r.no}</small>`:''}</td>`).join('')}<td></td></tr>`;
   const fr=per.map(p=>{const st=p.t.due?`<span class="fchip due">미납 ${won(p.t.due)}</span>`:p.t.fine?'<span class="fchip ok">완납</span>':'<span class="fchip z">없음</span>';
-    return `<tr><th scope="row">${esc(p.m.name)}</th><td>${p.t.no}회</td><td>${p.t.fine?won(p.t.fine):'–'}</td><td>${p.t.paid?won(p.t.paid):'–'}</td><td>${st}</td>${A?`<td><span class="payb"><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="-1" aria-label="${esc(p.m.name)} 낸 금액 5만원 빼기" ${dis||!p.t.paid?'disabled':''}>−</button><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="1" aria-label="${esc(p.m.name)} 낸 금액 5만원 더하기" ${dis}>+</button></span></td>`:''}</tr>`}).join('');
+    return `<tr><th scope="row">${esc(p.m.name)}${joinInfo(p.m)?`<small class="join">${joinInfo(p.m)} · 그 전 주는 벌금 없음</small>`:''}</th><td>${p.t.no}회</td><td>${p.t.fine?won(p.t.fine):'–'}</td><td>${p.t.paid?won(p.t.paid):'–'}</td><td>${st}</td>${A?`<td><span class="payb"><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="-1" aria-label="${esc(p.m.name)} 낸 금액 5만원 빼기" ${dis||!p.t.paid?'disabled':''}>−</button><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="1" aria-label="${esc(p.m.name)} 낸 금액 5만원 더하기" ${dis}>+</button></span></td>`:''}</tr>`}).join('');
   const fineTbl=`<h3 class="fh">벌금 현황 <small>모든 시즌 합계 · 결석 1회 = ${won(FINE)}</small></h3>
   <div class="tw"><table class="fine"><thead><tr><th scope="col">멤버</th><th scope="col">결석</th><th scope="col">내야 할 벌금</th><th scope="col">낸 금액</th><th scope="col">남은 금액</th>${A?'<th scope="col">낸 금액 기입</th>':''}</tr></thead>
   <tbody>${fr}</tbody><tfoot><tr><th scope="row">합계</th><td>${sum(p=>p.t.no)}회</td><td>${won(sum(p=>p.t.fine))}</td><td>${won(sum(p=>p.t.paid))}</td><td>${sum(p=>p.t.due)?`<b class="neg">미납 ${won(sum(p=>p.t.due))}</b>`:'<b class="okc">모두 완납</b>'}</td>${A?'<td><small>+/− 한 번에 5만원</small></td>':''}</tr></tfoot></table></div>`;
   return `<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="mh">${head}
-  <div class="sheet-b">${seasonTabs(V,n,'ts')}<div class="legend"><span><i class="c y">✓</i>출석</span><span><i class="c n">✕</i>결석</span><span><i class="c p">…</i>이번 주 아직 미제출</span><span><i class="c x">·</i>예정</span><span><i class="c x">–</i>가입 전</span></div>
-  <div class="tw"><table class="att"><thead><tr><th scope="col">주차</th>${per.map(p=>`<th scope="col">${esc(p.m.name)}<small>누적 ${p.t.yes}회</small></th>`).join('')}<th scope="col">합계</th></tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>
+  <div class="sheet-b">${seasonTabs(V,n,'ts')}<div class="legend"><span><i class="c y">✓</i>출석</span><span><i class="c n">✕</i>결석</span><span><i class="c p">…</i>이번 주 아직 미제출</span><span><i class="c x">·</i>예정</span><span><i class="c x">–</i>가입 전 (결석·벌금 아님)</span></div>
+  <div class="tw"><table class="att"><thead><tr><th scope="col">주차</th>${per.map(p=>`<th scope="col">${esc(p.m.name)}<small>누적 ${p.t.yes}회</small>${joinInfo(p.m)?`<small class="join">${joinInfo(p.m)}</small>`:''}</th>`).join('')}<th scope="col">합계</th></tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>
   ${fineTbl}
   ${A?'<p class="sheet-f">멤버가 벌금을 내면 ‘낸 금액 기입’의 + 를 눌러 5만원씩 기록해 주세요. 잘못 눌렀으면 − 로 되돌리면 돼요.</p>':''}</div></div>`;
 }
