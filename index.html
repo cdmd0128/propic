@@ -73,17 +73,16 @@ animation:flow 9s linear infinite}
 .card.ok .post,.card.ok .post:hover{background:#1c1f24;color:#3dff8e;-webkit-backdrop-filter:none;backdrop-filter:none}
 .card.ok .post{box-shadow:0 1px 2px rgba(10,50,35,.16),0 4px 8px -2px rgba(10,50,35,.2),0 14px 22px -10px rgba(10,50,35,.45)}
 .card.ok .b-edit{background:rgba(255,255,255,.85);color:#0b3d2c}.card.ok .b-clear{background:#0b3d2c;color:#fff}
-/* 출석 카드: 테두리를 따라 천천히 도는 빛 */
-@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
-@keyframes spin{to{--ang:360deg}}
+/* 출석 카드: 테두리를 따라 천천히 도는 빛 (아이폰 사파리·크롬에서도 돌도록 회전(transform) 방식) */
 .board{position:relative;z-index:0}
-.card.ok .face{border-color:transparent}
-.card.ok::before,.card.ok::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
-background:conic-gradient(from var(--ang),transparent 0deg,#00ff91 26deg,#eafff5 40deg,#fff 44deg,#00ff91 58deg,transparent 100deg,transparent 180deg,#00ff91 206deg,#eafff5 220deg,#fff 224deg,#00ff91 238deg,transparent 280deg);
-animation:spin 14s linear infinite}
-.card.ok::before{padding:2px;background:conic-gradient(from var(--ang),transparent 0deg,#00ff91 26deg,#eafff5 40deg,#fff 44deg,#00ff91 58deg,transparent 100deg,transparent 180deg,#00ff91 206deg,#eafff5 220deg,#fff 224deg,#00ff91 238deg,transparent 280deg),linear-gradient(rgba(0,255,145,.45),rgba(0,255,145,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.card.ok::after{z-index:-1;inset:-4px;filter:blur(14px) saturate(1.4);opacity:.9;animation:spin 14s linear infinite,breathe 3s ease-in-out infinite alternate}
-.card.ok{filter:drop-shadow(0 0 6px rgba(0,255,145,.45))}
+.card.ok{isolation:isolate}
+.card.ok .face{border-color:transparent;isolation:isolate;-webkit-backdrop-filter:none;backdrop-filter:none;
+box-shadow:0 0 14px rgba(0,255,145,.45),0 18px 34px -18px rgba(30,140,95,.8),inset 0 1px 0 rgba(255,255,255,.45)}
+.ring,.halo{position:absolute;inset:-1px;border-radius:21px;pointer-events:none;overflow:hidden;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.ring{z-index:1;padding:2px;background:rgba(0,255,145,.45);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.halo{z-index:-1;inset:-4px;border-radius:24px;filter:blur(12px) saturate(1.4);-webkit-filter:blur(12px) saturate(1.4);animation:breathe 3s ease-in-out infinite alternate}
+.ring i,.halo i{position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1/1;transform:translate(-50%,-50%);background:conic-gradient(transparent 0deg,#00ff91 26deg,#eafff5 40deg,#fff 44deg,#00ff91 58deg,transparent 100deg,transparent 180deg,#00ff91 206deg,#eafff5 220deg,#fff 224deg,#00ff91 238deg,transparent 280deg);animation:rot 14s linear infinite;will-change:transform}
+@keyframes rot{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes breathe{from{opacity:.65}to{opacity:1}}
 @keyframes sheen{0%,62%{background-position:160% 0,0 0}100%{background-position:-60% 0,0 0}}
 .spark{position:absolute;width:12px;height:12px;pointer-events:none;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
@@ -95,7 +94,7 @@ filter:drop-shadow(0 0 3px #00ff91) drop-shadow(0 0 6px rgba(0,255,145,.8));opac
 .spark.s5{bottom:-7px;right:-7px;width:16px;height:16px;animation-delay:1.25s;z-index:2}
 .spark.s6{top:-6px;right:28%;width:11px;height:11px;animation-delay:.9s;z-index:2}
 @keyframes twinkle{0%,70%,100%{opacity:0;transform:scale(.3) rotate(0deg)}80%{opacity:.95;transform:scale(1) rotate(45deg)}90%{opacity:.4;transform:scale(.7) rotate(70deg)}}
-@media(prefers-reduced-motion:reduce){.card.ok,.card.ok .face,.card.ok::before,.card.ok::after{animation:none}.spark{display:none}}
+@media(prefers-reduced-motion:reduce){.card.ok,.card.ok .face,.ring i,.halo i,.halo{animation:none}.spark{display:none}}
 .ctop{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:30px}
 .badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:99px;font-size:12px;font-weight:700;border:1.5px dashed var(--offline);color:var(--mute);white-space:nowrap}
 .card.ok .badge{border:0;background:light-dark(rgba(255,120,200,.14),rgba(255,154,230,.16));color:light-dark(#7a1450,#ffb3e6)}
@@ -453,7 +452,7 @@ function header(){
 function card(V,m,dis){
   const A=isAdmin(),E=canEdit(m),l=V.links[m.id],ed=E&&(!l||ui.edit[m.id]),msg=ui.msg[m.id],mine=S.me&&S.me.id===m.id;
   const menuBtn=(A||(E&&l))?`<button type="button" class="more-btn" data-act="menu" aria-expanded="${ui.menu[m.id]?'true':'false'}" aria-label="${esc(m.name)} ${l?'링크':'멤버'} 관리">⋯</button>`:'';
-  return `<article class="card ${l?'ok':''}${mine?' mine':''}" data-id="${esc(m.id)}"><div class="face">
+  return `<article class="card ${l?'ok':''}${mine?' mine':''}" data-id="${esc(m.id)}">${l?'<span class="halo" aria-hidden="true"><i></i></span><span class="ring" aria-hidden="true"><i></i></span>':''}<div class="face">
     ${l?'<span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span>':''}
     <div class="ctop"><span class="badge">${l?'<i></i>이번 주 출석':'미제출'}</span>${menuBtn}</div>
     <div class="who">${A&&ui.crename===m.id?`<form class="ren cren" data-id="${esc(m.id)}"><input name="n" maxlength="20" value="${esc(m.name)}" aria-label="새 이름" ${dis}><button ${dis}>저장</button><button type="button" class="ghost" data-act="rcancel">취소</button></form>`:`<h3>${esc(m.name)}</h3>`}<p class="when">${l?esc(fmt(l.ms,1))+' 게시':''}</p></div>
