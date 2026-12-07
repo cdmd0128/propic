@@ -710,7 +710,7 @@ table.att thead th:last-child,table.att td.res{width:88px}
 /* 삭제된 카드 (관리자 전용) */
 .card.gone .face{background:linear-gradient(160deg,#3b2226,#2c1a1d)!important;border:1px solid #6e3a40!important;color:#f1d6d8;--ink:#f1d6d8;--mute:#c59ca0;--offline:#7a4a50;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .card.gone .badge{background:#b84a55;color:#fff;border-color:#b84a55}
-.card.gone .who h3{opacity:.75;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(241,214,216,.5)}
+.card.gone .who h3{opacity:.85}
 .card.gone .sn{opacity:.5;pointer-events:none}
 .card.gone .more-btn{background:#5a2c33!important;border-color:#c56a74!important}
 .goneinfo{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 10px;border-radius:14px;border:1.5px dashed #8a4a52;background:rgba(184,74,85,.1);text-align:center}
@@ -724,6 +724,10 @@ table.att thead th:last-child,table.att td.res{width:88px}
 .danger-box{background:rgba(184,74,85,.14)!important;border-color:#b84a55!important}
 .danger-box .rules{margin:8px 0}
 #purgeName{width:100%;margin-top:10px}
+
+/* v17 */
+.card .row.pop .b-purge{background:#4a1f25;color:#ffb3ba;border:1.5px solid #b84a55}.card .row.pop .b-purge:hover{background:#5c262d}
+.goneinfo .gwhy{font-style:normal;font-size:11px;font-weight:700;color:#ffb3ba;padding:1px 8px;border-radius:99px;background:rgba(184,74,85,.25);margin-top:2px}
 </style>
 </head>
 <body>
@@ -1163,7 +1167,7 @@ function menuPop(V,m,dis,o){
   if(E&&o.canRes)b.push(`<button class="b-res" data-act="dreserve" ${dis}>게시 예약</button>`);
   if(E)b.push(`<button class="b-edit" data-act="dsns" ${dis}>SNS 링크 관리</button>`);
   if(E)b.push(isRest(m)?`<button class="b-rest" data-act="drest" ${dis}>복귀 예정 변경</button>`:`<button class="b-rest" data-act="drest" ${dis}>휴식하기</button>`);
-  if(A)b.push(`<button class="b-edit" data-act="crename" ${dis}>이름 수정</button>`,`<button class="b-clear" data-act="cask" ${dis}>삭제</button>`,moveBtns(V,m,dis));
+  if(A)b.push(`<button class="b-edit" data-act="crename" ${dis}>이름 수정</button>`,`<button class="b-clear" data-act="cask" ${dis}>삭제</button>`,`<button class="b-purge" data-act="askpurge" ${dis}>영구 삭제</button>`,moveBtns(V,m,dis));
   return b.length?`<div class="row pop">${b.join('')}</div>`:'';
 }
 /* 제출한 링크 버튼 (링크 수만큼, 오른쪽에 사이트 아이콘) */
@@ -1181,7 +1185,7 @@ function goneCard(V,m,dis){
   return `<article class="card gone" data-id="${esc(m.id)}"><div class="face">
     <div class="ctop"><span class="badge">삭제됨</span><button type="button" class="more-btn" data-act="menu" aria-expanded="${open?'true':'false'}" aria-label="${esc(m.name)} 카드 메뉴" title="카드 메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="18.5" cy="12" r="2.1"/></svg><span>메뉴</span></button></div>
     <div class="who"><h3>${esc(m.name)}</h3>${snsBtns(m)}<p class="when"></p></div>
-    <div class="cbody"><div class="goneinfo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>삭제된 카드</b><small>${m.gone?`${seasonLabel(m.gone)}에 삭제`:''}</small><small>다른 멤버에게는 보이지 않으며, 로그인할 수 없습니다.</small></div></div>
+    <div class="cbody"><div class="goneinfo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>삭제된 카드</b><small>${m.gone?`${seasonLabel(m.gone)}에 삭제`:''}</small>${m.why?`<em class="gwhy">사유: ${esc(m.why)}</em>`:''}<small>다른 멤버에게는 보이지 않으며, 로그인할 수 없습니다.</small></div></div>
     ${pop}
     <div class="foot">${dots(sn,sr)}${chips(V,m)}</div>
   </div></article>`;
@@ -1243,8 +1247,8 @@ function render(){
   /* 순서: (내 카드) → 참여 중 → 휴식 중 → 삭제된 카드(관리자만) */
   const myId=me&&me.role==='member'?me.id:'',GM=A?V.members.filter(isGone):[];
   const LM=liveMembers(V),qq=ui.q.trim().toLowerCase();
-  let LMs=[...LM.filter(m=>m.id===myId),...LM.filter(m=>m.id!==myId&&!isRest(m)),...LM.filter(m=>m.id!==myId&&isRest(m)),...GM];
-  if(A&&ui.goneOnly)LMs=GM;
+  let LMs=[...LM.filter(m=>m.id===myId),...LM.filter(m=>m.id!==myId&&!isRest(m)),...LM.filter(m=>m.id!==myId&&isRest(m))];
+  if(A&&ui.goneOnly)LMs=GM;  /* 삭제된 카드는 체크했을 때만, 그것만 표시 */
   const shown=qq?LMs.filter(m=>m.name.toLowerCase().includes(qq)):LMs;
   $('#goneChk').hidden=!A;$('#goneOnly').checked=!!(A&&ui.goneOnly);
   $('#board').innerHTML=qq&&!shown.length?`<div class="empty"><h3>검색 결과가 없습니다</h3><p>‘${esc(ui.q.trim())}’ 이름의 멤버가 없습니다.</p></div>`
