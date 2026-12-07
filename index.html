@@ -1171,6 +1171,62 @@ body.modal-open .fab,body.modal-open .sfab,body.modal-open .sfloat{display:none!
 @media (max-width:600px) and (pointer:coarse){.who{height:84px!important;padding-top:2px!important}}
 .thslot{flex:none}
 @media (max-width:600px) and (pointer:coarse){.dchips{flex-direction:column;align-items:center;gap:3px}.dc{font-size:10px;padding:1px 7px}}
+
+/* ===== v27: 관리자 여러 장 선택 ===== */
+.selbtn{min-height:36px;padding:0 14px;border-radius:99px;border:1.5px solid #8f7cf0;background:transparent;color:#cbbfff;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer}
+.selbtn.on{background:#8f7cf0;color:#fff}
+.card{position:relative}
+.selov{position:absolute;inset:0;z-index:30;width:100%;height:100%;padding:0;margin:0;border:0;border-radius:20px;background:rgba(10,8,20,.18);cursor:pointer;min-height:0}
+.selov:hover{background:rgba(143,124,240,.12)}
+.selov i{position:absolute;top:12px;left:12px;width:30px;height:30px;border-radius:50%;border:2.5px solid #fff;background:rgba(0,0,0,.35);display:grid;place-items:center;color:#fff;font:900 17px/1 sans-serif;font-style:normal}
+.card.picked .selov{background:rgba(143,124,240,.16);box-shadow:inset 0 0 0 4px #8f7cf0}
+.card.picked .selov i{background:#8f7cf0;border-color:#8f7cf0}
+body.selmode .card .face{pointer-events:none}
+.bulkbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:calc(100vw - 24px);padding:10px 14px;border-radius:18px;background:#1f1836;border:1.5px solid #8f7cf0;box-shadow:0 18px 40px -12px rgba(0,0,0,.8);color:#efeaff}
+.bulkbar[hidden]{display:none}
+.bulkbar .bcount{font-size:14px;margin-right:4px}
+.bulkbar .bsep{width:1px;height:24px;background:rgba(196,184,255,.3)}
+.bulkbar button{min-height:36px;padding:0 13px;border-radius:99px;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer;background:#c4b8ff;color:#1b1433;border:0}
+.bulkbar button.ghost{background:transparent;color:#d4caff;border:1.5px solid rgba(196,184,255,.5)}
+.bulkbar button.danger{background:#d63a2a;color:#fff}
+.bulkbar button:disabled{opacity:.45;cursor:not-allowed}
+body.selmode .fab,body.selmode .sfab{display:none!important}
+.bnames{list-style:none;margin:10px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto}
+.bnames li{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.07);font-size:13px}
+.bnames small{opacity:.7}
+@media (max-width:600px) and (pointer:coarse){.bulkbar{left:8px;right:8px;transform:none;max-width:none;bottom:calc(10px + env(safe-area-inset-bottom))}.bulkbar .bsep{display:none}}
+
+/* ===== v27: 배너 색 · 버튼 분리 ===== */
+.top{--sun:#c9b6ff;--sunink:#f4f0ff;background:linear-gradient(125deg,#2e1a78 0%,#4a26b0 45%,#6b3fe0 100%)!important;color:#f4f0ff}
+.top h1,.top .lbl,.top strong,.top .ssub,.top .dlbl,.top .trange strong,.top .tleft strong{color:#f4f0ff}
+.top .lbl,.top .ssub,.top .dlbl{color:rgba(240,234,255,.78)!important}
+.top .sinfo.snext{border-color:rgba(230,220,255,.45)!important;background:rgba(255,255,255,.05)}
+.top .dday{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.top h1 .bar-sep{opacity:.45}
+.dring svg circle{stroke:rgba(255,255,255,.55);stroke-width:.7}
+.dring svg .dt{fill:#0d0820}
+.dring .dn,.dring .dn b,.dring .dn small{color:#fff}
+.dc{background:rgba(12,6,32,.55)}
+.qico{color:#4a3a86}
+.brow{display:flex;gap:8px;width:100%}
+.brow .tbl-btn{flex:1 1 0;min-width:0;width:auto!important}
+.tbl-btn.fin{color:#ff9d8f;border-color:#ff9d8f;box-shadow:0 0 0 3px rgba(255,157,143,.12),0 8px 18px -8px rgba(0,0,0,.7)}
+.tbl-btn.fin:hover{box-shadow:0 0 0 4px rgba(255,157,143,.22),0 10px 22px -8px rgba(0,0,0,.7)}
+@media (hover:hover) and (pointer:fine){
+  .btncol{width:340px}
+  .btncol .topbtns{width:100%}
+  .btncol .tbl-btn{width:100%!important}
+  .brow .tbl-btn{width:auto!important;padding:0 12px!important}
+  body.acct-top #manage.side{background:rgba(14,8,36,.72)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(220,208,255,.25)}
+}
+@media (min-width:601px) and (pointer:coarse){.btncol{width:340px}.btncol .tbl-btn{width:100%!important}.brow .tbl-btn{width:auto!important}}
+@media (hover:hover) and (pointer:fine){
+  body.acct-top .findbar .wrap{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important}
+  body.acct-top .findbar .qwrap{flex:1 1 100%!important}
+  body.acct-top .findbar .gonechk,body.acct-top .findbar .selbtn{flex:1 1 0;min-height:32px;height:32px;margin:0!important;font-size:12.5px;justify-content:center}
+  body.acct-top .findbar .gonechk[hidden],body.acct-top .findbar .selbtn[hidden]{display:none}
+  body.acct-top .findbar .selbtn{border-color:#c9b6ff;color:#efeaff}
+}
 </style>
 </head>
 <body>
@@ -1178,13 +1234,13 @@ body.modal-open .fab,body.modal-open .sfab,body.modal-open .sfloat{display:none!
 <header class="band top">
   <div class="wrap">
 
-    <div class="titlerow"><h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK 출석부</span></h1><div class="prog"><div class="donut" id="donut"></div><span class="lbl dlbl" id="dlblTxt">참여 중</span><span class="dchips" id="dchips"></span></div></div>
+    <div class="titlerow"><h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK</span></h1><div class="prog"><div class="donut" id="donut"></div><span class="lbl dlbl" id="dlblTxt">참여 중</span><span class="dchips" id="dchips"></span></div></div>
     <div class="meta">
       <div class="tblock"><div class="trange"><span class="lbl">이번 주</span><strong id="range">-</strong></div><div class="tleft"><span class="lbl">마감까지</span><strong id="left">-</strong></div></div>
       <div class="sinfo scur"><span class="lbl"><i class="live" aria-hidden="true"></i><span id="seasonLbl">진행 중인 시즌</span></span><strong id="season">-</strong><span class="ssub" id="seasonSub"></span></div>
       <div class="sinfo snext"><span class="lbl">다음 시즌 <b class="dday" id="nextD"></b></span><strong id="nextSeason">-</strong><span class="ssub" id="nextSub"></span></div>
       <div class="btncol"><div class="topbtns">
-    <button type="button" class="tbl-btn" data-act="table"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="2"/><path d="M1.5 6h13M6 6v8"/></svg><span>출석표 / 벌금 기록 및 현황</span><b class="chev" aria-hidden="true">›</b></button>
+    <div class="brow"><button type="button" class="tbl-btn" data-act="table" data-sec="att"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="2"/><path d="M1.5 6h13M6 6v8"/></svg><span>출석표</span><b class="chev" aria-hidden="true">›</b></button><button type="button" class="tbl-btn fin" data-act="table" data-sec="fine"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M5.3 5.5l1.4 5 1.3-3.5 1.3 3.5 1.4-5M4.8 8h6.4"/></svg><span>벌금 기록·현황</span><b class="chev" aria-hidden="true">›</b></button></div>
     <button type="button" class="tbl-btn thm" data-act="theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/><circle cx="8" cy="10.5" r="1.6" fill="currentColor" stroke="none"/></svg><span>테마 캘린더</span><b class="chev" aria-hidden="true">›</b></button>
     <button type="button" class="tbl-btn hlp" data-act="help"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4"/><circle cx="8" cy="11.6" r=".9" fill="currentColor" stroke="none"/></svg><span>도움말 · 사용법과 규칙</span><b class="chev" aria-hidden="true">›</b></button>
     </div></div>
@@ -1195,7 +1251,7 @@ body.modal-open .fab,body.modal-open .sfab,body.modal-open .sfloat{display:none!
   <div class="wrap">
     <h3>멤버 찾기</h3>
     <div class="qwrap"><svg class="qico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="이름으로 검색" aria-label="멤버 이름 검색"></div>
-    <label class="gonechk" id="goneChk" hidden><input type="checkbox" id="goneOnly"><span>삭제된 카드만 보기</span></label>
+    <label class="gonechk" id="goneChk" hidden><input type="checkbox" id="goneOnly"><span>삭제된 카드만 보기</span></label><button type="button" class="selbtn" id="selBtn" data-act="selmode" hidden>☑ 여러 장 선택</button>
     <ul id="mlist" class="mlist"></ul>
   </div>
 </section>
@@ -1214,7 +1270,7 @@ body.modal-open .fab,body.modal-open .sfab,body.modal-open .sfloat{display:none!
   </div>
 </section>
 <div id="notice" class="notice" hidden></div>
-<div id="loader" class="loader" hidden><div class="lbox"><i class="spin" aria-hidden="true"></i><span id="loaderTxt" role="status">저장하는 중…</span></div></div><div id="float"></div><div id="modal"></div>
+<div class="bulkbar" id="bulkbar" hidden></div><div id="loader" class="loader" hidden><div class="lbox"><i class="spin" aria-hidden="true"></i><span id="loaderTxt" role="status">저장하는 중…</span></div></div><div id="float"></div><div id="modal"></div>
 <main class="band">
   <div class="wrap layout">
     <section id="board" class="board" aria-live="polite"><p class="loading">출석부를 불러오는 중…</p></section>
@@ -1294,7 +1350,7 @@ function call(fn,...args){
     google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(new Error(String(e&&e.message||e).replace(/^Error:\s*/,''))))[fn](...args);
   });
 }
-const BUSY={login:'로그인하는 중…',submitLink:'링크를 제출하는 중…',clearLink:'링크를 지우는 중…',reservePost:'게시 예약을 저장하는 중…',fulfillReserve:'예약 링크를 제출하는 중…',cancelReserve:'게시 예약을 취소하는 중…',setRest:'휴식을 저장하는 중…',endRest:'복귀를 저장하는 중…',addTheme:'테마를 제안하는 중…',toggleTheme:'테마 참여를 저장하는 중…',deleteTheme:'테마를 삭제하는 중…',deleteMember:'카드를 삭제하는 중…',purgeMember:'영구 삭제하는 중…',restoreMember:'카드를 복구하는 중…',addMember:'멤버를 추가하는 중…',setPaid:'납부 기록을 저장하는 중…',addExpense:'사용 내역을 저장하는 중…',deleteExpense:'사용 내역을 지우는 중…'};
+const BUSY={login:'로그인하는 중…',submitLink:'링크를 제출하는 중…',clearLink:'링크를 지우는 중…',reservePost:'게시 예약을 저장하는 중…',fulfillReserve:'예약 링크를 제출하는 중…',cancelReserve:'게시 예약을 취소하는 중…',setRest:'휴식을 저장하는 중…',endRest:'복귀를 저장하는 중…',addTheme:'테마를 제안하는 중…',toggleTheme:'테마 참여를 저장하는 중…',deleteTheme:'테마를 삭제하는 중…',deleteMember:'카드를 삭제하는 중…',purgeMember:'영구 삭제하는 중…',bulkMembers:'선택한 카드를 처리하는 중…',restoreMember:'카드를 복구하는 중…',addMember:'멤버를 추가하는 중…',setPaid:'납부 기록을 저장하는 중…',addExpense:'사용 내역을 저장하는 중…',deleteExpense:'사용 내역을 지우는 중…'};
 async function act(fn,args,after){
   if(ui.busy)return;
   ui.busy=true;ui.busyMsg=BUSY[fn]||'저장하는 중…';ui.err='';render();
@@ -1525,7 +1581,8 @@ function dlgModal(V){
 /* 모든 멤버 × 시즌 주차 표 + 벌금 */
 function tableModal(V){
   const A=isAdmin(),ms=V.members.filter(m=>!isGone(m)||(A&&(totals(V,m).yes||totals(V,m).fine||totals(V,m).paid))),dis=ui.busy?'disabled':'';
-  const head=`<div class="sheet-h"><div style="flex:1"><h2 id="mh">출석표 / 벌금 기록 및 현황</h2></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>`;
+  const FIN=ui.table==='fine';
+  const head=`<div class="sheet-h"><div style="flex:1"><h2 id="mh">${FIN?'벌금 기록 및 현황':'출석표'}</h2></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>`;
   if(!ms.length)return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head}<div class="sheet-b"><p>아직 멤버가 없습니다.</p></div></div>`;
   const n=pickSeason(V,ui.ts),per=ms.map(m=>({m,r:seasonRec(V,m,n),t:totals(V,m)}));
   const ks=seasonKeys(n);
@@ -1573,10 +1630,10 @@ function tableModal(V){
     ${exps.length?`<ul class="exps">${exps.map(e=>`<li><span class="ed">${esc(e.ymd.slice(2).replace(/-/g,'.'))}</span><span class="em">${esc(e.memo)}</span><b>−${e.amount.toLocaleString()}원</b>${A?`<button type="button" class="ghost" data-act="delexp" data-eid="${esc(e.eid)}" ${dis} aria-label="${esc(e.memo)} 삭제">삭제</button>`:''}</li>`).join('')}</ul>`:'<p class="rnote">아직 사용 내역이 없습니다.</p>'}
     ${A?`<form class="expf"><input name="d" type="date" value="${ymdKst(Date.now())}" aria-label="사용 날짜" ${dis}><input name="a" type="number" min="100" step="100" inputmode="numeric" placeholder="금액(원)" aria-label="사용 금액(100원 단위)" ${dis}><input name="m" maxlength="60" placeholder="사용 내용" aria-label="사용 내용" ${dis}><button ${dis}>기록</button></form>${ui.expMsg?`<p class="msg ${ui.expMsg.bad?'bad':''}">${esc(ui.expMsg.t)}</p>`:''}`:''}
   </section>`;
+  if(FIN)return `<div class="sheet wide finesheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head}<div class="sheet-b">${fineTbl}</div></div>`;
   return `<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="mh">${head}
   <div class="sheet-b"><section class="secA"><h3 class="sech"><span class="sdot"></span>출석표</h3>${seasonTabs(V,n,'ts')}<div class="legend"><span>${ico('y','출석')}출석</span><span>${ico('n','결석')}결석</span><span>${ico('p','미제출')}이번 주 미제출</span><span>${ico('rv','게시 예약')}게시 예약</span><span>${ico('rs','휴식')}휴식</span><span>${ico('e','예정')}예정</span><span>${ico('x','가입 전·삭제 후')}가입 전·삭제 후</span><span class="lnote">휴식·가입 전·삭제 후는 결석이나 벌금으로 집계하지 않습니다.</span></div>
   <div class="tw"><table class="att"><thead>${thead}</thead><tbody>${rows}</tbody></table></div></section>
-  ${fineTbl}
 </div></div>`;
 }
 
@@ -1653,6 +1710,29 @@ function thSearchHtml(V,q){
   const li=t=>{const [,m,d]=t.week.split('-').map(Number);return `<li class="${t.week<V.week?'past':''}"><button type="button" data-act="thday" data-w="${t.week}"><span class="sw">${seasonLabel(t.week)} · ${m}/${d}</span><b>${esc(t.title)}</b></button></li>`};
   return ms.map(m=>{const by=T.filter(t=>t.by===m.id),jn=T.filter(t=>t.members.includes(m.id));
     return `<div class="thmem"><h4>${esc(m.name)}</h4><div class="thcols"><div><h5>제안한 테마 <em>${by.length}</em></h5>${by.length?`<ul>${by.map(li).join('')}</ul>`:'<p class="rnote">없음</p>'}</div><div><h5>참여 중인 테마 <em>${jn.length}</em></h5>${jn.length?`<ul>${jn.map(li).join('')}</ul>`:'<p class="rnote">없음</p>'}</div></div></div>`}).join('');
+}
+/* 관리자: 여러 카드 선택 후 한 번에 처리 */
+const BULK_NM={rest:'휴식으로 전환',back:'복귀시키기',delete:'카드 삭제',purge:'영구 삭제',restore:'활동으로 되살리기'};
+function bulkUi(shown){
+  const bar=$('#bulkbar'),A=isAdmin();
+  document.body.classList.toggle('selmode',!!(A&&ui.sel));
+  if(!A||!ui.sel){bar.hidden=true;bar.innerHTML='';return}
+  const ids=new Set(shown.map(m=>m.id));[...ui.sel].forEach(id=>{if(!S.members.some(m=>m.id===id))ui.sel.delete(id)});
+  document.querySelectorAll('#board .card[data-id]').forEach(c=>{const on=ui.sel.has(c.dataset.id);c.classList.toggle('picked',on);
+    c.insertAdjacentHTML('beforeend',`<button type="button" class="selov" data-act="selcard" aria-pressed="${on}" aria-label="${esc(c.querySelector('h3')?.textContent||'')} 카드 선택"><i aria-hidden="true">${on?'✓':''}</i></button>`)});
+  const n=ui.sel.size,dis=n&&!ui.busy?'':'disabled',all=shown.length&&shown.every(m=>ui.sel.has(m.id));
+  const acts=ui.goneOnly?['restore','purge']:['rest','back','delete','purge'];
+  bar.innerHTML=`<b class="bcount">${n}장 선택됨</b><button type="button" class="ghost" data-act="selall">${all?'전체 해제':'보이는 카드 전체 선택'}</button><span class="bsep"></span>${acts.map(k=>`<button type="button" class="${k==='purge'||k==='delete'?'danger':''}" data-act="bulkask" data-k="${k}" ${dis}>${BULK_NM[k]}</button>`).join('')}<button type="button" class="ghost" data-act="selmode">끝내기</button>`;
+  bar.hidden=false;
+}
+function bulkModal(V){
+  const k=ui.bulk,ms=[...ui.sel].map(id=>V.members.find(m=>m.id===id)).filter(Boolean),dis=ui.busy?'disabled':'';
+  const msg=ui.dmsg?`<p class="msg ${ui.dmsg.bad?'bad':''}">${esc(ui.dmsg.t)}</p>`:'';
+  const names=`<ul class="bnames">${ms.map(m=>`<li>${esc(m.name)}${isGone(m)?' <small>(삭제됨)</small>':isRest(m)?' <small>(휴식 중)</small>':''}</li>`).join('')}</ul>`;
+  const note={rest:'선택한 카드를 휴식 상태로 바꿉니다(복귀 예정: 미정). 이미 휴식 중인 카드는 건너뜁니다.',back:'휴식 중인 카드를 지금 복귀시킵니다. 휴식 중이 아닌 카드는 건너뜁니다.',delete:'선택한 카드를 삭제합니다. 출석·벌금 기록은 출석표·벌금 현황에 남고, 나중에 되살릴 수 있습니다.',restore:'삭제된 카드를 활동 상태로 되살립니다. 삭제돼 있던 기간은 휴식으로 처리되어 결석·벌금이 붙지 않습니다.',purge:'<b>⚠ 되돌릴 수 없습니다.</b> 선택한 멤버의 모든 기록(멤버 정보·출석·제출·휴식·예약·가입 신청 응답)을 지웁니다. 벌금 기록은 회비 정산을 위해 ‘영구 삭제 멤버 벌금’ 탭에 이름과 함께 남고, 남은 미납분은 면제로 처리됩니다.'}[k];
+  return `<div class="sheet small" role="alertdialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">${BULK_NM[k]} · ${ms.length}장</h2></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div><div class="sheet-b"><div class="warnbox${k==='purge'||k==='delete'?' danger-box':''}">${note}</div>${names}
+    ${k==='purge'?`<p>계속하려면 아래에 <b>영구 삭제</b>를 정확히 입력해 주세요.</p><input id="bulkConfirm" type="text" autocomplete="off" placeholder="영구 삭제" aria-label="확인 문구 입력" ${dis}>`:''}${msg}
+    <div class="dbtns"><button type="button" class="${k==='purge'||k==='delete'?'danger':''}" data-act="bulkdo" ${dis}>${BULK_NM[k]}</button><button type="button" class="ghost" data-act="mclose">취소</button></div></div></div>`;
 }
 function helpModal(){
   return `<div class="sheet hlpsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">도움말</h2><p>출석부 사용법과 규칙</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div><div class="sheet-b"><ul class="help hlpl">${$('#helpList').innerHTML}</ul></div></div>`;
@@ -1770,13 +1850,13 @@ function render(){
   let LMs=[...LM.filter(m=>m.id===myId),...LM.filter(m=>m.id!==myId&&att_(m)),...LM.filter(m=>m.id!==myId&&!isRest(m)&&!att_(m)),...LM.filter(m=>m.id!==myId&&isRest(m))];
   if(A&&ui.goneOnly)LMs=GM;  /* 삭제된 카드는 체크했을 때만, 그것만 표시 */
   const shown=qq?LMs.filter(m=>m.name.toLowerCase().includes(qq)):LMs;
-  $('#goneChk').hidden=!A;$('#goneOnly').checked=!!(A&&ui.goneOnly);
+  $('#goneChk').hidden=!A;$('#goneOnly').checked=!!(A&&ui.goneOnly);if(!A)ui.sel=null;$('#selBtn').hidden=!A;$('#selBtn').classList.toggle('on',!!ui.sel);$('#selBtn').textContent=ui.sel?'✕ 선택 끝내기':'☑ 여러 장 선택';
   const BD=$('#board'),keepX=BD.scrollLeft;
   $('#board').innerHTML=qq&&!shown.length?`<div class="empty"><h3>검색 결과가 없습니다</h3><p>‘${esc(ui.q.trim())}’ 이름의 멤버가 없습니다.</p></div>`
     :A&&ui.goneOnly&&!GM.length?'<div class="empty"><h3>삭제된 카드가 없습니다</h3></div>'
     :LMs.length?shown.map(m=>isGone(m)?goneCard(V,m,dis):card(V,m,dis)).join('')
     :`<div class="empty"><h3>아직 멤버가 없습니다</h3>${A?'<p>오른쪽에서 이름과 패스워드를 넣어 멤버를 추가해 주세요.</p>':'<p>관리자가 멤버를 등록하면 출석 카드가 표시됩니다.</p>'}</div>`;
-  $('#board').classList.toggle('admin',A);BD.scrollLeft=keepX;carSync();if(!BD.style.zoom||!BD.dataset.fit){fitCards();if(BD.querySelector('.card'))BD.dataset.fit=1}
+  $('#board').classList.toggle('admin',A);bulkUi(shown);BD.scrollLeft=keepX;carSync();if(!BD.style.zoom||!BD.dataset.fit){fitCards();if(BD.querySelector('.card'))BD.dataset.fit=1}
   /* 오른쪽 패널 */
   $('#meArea').hidden=!(me&&me.role==='member');$('#adminArea').hidden=!A;
   if(me&&me.role==='member')$('#meName').textContent=me.name+' 님';
@@ -1785,9 +1865,9 @@ function render(){
   renderList(V,dis);
   const hm=ui.hist&&V.members.find(m=>m.id===ui.hist),mt=ui.myth&&V.members.find(m=>m.id===ui.myth);
   let html,fhtml='';
-  if(isPC()){fhtml=ui.theme?themeModal(V):ui.table?tableModal(V):'';html=mt?myThemesModal(V,mt):hm?histModal(V,hm):ui.dlg?dlgModal(V):ui.help?helpModal():''}
-  else html=ui.theme?themeModal(V):mt?myThemesModal(V,mt):ui.table?tableModal(V):hm?histModal(V,hm):ui.dlg?dlgModal(V):ui.help?helpModal():'';
-  {const F=$('#float');if(F.dataset.v!==fhtml){const y=F.querySelector('.sheet-b')?.scrollTop||0,same=!!F.dataset.v&&!!fhtml&&F.dataset.k===(ui.theme?'theme':'table');F.dataset.v=fhtml;F.dataset.k=ui.theme?'theme':'table';F.innerHTML=fhtml?`<div class="fwin">${fhtml}</div>`:'';if(same&&F.querySelector('.sheet-b'))F.querySelector('.sheet-b').scrollTop=y}}
+  if(isPC()){fhtml=ui.theme?themeModal(V):ui.table?tableModal(V):'';html=ui.bulk?bulkModal(V):mt?myThemesModal(V,mt):hm?histModal(V,hm):ui.dlg?dlgModal(V):ui.help?helpModal():''}
+  else html=ui.bulk?bulkModal(V):ui.theme?themeModal(V):mt?myThemesModal(V,mt):ui.table?tableModal(V):hm?histModal(V,hm):ui.dlg?dlgModal(V):ui.help?helpModal():'';
+  {const F=$('#float');if(F.dataset.v!==fhtml){const y=F.querySelector('.sheet-b')?.scrollTop||0,same=!!F.dataset.v&&!!fhtml&&F.dataset.k===(ui.theme?'theme':String(ui.table));F.dataset.v=fhtml;F.dataset.k=ui.theme?'theme':String(ui.table);F.innerHTML=fhtml?`<div class="fwin">${fhtml}</div>`:'';if(same&&F.querySelector('.sheet-b'))F.querySelector('.sheet-b').scrollTop=y}}
   const M=$('#modal');
   if(M.dataset.v!==html){const y=M.querySelector('.sheet-b')?.scrollTop||0,same=!!M.dataset.v&&!!html;M.dataset.v=html;M.innerHTML=html?`<div class="modal" data-act="mback">${html}</div>`:'';
     if(same&&M.querySelector('.sheet-b'))M.querySelector('.sheet-b').scrollTop=y;else if(html)M.querySelector('.x')?.focus()}
@@ -1887,6 +1967,14 @@ document.addEventListener('click',e=>{
   if(Object.values(ui.menu).some(Boolean)&&!e.target.closest('.pop,.more-btn')){ui.menu={};ui.cdel=null;render()}
   if(!b)return;
   const id=b.closest('[data-id]')?.dataset.id||(ui.dlg&&ui.dlg.id),a=b.dataset.act;
+  if(a==='selmode'){ui.sel=ui.sel?null:new Set();ui.menu={};render();return}
+  else if(a==='selcard'){if(!ui.sel)return;ui.sel.has(id)?ui.sel.delete(id):ui.sel.add(id);render();return}
+  else if(a==='selall'){const vis=[...document.querySelectorAll('#board .card[data-id]')].map(c=>c.dataset.id);const all=vis.length&&vis.every(x=>ui.sel.has(x));vis.forEach(x=>all?ui.sel.delete(x):ui.sel.add(x));render();return}
+  else if(a==='bulkask'){ui.bulk=b.dataset.k;ui.dmsg=null;render();setTimeout(()=>$('#bulkConfirm')?.focus(),50);return}
+  else if(a==='bulkdo'){const k=ui.bulk,v=$('#bulkConfirm')?.value||'';
+    const list=[...ui.sel].map(mid=>{const pm=S.members.find(x=>x.id===mid);if(!pm)return null;if(k!=='purge')return {id:mid};const t=totals(S,pm),ssn=[];for(let n=1;n<=lastSeason(S);n++){const f=seasonRec(S,pm,n).fine;if(f)ssn.push(`시즌 ${n}: ${f}원`)}return {id:mid,no:t.no,fine:t.fine,seasons:ssn.join(', ')}}).filter(Boolean);
+    const done=r=>{ui.bulk=null;ui.sel=new Set();ui.err=r.msg||''};done.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};
+    act('bulkMembers',[tok.get(),k,list,v],done);return}
   if(a==='edit'){ui.edit[id]=true;ui.menu={};delete ui.msg[id];render();document.querySelector(`form.sub[data-id="${id}"] input`)?.focus()}
   else if(a==='cancel'){ui.edit[id]=false;delete ui.draft[id];render()}
   else if(a==='clear'){ui.menu={};delete ui.msg[id];act('clearLink',[tok.get(),id])}
@@ -1916,7 +2004,7 @@ document.addEventListener('click',e=>{
   else if(a==='thdel'){const done=r=>{ui.thDel=null;ui.thMsg=null};done.fail=e=>{ui.thMsg={t:e.message,bad:1};ui.err=''};act('deleteTheme',[tok.get(),b.dataset.tid],done)}
   else if(a==='help'){ui.help=true;render()}
   else if(a==='acct'){$('#manage').classList.toggle('open');b.setAttribute('aria-expanded',String($('#manage').classList.contains('open')));return}
-  else if(a==='table'){ui.ts=0;ui.table=true;ui.theme=false;ui.thDel=null;ui.hist=null;ui.menu={};render()}
+  else if(a==='table'){ui.ts=0;ui.table=b.dataset.sec==='fine'?'fine':'att';ui.theme=false;ui.thDel=null;ui.hist=null;ui.menu={};render()}
   else if(a==='mclose'||(a==='mback'&&e.target===b&&downEl===b)){closeTop(isPC()&&!!b.closest('#float'));render()}
   else if(a==='dreserve'||a==='dres'||a==='drest'||a==='dsns'||a==='dlinks'){ui.menu={};ui.dmsg=null;ui.restSel=null;ui.dlg={t:{dreserve:'reserve',dres:'res',drest:'rest',dsns:'sns',dlinks:'links'}[a],id};render()}
   else if(a==='askback'){ui.menu={};ui.dmsg=null;ui.dlg={t:'confirm',id,title:'복귀 확인',ok:'복귀하기',html:`정말 복귀하시겠습니까?<br><b>${seasonLabel(S.week)}</b>부터 출석이 다시 집계되며, 마감까지 제출하지 않으면 결석(벌금 ${won(FINE)})으로 처리됩니다.`,fn:'endRest',args:[id]};render()}
@@ -1942,11 +2030,11 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='goneOnly'){ui
 function isPC(){return matchMedia('(hover:hover) and (pointer:fine)').matches}
 function closeTop(fl){
   const closeFloat=()=>{ui.theme=false;ui.thDel=null;ui.table=false};
-  const closeModal=()=>{ui.myth=null;ui.hist=null;ui.dlg=null;ui.dmsg=null;ui.restSel=null;ui.help=false};
+  const closeModal=()=>{ui.myth=null;ui.hist=null;ui.dlg=null;ui.dmsg=null;ui.restSel=null;ui.help=false;ui.bulk=null};
   if(!isPC()){closeFloat();closeModal();return}
-  if(fl)closeFloat();else if(ui.myth||ui.hist||ui.dlg||ui.help)closeModal();else closeFloat();
+  if(fl)closeFloat();else if(ui.myth||ui.hist||ui.dlg||ui.help||ui.bulk)closeModal();else closeFloat();
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.hist||ui.table||ui.dlg||ui.theme||ui.myth||ui.help)){closeTop(false);render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.hist||ui.table||ui.dlg||ui.theme||ui.myth||ui.help||ui.bulk)){closeTop(false);render()}});
 /* 휴대폰: 넘겨보기(캐러셀) / 세로 목록 */
 ui.view='car';
 function applyView(){const car=ui.view!=='list';document.body.classList.toggle('view-car',car);document.querySelectorAll('#viewTg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===(car?'car':'list'))));carSync()}
@@ -1961,7 +2049,7 @@ const sheetRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>{es.for
 function sizeSheets(){
   if(!isPC())return;
   document.querySelectorAll('#float .sheet.wide').forEach(el=>{
-    const k=el.classList.contains('thsheet')?'theme':'table';el.dataset.sz=k;el.classList.add('rsz');
+    const k=el.classList.contains('thsheet')?'theme':el.classList.contains('finesheet')?'fine':'table';el.dataset.sz=k;el.classList.add('rsz');
     const vw=innerWidth,vh=innerHeight,d=SZ[k]||{};
     const w=Math.min(vw-24,Math.max(600,d.w||Math.round(Math.min(1500,vw*.86)))),h=Math.min(vh-24,Math.max(420,d.h||Math.round(vh*.86)));
     el.style.width=w+'px';el.style.height=h+'px';
@@ -2034,5 +2122,3 @@ setInterval(()=>{
 </script>
 </body>
 </html>
-
-<!-- build v26.1 -->
