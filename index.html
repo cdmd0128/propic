@@ -773,7 +773,7 @@ button.cd.mon.past{opacity:.5}
 .thask{font-size:12.5px;color:#ffb3ba}
 .thf{display:flex;gap:6px}.thf input{flex:1;min-width:0}
 /* 카드의 테마 줄: 모든 카드에 같은 높이로 자리 확보 */
-.card{--ch:556px}
+.card{--ch:560px}
 @media (max-width:600px) and (pointer:coarse){.card{--ch:434px}}
 @media (max-width:359px) and (pointer:coarse){.card{--ch:436px}}
 .thslot{flex:none;height:26px;display:flex;justify-content:center;min-width:0}
@@ -786,23 +786,97 @@ button.cd.mon.past{opacity:.5}
 .card.ok .thline{background:rgba(11,42,31,.12);border-color:rgba(11,42,31,.4);color:#0b2a1f}.card.ok .thline svg{color:#b0306f}
 .card.ok .thline.now{background:#b0306f;color:#fff;border-color:#b0306f}.card.ok .thline.now svg{color:#fff}
 @media (max-width:600px) and (pointer:coarse){.thline .tlf{display:none}.thline .tls{display:inline}.cd em{font-size:9.5px;word-break:keep-all}.thslot{height:24px}.thline{height:24px;padding:0 8px;font-size:10.5px}.cd{min-height:48px;padding:4px}.cd em{font-size:10px}.thf{flex-direction:column}}
+
+/* ===== v21 ===== */
+.prow{display:flex;align-items:center;gap:14px}
+.tbl-btn{min-height:40px!important;height:40px}
+.tbl-btn .chev{margin-left:auto}
+/* 테마 캘린더: 슬레이트 + 하늘색 */
+.tbl-btn.thm{color:#8fd3ff;border-color:#8fd3ff;box-shadow:0 0 0 3px rgba(143,211,255,.12),0 8px 18px -8px rgba(0,0,0,.7)}
+.tbl-btn.thm:hover{box-shadow:0 0 0 4px rgba(143,211,255,.22),0 10px 22px -8px rgba(0,0,0,.7)}
+.thm-h{background:linear-gradient(135deg,#1f2a37,#263649)!important;color:#eaf6ff!important;border-bottom:1px solid rgba(143,211,255,.35)}
+.thm-h h2{color:#eaf6ff}.thm-h p{color:#a9c4d9!important;opacity:1!important}
+.thm-h .x{background:rgba(143,211,255,.14)!important;color:#eaf6ff!important}
+.dchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.dchip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;border:1.5px solid rgba(143,211,255,.28);background:#232a33;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:0;transition:background .15s,border-color .15s}
+.dchip:hover{background:#2a3340;border-color:rgba(143,211,255,.55)}
+.dchip small{font-size:11px;color:#9fb3c4}
+.dchip b{font-size:17px;line-height:1.2}.dchip b i{font-style:normal;font-size:11px;font-weight:500;color:#9fb3c4;margin-left:2px}
+.dchip em{font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-top:3px;background:#8fd3ff;color:#0f2333}
+.dchip em.none{background:transparent;color:#6f7f8c;font-weight:500;padding:1px 0}
+.dchip.mine em{background:#3dff8e;color:#0b2a1f}
+.dchip.sel{border-color:#8fd3ff;background:#1f3446;box-shadow:0 0 0 3px rgba(143,211,255,.2)}
+.dchip.past{opacity:.6}
+.thpanel{border-color:rgba(143,211,255,.35)!important;background:rgba(143,211,255,.05)!important}
+.thh{color:#cfe9ff!important}
+.thlist li{align-items:flex-start}
+.thlist li.on{border-color:#3dff8e}
+.ttl{font-size:16px;line-height:1.35;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.tmeta{margin:6px 0 0;display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+.tmeta div{display:flex;gap:8px}.tmeta dt{flex:none;min-width:58px;color:#8fd3ff;font-weight:700}.tmeta dd{margin:0;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.tdet{margin-top:6px}
+.tdet summary{cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#8fd3ff;padding:4px 10px;border-radius:99px;border:1px solid rgba(143,211,255,.45);list-style:none}
+.tdet summary::-webkit-details-marker{display:none}
+.tdet summary::after{content:"▾";transition:transform .2s}.tdet[open] summary::after{transform:rotate(180deg)}
+.tdet[open] summary{background:rgba(143,211,255,.12)}
+.tdet p{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.2);font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.thjoin{background:#8fd3ff!important;color:#0f2333!important}
+.thf{display:grid!important;grid-template-columns:1fr auto;gap:6px}
+.thf textarea{grid-column:1/-1;grid-row:2;resize:vertical;min-height:70px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#1d2027;color:var(--ink);font:inherit;font-size:14px}
+.thf button{grid-column:2;grid-row:1}
+.thline{border-color:rgba(143,211,255,.55)!important;background:rgba(143,211,255,.12)!important;color:#cfe9ff!important}
+.thline svg{color:#8fd3ff!important}.thline b{margin-left:2px}
+.thline{min-height:0!important;line-height:1!important}
+.thline.now{background:#8fd3ff!important;color:#0f2333!important}.thline.now svg{color:#0f2333!important}
+.card.ok .thline{background:rgba(11,42,31,.12)!important;border-color:rgba(11,42,31,.45)!important;color:#0b2a1f!important}.card.ok .thline svg{color:#0b2a1f!important}
+.card.ok .thline.now{background:#0b3d2c!important;color:#fff!important}.card.ok .thline.now svg{color:#8fd3ff!important}
+.mythemes{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:t}
+.mythemes li{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:12px;border:1px solid rgba(143,211,255,.3);background:rgba(143,211,255,.06)}
+.mtw{font-size:12px;color:#8fd3ff;font-weight:700}
+/* 휴대폰(세로): 배너 정렬, 카드 1열, 관리 메뉴는 왼쪽 아래 버튼으로 */
+.fab,.drawer-back,.drawer-x{display:none}
+@media (max-width:600px) and (pointer:coarse){
+  .top .meta{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+  .top .meta>div:nth-child(1),.top .meta>div:nth-child(2),.top .meta>.prog{grid-column:1/-1}
+  .sinfo.scur,.sinfo.snext{display:flex;flex-direction:column;justify-content:center;padding:10px 12px}
+  .sinfo strong{font-size:16px!important;white-space:normal}
+  .sinfo .ssub{font-size:11.5px}
+  .prow{gap:14px;align-items:center}
+  .topbtns{position:static!important;margin:0!important;flex:1 1 auto;min-width:0;align-self:center;order:0}
+  .topbtns .tbl-btn{width:100%;height:42px;min-height:42px!important;padding:0 12px!important;font-size:13px!important;white-space:nowrap!important;gap:6px}
+  .topbtns .tbl-btn span{overflow:hidden;text-overflow:ellipsis}
+  .board{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+  .card{--ch:436px!important}
+  .fab{display:grid;place-items:center;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:2px solid #1a1600;background:var(--sun);color:#1a1600;box-shadow:0 10px 24px -8px rgba(0,0,0,.7);padding:0;cursor:pointer}
+  .fab svg{width:24px;height:24px}
+  body.locked .fab{display:none}
+  .side{position:fixed!important;left:10px;right:10px;bottom:calc(80px + env(safe-area-inset-bottom));top:auto;z-index:61;max-height:calc(100dvh - 120px);overflow-y:auto;transform:translateY(calc(100% + 120px));transition:transform .25s ease;box-shadow:0 20px 50px -10px rgba(0,0,0,.8)}
+  body.drawer-open .side{transform:none}
+  body.drawer-open .drawer-back{display:block;position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.5)}
+  .side{padding-top:52px!important}
+  .drawer-x{display:grid;place-items:center;position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:rgba(26,22,0,.12)!important;color:#1a1600!important;border:0!important;font-size:18px}
+  main{padding-bottom:90px}
+  .thslot{margin-bottom:2px}
+}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="band top">
   <div class="wrap">
-<div class="topbtns">
-    <button type="button" class="tbl-btn" data-act="table"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="2"/><path d="M1.5 6h13M6 6v8"/></svg><span>출석표 / 벌금 기록 및 현황</span><b class="chev" aria-hidden="true">›</b></button>
-    <button type="button" class="tbl-btn thm" data-act="theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/><circle cx="8" cy="10.5" r="1.6" fill="currentColor" stroke="none"/></svg><span>테마 캘린더</span><b class="chev" aria-hidden="true">›</b></button>
-    </div>
+
     <h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK 출석부</span></h1>
     <div class="meta">
       <div><span class="lbl">이번 주</span><strong id="range">-</strong></div>
       <div><span class="lbl">마감까지</span><strong id="left">-</strong></div>
       <div class="sinfo scur"><span class="lbl"><i class="live" aria-hidden="true"></i><span id="seasonLbl">진행 중인 시즌</span></span><strong id="season">-</strong><span class="ssub" id="seasonSub"></span></div>
       <div class="sinfo snext"><span class="lbl">다음 시즌 <b class="dday" id="nextD"></b></span><strong id="nextSeason">-</strong><span class="ssub" id="nextSub"></span></div>
-      <div class="prog"><span class="lbl">이번 주 출석</span><div class="donut" id="donut"></div></div>
+      <div class="prog"><span class="lbl">이번 주 출석<span id="restLbl"></span></span><div class="prow"><div class="donut" id="donut"></div>
+<div class="topbtns">
+    <button type="button" class="tbl-btn" data-act="table"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="2"/><path d="M1.5 6h13M6 6v8"/></svg><span>출석표 / 벌금 기록 및 현황</span><b class="chev" aria-hidden="true">›</b></button>
+    <button type="button" class="tbl-btn thm" data-act="theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/><circle cx="8" cy="10.5" r="1.6" fill="currentColor" stroke="none"/></svg><span>테마 캘린더</span><b class="chev" aria-hidden="true">›</b></button>
+    </div></div></div>
     </div>
   </div>
 </header>
@@ -833,7 +907,9 @@ button.cd.mon.past{opacity:.5}
 <main class="band">
   <div class="wrap layout">
     <section id="board" class="board" aria-live="polite"><p class="loading">출석부를 불러오는 중…</p></section>
-    <aside class="side" id="manage">
+    <button type="button" class="fab" id="fab" data-act="drawer" aria-label="내 정보 · 관리 메뉴 열기" aria-controls="manage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <div class="drawer-back" data-act="drawer"></div>
+    <aside class="side" id="manage"><button type="button" class="drawer-x" data-act="drawer" aria-label="닫기">✕</button>
       <div id="meArea" hidden>
         <div class="mehead"><h2 id="meName">-</h2><button class="ghost" data-act="logout">로그아웃</button></div>
         <h3 class="sub3">내 패스워드 변경</h3>
@@ -1205,7 +1281,7 @@ function header(){
   const ok=so.brk||so.pre?0:act_.filter(m=>linksOf(S,m.id).length||cur in(((S.att||{})[m.id])||{})||resLive(resFor(S,m.id,cur))).length;
   const C=2*Math.PI*26,f=n?ok/n:0,html=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="trk" cx="32" cy="32" r="26"/><circle class="val" cx="32" cy="32" r="26" stroke-dasharray="${(f*C).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 32 32)"/></svg><span class="dn"><b>${ok}</b><small>/ ${n}명</small></span>`;
   const D=$('#donut');const t=so.brk||so.pre?'휴식 주간이라 집계하지 않습니다':`${n}명 중 ${ok}명 출석${rs?` · 휴식 ${rs}명`:''}`;
-  const full=`<div class="dring" role="img" aria-label="${t}">${html}</div><span class="dcap">${so.brk||so.pre?'휴식 주간':`${n?Math.round(f*100):0}%`}${rs?`<small>휴식 ${rs}명</small>`:''}</span>`;
+  const full=`<div class="dring" role="img" aria-label="${t}">${html}</div>`;$('#restLbl').textContent=so.brk||so.pre?' · 휴식 주간':rs?` · 휴식 ${rs}명`:'';
   if(D.dataset.v!==full){D.dataset.v=full;D.innerHTML=full}
 }
 
@@ -1248,42 +1324,42 @@ const themesOf=V=>V.themes||[];
 const nameOf=(V,id)=>(V.members.find(m=>m.id===id)||{}).name||'';
 function themeModal(V){
   const me=S.me,A=isAdmin(),dis=ui.busy?'disabled':'',isMem=me&&me.role==='member';
-  const T=themesOf(V),cur=V.week,today=ymdKst(Date.now());
+  const T=themesOf(V),cur=V.week;
   const byWeek={};T.forEach(t=>{(byWeek[t.week]=byWeek[t.week]||[]).push(t)});
-  if(!ui.thSel){const up=T.map(t=>t.week).filter(w=>w>=cur).sort()[0];ui.thSel=up||cur;ui.thMonth=ui.thSel.slice(0,7)}
-  const mon=ui.thMonth||ui.thSel.slice(0,7),[y,mo]=mon.split('-').map(Number);
-  const first=new Date(Date.UTC(y,mo-1,1)),lead=(first.getUTCDay()+6)%7,days=new Date(Date.UTC(y,mo,0)).getUTCDate();
-  const cells=[];for(let i=0;i<lead;i++)cells.push('<div class="cd pad"></div>');
-  for(let d=1;d<=days;d++){
-    const ymd=`${y}-${p2(mo)}-${p2(d)}`,dow=new Date(Date.UTC(y,mo-1,d)).getUTCDay(),list=byWeek[ymd]||[];
-    if(dow!==1){cells.push(`<div class="cd${ymd===today?' today':''}"><span>${d}</span></div>`);continue}
-    const past=ymd<cur,mine=isMem&&list.some(t=>t.members.includes(me.id));
-    cells.push(`<button type="button" class="cd mon${past?' past':''}${ymd===ui.thSel?' sel':''}${list.length?' has':''}${mine?' mine':''}${ymd===today?' today':''}" data-act="thday" data-w="${ymd}" aria-label="${mo}월 ${d}일 월요일 마감${list.length?` · 테마 ${list.length}개`:''}"><span>${d}</span>${list.length?`<em>${esc(list[0].title)}${list.length>1?` 외 ${list.length-1}`:''}</em>`:''}</button>`);
-  }
-  const w=ui.thSel,past=w<cur,list=byWeek[w]||[],[wy,wm,wd]=w.split('-').map(Number);
+  /* 앞으로의 마감일(휴식 주간 제외) 12개 */
+  const ups=[];for(let k=cur,g=0;ups.length<12&&g<40;g++,k=key(endOf(k)+1)){const so=seasonOf(k);if(!so.brk&&!so.pre)ups.push(k)}
+  const pasts=Object.keys(byWeek).filter(w=>w<cur).sort().reverse();
+  if(!ui.thSel||(!ups.includes(ui.thSel)&&!pasts.includes(ui.thSel)))ui.thSel=ups[0];
+  const chip=k=>{const so=seasonOf(k),list=byWeek[k]||[],mine=isMem&&list.some(t=>t.members.includes(me.id)),[,m,d]=k.split('-').map(Number);
+    return `<button type="button" class="dchip${k===ui.thSel?' sel':''}${list.length?' has':''}${mine?' mine':''}${k<cur?' past':''}" data-act="thday" data-w="${k}" aria-pressed="${k===ui.thSel}"><small>${so.n?`시즌 ${so.n} · ${so.w}주차`:'마감'}</small><b>${m}/${d}<i>(월)</i></b>${list.length?`<em>${mine?'✓ ':''}테마 제안 확인</em>`:'<em class="none">제안 없음</em>'}</button>`};
+  const w=ui.thSel,past=w<cur,list=(byWeek[w]||[]).slice().sort((a,b)=>b.members.length-a.members.length),[,wm,wd]=w.split('-').map(Number);
   const panel=`<div class="thpanel"><h3 class="thh">${seasonLabel(w)} <small>${wm}월 ${wd}일(월) 23:59 마감</small></h3>
-    ${list.length?`<ul class="thlist">${list.map(t=>{const on=isMem&&t.members.includes(me.id),canDel=A||(me&&t.by===me.id);
-      return `<li class="${on?'on':''}"><div class="tht"><b>${esc(t.title)}</b><small>제안: ${esc(t.byName||'')} · 참여 ${t.members.length}명${t.members.length?` (${esc(t.members.map(id=>nameOf(V,id)).filter(Boolean).join(', '))})`:''}</small></div>
-        <div class="thb">${isMem&&!past?`<button type="button" class="${on?'thon':'thjoin'}" data-act="thjoin" data-tid="${esc(t.tid)}" ${dis}>${on?'✓ 참여 중 (취소)':'참여하기'}</button>`:''}
+    ${list.length?`<ul class="thlist">${list.map(t=>{const on=isMem&&t.members.includes(me.id),canDel=A||(me&&t.by===me.id),names=t.members.map(id=>nameOf(V,id)).filter(Boolean);
+      return `<li class="${on?'on':''}"><div class="tht"><b class="ttl">${esc(t.title)}</b>
+        <dl class="tmeta"><div><dt>제안</dt><dd>${esc(t.byName||'-')}</dd></div><div><dt>참여 ${names.length}명</dt><dd>${names.length?esc(names.join(', ')):'아직 없음'}</dd></div></dl>
+        ${t.detail?`<details class="tdet"><summary>상세 내용 보기</summary><p>${esc(t.detail)}</p></details>`:''}</div>
+        <div class="thb">${isMem&&!past?`<button type="button" class="${on?'thon':'thjoin'}" data-act="thjoin" data-tid="${esc(t.tid)}" ${dis}>${on?'✓ 참여 중 · 취소':'참여하기'}</button>`:''}
         ${canDel?(ui.thDel===t.tid?`<span class="thask">삭제할까요?</span><button type="button" class="danger" data-act="thdel" data-tid="${esc(t.tid)}" ${dis}>삭제</button><button type="button" class="ghost" data-act="thdelno">취소</button>`:`<button type="button" class="ghost" data-act="thdelask" data-tid="${esc(t.tid)}" ${dis}>삭제</button>`):''}</div></li>`}).join('')}</ul>`:'<p class="rnote">이 주에 제안된 테마가 없습니다.</p>'}
-    ${past?'<p class="rnote">지난 주에는 테마를 제안하거나 참여할 수 없습니다.</p>':`<form class="thf" data-w="${w}"><input name="t" maxlength="40" autocomplete="off" placeholder="이 주의 테마 제안 (40자 이내)" aria-label="테마 제안" ${dis}><button ${dis}>제안하기</button></form>`}
+    ${past?'<p class="rnote">지난 주에는 테마를 제안하거나 참여할 수 없습니다.</p>':`<form class="thf" data-w="${w}"><input name="t" maxlength="20" autocomplete="off" placeholder="테마 제목 (20자 이내)" aria-label="테마 제목" ${dis}><textarea name="d" maxlength="200" rows="3" placeholder="상세 내용 (선택 · 200자 이내)" aria-label="테마 상세 내용" ${dis}></textarea><button ${dis}>제안하기</button></form>`}
     ${ui.thMsg?`<p class="msg ${ui.thMsg.bad?'bad':''}">${esc(ui.thMsg.t)}</p>`:''}
-    <p class="rnote">테마에 참여하면 해당 시즌 동안 내 카드에 테마가 표시됩니다.${isMem?' 제안한 테마에는 자동으로 참여됩니다.':''}</p></div>`;
-  return `<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h thm-h"><div style="flex:1"><h2 id="mh">테마 캘린더</h2><p>업로드 마감일(월요일)을 눌러 테마를 제안하거나 참여하세요.</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>
-  <div class="sheet-b"><div class="calhead"><button type="button" class="ghost" data-act="thmon" data-d="-1" aria-label="이전 달">‹</button><b>${y}년 ${mo}월</b><button type="button" class="ghost" data-act="thmon" data-d="1" aria-label="다음 달">›</button></div>
-  <div class="cal"><div class="dw">월</div><div class="dw">화</div><div class="dw">수</div><div class="dw">목</div><div class="dw">금</div><div class="dw">토</div><div class="dw">일</div>${cells.join('')}</div>
-  <p class="rnote callegend"><i class="lg mon"></i>선택 가능한 마감일(월) <i class="lg has"></i>테마 있음${isMem?' <i class="lg mine"></i>내가 참여':''}</p>
+    <p class="rnote">테마에 참여하면 내 카드에 참여 중인 테마 개수가 표시됩니다.${isMem?' 제안한 테마에는 자동으로 참여됩니다.':''}</p></div>`;
+  return `<div class="sheet wide thsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h thm-h"><div style="flex:1"><h2 id="mh">테마 캘린더</h2><p>마감일을 골라 테마를 제안하거나 참여하세요.</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>
+  <div class="sheet-b"><div class="dchips">${ups.map(chip).join('')}</div>
+  ${pasts.length?`<details class="fold" id="thPast"${ui.fold.thPast?' open':''}><summary><span class="fs-t">지난 테마 보기</span><span class="fs-m">${pasts.length}주</span><span class="tgl" aria-hidden="true"><i>▾</i></span></summary><div class="fbody"><div class="dchips">${pasts.map(chip).join('')}</div></div></details>`:''}
   ${panel}</div></div>`;
 }
-/* 카드에 표시할 테마: 참여한 테마 중 지금 시즌(휴식 주간이면 다음 시즌)에 해당하는 것 */
-function cardThemes(V,m){
-  const so=seasonOf(V.week),tn=so.pre?1:so.brk?so.n+1:so.n;
-  return themesOf(V).filter(t=>t.members.includes(m.id)&&t.week>=V.week&&(seasonOf(t.week).n===tn||t.week===V.week)).sort((a,b)=>a.week<b.week?-1:1);
+/* 카드를 눌렀을 때: 그 멤버가 참여 중인 테마 목록 (마감이 가까운 순) */
+function myThemesModal(V,m){
+  const L=themesOf(V).filter(t=>t.members.includes(m.id)&&t.week>=V.week).sort((a,b)=>a.week<b.week?-1:a.week>b.week?1:0);
+  return `<div class="sheet small thsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h thm-h"><div style="flex:1"><h2 id="mh">참여 중인 테마</h2><p>${esc(m.name)} · ${L.length}개 · 마감이 가까운 순</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>
+  <div class="sheet-b">${L.length?`<ol class="mythemes">${L.map(t=>{const [,mm,dd]=t.week.split('-').map(Number);return `<li><span class="mtw">${t.week===V.week?'이번 주':seasonLabel(t.week)} · ${mm}/${dd}(월) 마감</span><b class="ttl">${esc(t.title)}</b></li>`}).join('')}</ol>`:'<p class="rnote">참여 중인 테마가 없습니다.</p>'}
+  <div class="dbtns"><button type="button" class="ghost" data-act="theme">테마 캘린더 열기</button></div></div></div>`;
 }
+/* 카드의 테마 표시: 참여 중인 (마감 전) 테마 개수만 */
 function themeSlot(V,m){
-  const L=cardThemes(V,m);if(!L.length)return '<div class="thslot"></div>';
-  const t=L[0],now=t.week===V.week;
-  return `<div class="thslot"><button type="button" class="thline${now?' now':''}" data-act="theme" data-w="${t.week}" title="${esc(seasonLabel(t.week))} 테마: ${esc(t.title)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13c.9 0 1.4-.6 1.4-1.3 0-.4-.2-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.6-1.3 1.4-1.3h1.6a3.5 3.5 0 0 0 3.5-3.5C15 3.9 11.9 1.5 8 1.5z" fill="currentColor"/><circle cx="4.6" cy="7.4" r="1" fill="#1d2027"/><circle cx="7" cy="4.6" r="1" fill="#1d2027"/><circle cx="10.4" cy="4.8" r="1" fill="#1d2027"/></svg><span class="tlf">${now?'이번 주':seasonLabel(t.week)} 테마는 ‘${esc(t.title)}’입니다.</span><span class="tls">${now?'이번 주':`${seasonOf(t.week).w}주차`} ‘${esc(t.title)}’</span>${L.length>1?`<em>+${L.length-1}</em>`:''}</button></div>`;
+  const n=themesOf(V).filter(t=>t.members.includes(m.id)&&t.week>=V.week).length,now=themesOf(V).some(t=>t.members.includes(m.id)&&t.week===V.week);
+  if(!n)return '<div class="thslot"></div>';
+  return `<div class="thslot"><button type="button" class="thline${now?' now':''}" data-act="mythemes" data-id="${esc(m.id)}" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13c.9 0 1.4-.6 1.4-1.3 0-.4-.2-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.6-1.3 1.4-1.3h1.6a3.5 3.5 0 0 0 3.5-3.5C15 3.9 11.9 1.5 8 1.5z" fill="currentColor"/></svg><span>참여 중인 테마 ${n}개</span><b aria-hidden="true">›</b></button></div>`;
 }
 /* 삭제된 카드: 관리자에게만 보임 */
 function goneCard(V,m,dis){
@@ -1370,7 +1446,7 @@ function render(){
   [['#pwMsg','pwMsg'],['#myPinMsg','myPinMsg'],['#addMsg','addMsg']].forEach(([s,k])=>{const el=$(s);el.hidden=!ui[k];el.textContent=ui[k]});
   document.querySelectorAll('#manage input,#manage select,#manage button').forEach(el=>{el.disabled=ui.busy});
   renderList(V,dis);
-  const M=$('#modal'),hm=ui.hist&&V.members.find(m=>m.id===ui.hist),html=ui.theme?themeModal(V):ui.table?tableModal(V):hm?histModal(V,hm):ui.dlg?dlgModal(V):'';
+  const M=$('#modal'),hm=ui.hist&&V.members.find(m=>m.id===ui.hist),mt=ui.myth&&V.members.find(m=>m.id===ui.myth),html=ui.theme?themeModal(V):mt?myThemesModal(V,mt):ui.table?tableModal(V):hm?histModal(V,hm):ui.dlg?dlgModal(V):'';
   if(M.dataset.v!==html){const y=M.querySelector('.sheet-b')?.scrollTop||0,same=!!M.dataset.v&&!!html;M.dataset.v=html;M.innerHTML=html?`<div class="modal" data-act="mback">${html}</div>`:'';
     if(same&&M.querySelector('.sheet-b'))M.querySelector('.sheet-b').scrollTop=y;else if(html)M.querySelector('.x')?.focus()}
   fineFilter();
@@ -1442,7 +1518,7 @@ document.addEventListener('submit',e=>{
   }else if(f.classList.contains('thf')){
     const t=f.elements.t.value.trim();if(!t){ui.thMsg={t:'테마를 입력해 주세요.',bad:1};return render()}
     const done=r=>{ui.thMsg=null};done.fail=e=>{ui.thMsg={t:e.message,bad:1};ui.err=''};
-    act('addTheme',[tok.get(),f.dataset.w,t],done);
+    act('addTheme',[tok.get(),f.dataset.w,t,f.elements.d.value],done);
   }else if(f.classList.contains('expf')){
     const amt=Number(String(f.elements.a.value).replace(/[^0-9]/g,''));
     if(!amt||amt%100){ui.expMsg={t:'금액은 100원 단위로 입력해 주세요.',bad:1};return render()}
@@ -1481,7 +1557,9 @@ document.addEventListener('click',e=>{
   else if(a==='hs'||a==='ts'){}
   else if(a==='pay'){const m=S.members.find(x=>x.id===id)||(S.purged||[]).find(x=>x.id===id);if(m)act('setPaid',[tok.get(),id,Math.max(0,(m.paid||0)+FINE*Number(b.dataset.d))])}
   else if(a==='hist'){ui.hs=0;ui.hist=id;ui.table=false;ui.menu={};render()}
-  else if(a==='theme'){ui.theme=true;ui.table=false;ui.hist=null;ui.menu={};ui.thMsg=null;ui.thDel=null;if(b.dataset.w){ui.thSel=b.dataset.w;ui.thMonth=b.dataset.w.slice(0,7)}render()}
+  else if(a==='drawer'){document.body.classList.toggle('drawer-open')}
+  else if(a==='mythemes'){ui.myth=b.dataset.id;ui.menu={};render()}
+  else if(a==='theme'){ui.myth=null;ui.theme=true;ui.table=false;ui.hist=null;ui.menu={};ui.thMsg=null;ui.thDel=null;if(b.dataset.w){ui.thSel=b.dataset.w;ui.thMonth=b.dataset.w.slice(0,7)}render()}
   else if(a==='thmon'){const [y,m]=(ui.thMonth||ymdKst(Date.now()).slice(0,7)).split('-').map(Number),d=new Date(Date.UTC(y,m-1+Number(b.dataset.d),1));ui.thMonth=`${d.getUTCFullYear()}-${p2(d.getUTCMonth()+1)}`;render()}
   else if(a==='thday'){ui.thSel=b.dataset.w;ui.thMsg=null;ui.thDel=null;render()}
   else if(a==='thjoin'){const done=r=>{ui.thMsg=null};done.fail=e=>{ui.thMsg={t:e.message,bad:1};ui.err=''};act('toggleTheme',[tok.get(),b.dataset.tid],done)}
@@ -1489,7 +1567,7 @@ document.addEventListener('click',e=>{
   else if(a==='thdelno'){ui.thDel=null;render()}
   else if(a==='thdel'){const done=r=>{ui.thDel=null;ui.thMsg=null};done.fail=e=>{ui.thMsg={t:e.message,bad:1};ui.err=''};act('deleteTheme',[tok.get(),b.dataset.tid],done)}
   else if(a==='table'){ui.ts=0;ui.table=true;ui.hist=null;ui.menu={};render()}
-  else if(a==='mclose'||(a==='mback'&&e.target===b)){ui.theme=false;ui.thDel=null;ui.hist=null;ui.table=false;ui.dlg=null;ui.dmsg=null;ui.restSel=null;render()}
+  else if(a==='mclose'||(a==='mback'&&e.target===b)){ui.myth=null;ui.theme=false;ui.thDel=null;ui.hist=null;ui.table=false;ui.dlg=null;ui.dmsg=null;ui.restSel=null;render()}
   else if(a==='dreserve'||a==='dres'||a==='drest'||a==='dsns'||a==='dlinks'){ui.menu={};ui.dmsg=null;ui.restSel=null;ui.dlg={t:{dreserve:'reserve',dres:'res',drest:'rest',dsns:'sns',dlinks:'links'}[a],id};render()}
   else if(a==='askback'){ui.menu={};ui.dmsg=null;ui.dlg={t:'confirm',id,title:'복귀 확인',ok:'복귀하기',html:`정말 복귀하시겠습니까?<br><b>${seasonLabel(S.week)}</b>부터 출석이 다시 집계되며, 마감까지 제출하지 않으면 결석(벌금 ${won(FINE)})으로 처리됩니다.`,fn:'endRest',args:[id]};render()}
   else if(a==='askcancel'){const rid=b.dataset.rid,r=(S.res||[]).find(x=>x.rid===rid);if(!r)return;const past=r.week<S.week;ui.menu={};ui.dmsg=null;ui.dlg={t:'confirm',id,title:'게시 예약 취소',ok:'예약 취소',html:`정말 ${seasonLabel(r.week)}의 게시 예약(${esc(fmtD(r.due))} 게시 예정)을 취소하시겠습니까?<br>${past?`<b>취소하면 해당 주는 결석으로 처리되며 벌금 ${won(FINE)}이 부과됩니다.</b>`:'취소 후에는 이번 주 마감(월요일 23:59)까지 링크를 제출해야 출석으로 인정됩니다.'}`,fn:'cancelReserve',args:[rid]};render()}
@@ -1506,11 +1584,11 @@ document.addEventListener('click',e=>{
   else if(a==='rename'){ui.rename=id;ui.pinFor=null;ui.confirm=null;render();document.querySelector('form.ren input')?.focus()}
   else if(a==='pin'){ui.pinFor=id;ui.rename=null;ui.confirm=null;render();document.querySelector('form.pinf input')?.focus()}
   else if(a==='rcancel'||a==='pcancel'){ui.rename=null;ui.crename=null;ui.pinFor=null;render()}
-  else if(a==='logout'){tok.set('');resetUi();ui.q='';$('#q').value='';ui.pwMsg=ui.myPinMsg=ui.addMsg='';refresh()}
+  else if(a==='logout'){document.body.classList.remove('drawer-open');tok.set('');resetUi();ui.q='';$('#q').value='';ui.pwMsg=ui.myPinMsg=ui.addMsg='';refresh()}
 });
 document.addEventListener('toggle',e=>{const t=e.target;if(t.matches&&t.matches('details.fold[id]')){ui.fold[t.id]=t.open;const M=$('#modal');if(M.dataset.v)M.dataset.v=M.dataset.v+'';}},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='goneOnly'){ui.goneOnly=t.checked;ui.menu={};return render()}if(t.matches('form.restf input[name=ret]')){ui.restSel=t.value;return render()}if(t.matches('#resDate')){ui.resDate=t.value;return}if(t.matches('select[data-act=hs]')){ui.hs=Number(t.value);render()}else if(t.matches('select[data-act=ts]')){ui.ts=Number(t.value);render()}else if(t.matches('select[data-act=fsel]')){ui.fsel=Number(t.value);render()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.hist||ui.table||ui.dlg||ui.theme)){ui.theme=false;ui.thDel=null;ui.hist=null;ui.table=false;ui.dlg=null;ui.dmsg=null;ui.restSel=null;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.hist||ui.table||ui.dlg||ui.theme||ui.myth)){ui.myth=null;ui.theme=false;ui.thDel=null;ui.hist=null;ui.table=false;ui.dlg=null;ui.dmsg=null;ui.restSel=null;render()}});
 function fineFilter(){const box=$('#fres');if(!box)return;const q=(ui.fq||'').trim().toLowerCase();box.hidden=!q;let n=0;box.querySelectorAll('tbody tr').forEach(tr=>{const on=!!q&&tr.dataset.name.includes(q);tr.hidden=!on;if(on)n++});box.classList.toggle('empty',!!q&&!n)}
 document.addEventListener('input',e=>{if(e.target.id==='fq'){ui.fq=e.target.value;fineFilter()}});
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;ui.confirm=null;ui.rename=null;ui.pinFor=null;render()});
