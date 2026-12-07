@@ -1100,6 +1100,77 @@ body.modal-open .fab,body.modal-open .sfab,body.modal-open .sfloat{display:none!
   body.acct-top .findbar .mlist{margin:0;background:#1c1f24;color:var(--ink);border-radius:14px;padding:4px 12px;max-height:60vh;overflow:auto;box-shadow:0 16px 34px -12px rgba(0,0,0,.7)}
   body.acct-top .findbar .mlist:empty{display:none}
 }
+
+/* ===== v26 ===== */
+/* 1. 테마 제안 삭제 버튼 */
+.thdelbtn{background:#d63a2a!important;border:1.5px solid #d63a2a!important;color:#fff!important;font-weight:700}
+.thdelbtn:hover{background:#ea4b39!important}
+/* 2·4. 떠 있는 창: 오른쪽 아래 크기 조절 손잡이와 스크롤 막대가 겹치지 않게 아래 띠를 두고, 테두리로 구분 */
+@media (hover:hover) and (pointer:fine){
+  #float .sheet.wide.rsz{padding-bottom:18px;border:1.5px solid rgba(196,184,255,.55)!important}
+  #float .sheet.wide.rsz::after{right:3px;bottom:2px}
+}
+.sheet .sheet-h:not(.thm-h){background:var(--sun)!important;color:var(--sunink)!important}
+/* 5. 휴식 카드 안 문구 */
+.card.rest .restinfo{gap:1px;padding:8px 10px}
+.card.rest .restinfo span{font-size:11.5px}
+.card.rest .restinfo b{font-size:19px}
+.card.rest .restinfo small{font-size:11px;line-height:1.35}
+.card.rest .rsoon{font-size:11px}
+.card.rest .backbtn{margin-top:4px}
+/* 6. 저장 중 안내 */
+.loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(10,8,20,.45);animation:ldin .18s ease}
+.loader[hidden]{display:none}
+.lbox{display:flex;align-items:center;gap:12px;padding:16px 24px;border-radius:16px;background:#221b3a;color:#efeaff;font:700 16px/1.3 'Noto Sans KR',sans-serif;box-shadow:0 20px 50px -12px rgba(0,0,0,.8),0 0 0 1px rgba(196,184,255,.3)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(196,184,255,.3);border-top-color:#c4b8ff;animation:spn .8s linear infinite}
+@keyframes spn{to{transform:rotate(360deg)}}
+@keyframes ldin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}.loader{animation:none}}
+/* 7. 멤버 찾기 (돋보기) */
+.qwrap{position:relative;display:flex;align-items:center;flex:0 1 340px;min-width:0}
+.qwrap #q{flex:1 1 auto!important;width:100%;padding-left:40px!important}
+.qico{position:absolute;left:14px;width:18px;height:18px;color:#3a3157;pointer-events:none;z-index:1}
+@media (max-width:999px) and (pointer:coarse){.findbar .qwrap{display:none}}
+@media (hover:hover) and (pointer:fine){
+  body.acct-top .findbar{position:static!important;width:100%;margin-top:6px;z-index:auto}
+  body.acct-top .findbar .wrap{position:relative}
+  body.acct-top .findbar .qwrap{flex:none;width:100%}
+  body.acct-top .findbar #q{height:34px!important;min-height:34px!important;padding-left:40px!important}
+  body.acct-top .findbar .mlist{position:absolute;top:40px;left:0;width:360px;z-index:46}
+  body.acct-top .findbar .gonechk{margin-top:2px}
+}
+/* 8. 상단 배너: 부드러운 바이올렛 */
+.top{--sun:#ab9cf2;--sunink:#1b1433;background:#ab9cf2!important;color:#1b1433}
+.top .sinfo.snext{border-color:rgba(27,20,51,.45)!important}
+.top .dday{background:rgba(27,20,51,.12)!important;color:#1b1433!important}
+@media (hover:hover) and (pointer:fine){
+  body.acct-top #manage.side{background:#1f1836!important;--sun:#d4caff;color:#d4caff}
+  body.acct-top #manage .add button{background:#c4b8ff!important;border-color:#c4b8ff!important;color:#1b1433!important}
+}
+/* 9. 점 도넛 색 */
+.dring svg circle{stroke:#1b1433;stroke-width:.7}
+.dring svg .dv{fill:#4bf4ac}
+.dring svg .dr{fill:#f5b94a}
+.dring svg .dt{fill:#1b1433}
+/* 10. 예약·휴식 인원 */
+.dchips{display:flex;gap:4px;justify-content:center;flex-wrap:nowrap}
+.dc{display:inline-block;padding:2px 7px;border-radius:99px;background:#1f1836;font:700 11px/1.3 'Noto Sans KR',sans-serif;white-space:nowrap}
+.dcr{color:#f5b94a}.dcs{color:#c9bcff}
+/* 11. 휴대폰: 찾기 버튼은 ☰ 버튼 위 */
+@media (max-width:999px) and (pointer:coarse){
+  .sfab{left:16px!important;right:auto!important;bottom:calc(82px + env(safe-area-inset-bottom))!important}
+  .sfloat{left:16px!important;right:16px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important}
+}
+/* 12. 카드 가운데 영역을 카드 세로 정중앙에 */
+.card .cmid{position:static!important;transform:none!important;left:auto;right:auto;top:auto}
+.card .face .cbody,.card .face:has(.cmid) .cbody{justify-content:safe center!important}
+.cbody>*{flex-shrink:0}
+
+/* 12-1. 위쪽(이름) 영역을 조금 줄이고 테마 표시는 아래로 → 가운데 영역이 카드 정중앙에 오도록 */
+.who{height:112px;padding-top:2px;gap:6px}
+@media (max-width:600px) and (pointer:coarse){.who{height:84px!important;padding-top:2px!important}}
+.thslot{flex:none}
+@media (max-width:600px) and (pointer:coarse){.dchips{flex-direction:column;align-items:center;gap:3px}.dc{font-size:10px;padding:1px 7px}}
 </style>
 </head>
 <body>
@@ -1107,7 +1178,7 @@ body.modal-open .fab,body.modal-open .sfab,body.modal-open .sfloat{display:none!
 <header class="band top">
   <div class="wrap">
 
-    <div class="titlerow"><h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK 출석부</span></h1><div class="prog"><div class="donut" id="donut"></div><span class="lbl dlbl" id="dlblTxt">참여 중</span></div></div>
+    <div class="titlerow"><h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK 출석부</span></h1><div class="prog"><div class="donut" id="donut"></div><span class="lbl dlbl" id="dlblTxt">참여 중</span><span class="dchips" id="dchips"></span></div></div>
     <div class="meta">
       <div class="tblock"><div class="trange"><span class="lbl">이번 주</span><strong id="range">-</strong></div><div class="tleft"><span class="lbl">마감까지</span><strong id="left">-</strong></div></div>
       <div class="sinfo scur"><span class="lbl"><i class="live" aria-hidden="true"></i><span id="seasonLbl">진행 중인 시즌</span></span><strong id="season">-</strong><span class="ssub" id="seasonSub"></span></div>
@@ -1123,7 +1194,7 @@ body.modal-open .fab,body.modal-open .sfab,body.modal-open .sfloat{display:none!
 <section class="findbar" id="findBox">
   <div class="wrap">
     <h3>멤버 찾기</h3>
-    <input id="q" type="search" autocomplete="off" placeholder="이름으로 검색" aria-label="멤버 이름 검색">
+    <div class="qwrap"><svg class="qico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="이름으로 검색" aria-label="멤버 이름 검색"></div>
     <label class="gonechk" id="goneChk" hidden><input type="checkbox" id="goneOnly"><span>삭제된 카드만 보기</span></label>
     <ul id="mlist" class="mlist"></ul>
   </div>
@@ -1143,7 +1214,7 @@ body.modal-open .fab,body.modal-open .sfab,body.modal-open .sfloat{display:none!
   </div>
 </section>
 <div id="notice" class="notice" hidden></div>
-<div id="float"></div><div id="modal"></div>
+<div id="loader" class="loader" hidden><div class="lbox"><i class="spin" aria-hidden="true"></i><span id="loaderTxt" role="status">저장하는 중…</span></div></div><div id="float"></div><div id="modal"></div>
 <main class="band">
   <div class="wrap layout">
     <section id="board" class="board" aria-live="polite"><p class="loading">출석부를 불러오는 중…</p></section>
@@ -1193,7 +1264,7 @@ body.modal-open .fab,body.modal-open .sfab,body.modal-open .sfloat{display:none!
 </main>
 </div>
 <script>
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){const mg=document.getElementById('manage'),tp=document.querySelector('.top');if(mg&&tp){tp.appendChild(mg);const fb=document.getElementById('findBox');if(fb)tp.appendChild(fb);document.body.classList.add('acct-top')}}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const mg=document.getElementById('manage'),tp=document.querySelector('.top');if(mg&&tp){tp.appendChild(mg);const fb=document.getElementById('findBox'),bc=document.querySelector('.btncol');if(fb&&bc)bc.appendChild(fb);document.body.classList.add('acct-top')}}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.documentElement.style.setProperty('--pw',Math.max(1320,(screen.availWidth||screen.width||1320))+'px');
 </script>
 <script>
@@ -1223,9 +1294,10 @@ function call(fn,...args){
     google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(new Error(String(e&&e.message||e).replace(/^Error:\s*/,''))))[fn](...args);
   });
 }
+const BUSY={login:'로그인하는 중…',submitLink:'링크를 제출하는 중…',clearLink:'링크를 지우는 중…',reservePost:'게시 예약을 저장하는 중…',fulfillReserve:'예약 링크를 제출하는 중…',cancelReserve:'게시 예약을 취소하는 중…',setRest:'휴식을 저장하는 중…',endRest:'복귀를 저장하는 중…',addTheme:'테마를 제안하는 중…',toggleTheme:'테마 참여를 저장하는 중…',deleteTheme:'테마를 삭제하는 중…',deleteMember:'카드를 삭제하는 중…',purgeMember:'영구 삭제하는 중…',restoreMember:'카드를 복구하는 중…',addMember:'멤버를 추가하는 중…',setPaid:'납부 기록을 저장하는 중…',addExpense:'사용 내역을 저장하는 중…',deleteExpense:'사용 내역을 지우는 중…'};
 async function act(fn,args,after){
   if(ui.busy)return;
-  ui.busy=true;ui.err='';render();
+  ui.busy=true;ui.busyMsg=BUSY[fn]||'저장하는 중…';ui.err='';render();
   try{
     const r=await call(fn,...args);
     if(r.token)tok.set(r.token);
@@ -1525,13 +1597,14 @@ function header(){
   const diff=endOf(cur)-now,d=Math.floor(diff/DAY),h=Math.floor(diff%DAY/3600e3),mi=Math.floor(diff%3600e3/60e3);
   const L=$('#left');L.textContent=d?`${d}일 ${h}시간 ${mi}분`:`${h}시간 ${mi}분`;L.classList.toggle('urgent',diff<=3*DAY);
   const act_=liveMembers(S).filter(m=>!isRest(m)||(m.restFrom&&m.restFrom>cur)),n=act_.length,rs=liveMembers(S).length-n;
-  const ok=so.brk||so.pre?0:act_.filter(m=>linksOf(S,m.id).length||cur in(((S.att||{})[m.id])||{})||resLive(resFor(S,m.id,cur))).length;
+  const isAtt=m=>linksOf(S,m.id).length||cur in(((S.att||{})[m.id])||{}),isRes=m=>!isAtt(m)&&resLive(resFor(S,m.id,cur));
+  const ok=so.brk||so.pre?0:act_.filter(isAtt).length,rv=so.brk||so.pre?0:act_.filter(isRes).length;
   /* 점으로 된 링: 참여 인원 수만큼 점, 출석한 만큼 진하게 */
   const N=Math.max(n,1),dr=Math.max(1.8,Math.min(4.6,Math.PI*26/N*0.55));
-  const dots_=Array.from({length:n},(_,k)=>{const a=-Math.PI/2+2*Math.PI*k/N;return `<circle class="${k<ok?'dv':'dt'}" cx="${(32+26*Math.cos(a)).toFixed(2)}" cy="${(32+26*Math.sin(a)).toFixed(2)}" r="${dr.toFixed(2)}"/>`}).join('');
+  const dots_=Array.from({length:n},(_,k)=>{const a=-Math.PI/2+2*Math.PI*k/N;return `<circle class="${k<ok?'dv':k<ok+rv?'dr':'dt'}" cx="${(32+26*Math.cos(a)).toFixed(2)}" cy="${(32+26*Math.sin(a)).toFixed(2)}" r="${dr.toFixed(2)}"/>`}).join('');
   const html=`<svg viewBox="0 0 64 64" aria-hidden="true">${dots_}</svg><span class="dn"><b>${ok}</b><small>출석</small></span>`;
-  const D=$('#donut');const t=so.brk||so.pre?'휴식 주간이라 집계하지 않습니다':`참여 중 ${n}명 중 ${ok}명 출석`;
-  const full=`<div class="dring" role="img" aria-label="${t}">${html}</div>`;$('#dlblTxt').textContent=so.brk||so.pre?'휴식 주간':`참여 중 ${n}명`;
+  const D=$('#donut');const t=so.brk||so.pre?'휴식 주간이라 집계하지 않습니다':`참여 중 ${n}명 중 ${ok}명 출석, ${rv}명 게시 예약, 휴식 ${rs}명`;
+  const full=`<div class="dring" role="img" aria-label="${t}">${html}</div>`;$('#dlblTxt').textContent=so.brk||so.pre?'휴식 주간':`참여 중 ${n}명`;{const ch=so.brk||so.pre?'':`<b class="dc dcr">예약 ${rv}명</b><b class="dc dcs">휴식 ${rs}명</b>`;const E=$('#dchips');if(E.dataset.v!==ch){E.dataset.v=ch;E.innerHTML=ch}}
   if(D.dataset.v!==full){D.dataset.v=full;D.innerHTML=full}
 }
 
@@ -1601,7 +1674,7 @@ function themeModal(V){
         <dl class="tmeta"><div><dt>제안</dt><dd>${esc(t.byName||'-')}</dd></div><div><dt>참여 ${names.length}명</dt><dd>${names.length?esc(names.join(', ')):'아직 없음'}</dd></div></dl>
         ${t.detail?`<details class="tdet"><summary>상세 내용 보기</summary><p>${esc(t.detail)}</p></details>`:''}</div>
         <div class="thb">${isMem&&!past?`<button type="button" class="${on?'thon':'thjoin'}" data-act="thjoin" data-tid="${esc(t.tid)}" ${dis}>${on?'✓ 참여 중 · 취소':'참여하기'}</button>`:''}
-        ${canDel?(ui.thDel===t.tid?`<span class="thask">삭제할까요?</span><button type="button" class="danger" data-act="thdel" data-tid="${esc(t.tid)}" ${dis}>삭제</button><button type="button" class="ghost" data-act="thdelno">취소</button>`:`<button type="button" class="ghost" data-act="thdelask" data-tid="${esc(t.tid)}" ${dis}>삭제</button>`):''}</div></li>`}).join('')}</ul>`:'<p class="rnote">이 주에 제안된 테마가 없습니다.</p>'}
+        ${canDel?(ui.thDel===t.tid?`<span class="thask">삭제할까요?</span><button type="button" class="danger" data-act="thdel" data-tid="${esc(t.tid)}" ${dis}>삭제</button><button type="button" class="ghost" data-act="thdelno">취소</button>`:`<button type="button" class="thdelbtn" data-act="thdelask" data-tid="${esc(t.tid)}" ${dis}>삭제</button>`):''}</div></li>`}).join('')}</ul>`:'<p class="rnote">이 주에 제안된 테마가 없습니다.</p>'}
     ${past?'<p class="rnote">지난 주에는 테마를 제안하거나 참여할 수 없습니다.</p>':`<form class="thf" data-w="${w}"><input name="t" maxlength="20" autocomplete="off" placeholder="테마 제목 (20자 이내)" aria-label="테마 제목" ${dis}><textarea name="d" maxlength="200" rows="3" placeholder="상세 내용 (선택 · 200자 이내)" aria-label="테마 상세 내용" ${dis}></textarea><button ${dis}>제안하기</button></form>`}
     ${ui.thMsg?`<p class="msg ${ui.thMsg.bad?'bad':''}">${esc(ui.thMsg.t)}</p>`:''}
     <p class="rnote">테마에 참여하면 내 카드에 참여 중인 테마 개수가 표시됩니다.${isMem?' 제안한 테마에는 자동으로 참여됩니다.':''}</p></div>`;
@@ -1662,8 +1735,8 @@ function card(V,m,dis){
     ${l?'<span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span>':''}
     <div class="ctop"><span class="badge">${badge}</span>${menuBtn}</div>
     <div class="who">${A&&ui.crename===m.id?`<form class="ren cren" data-id="${esc(m.id)}"><input name="n" maxlength="20" value="${esc(m.name)}" aria-label="새 이름" ${dis}><button ${dis}>저장</button><button type="button" class="ghost" data-act="rcancel">취소</button></form>`:`<h3>${esc(m.name)}</h3>`}${snsBtns(m)}<p class="when">${l?esc(fmt(L[L.length-1].ms,1))+' 게시'+(L.length>1?` 외 ${L.length-1}건`:''):''}</p></div>
-    ${themeSlot(V,m)}
     <div class="cbody">${body}${msg?`<p class="msg ${msg.bad?'bad':''}">${esc(msg.t)}</p>`:''}</div>
+    ${themeSlot(V,m)}
     ${ui.menu[m.id]?menuPop(V,m,dis,{n:L.length,canRes,canAdd:canAdd&&!ed}):''}
     <div class="foot">${dots(sn,sr)}${chips(V,m)}</div>
   </div></article>`;
@@ -1677,8 +1750,8 @@ function moveBtns(V,m,dis){
 function render(){
   const nt=$('#notice'),msgs=[];
   if(ui.err)msgs.push(ui.err);
-  if(ui.busy)msgs.push('저장하는 중…');
   nt.hidden=!msgs.length;nt.textContent=msgs.join(' ');
+  {const L=$('#loader');L.hidden=!ui.busy;if(ui.busy)$('#loaderTxt').textContent=ui.busyMsg||'저장하는 중…';}
   if(!S)return;
   /* 로그인 전: 로그인 창만 표시됩니다 */
   const locked=!!S.locked||!S.me;
@@ -1722,6 +1795,7 @@ function render(){
   document.body.style.overflow=html?'hidden':'';document.body.classList.toggle('modal-open',!!html);
   header();
   if(isPC()&&BD.querySelector('.card'))fitCards();
+  centerBodies();
 }
 function memberLi(m,V,dis){
   if(ui.rename===m.id)return `<li data-id="${esc(m.id)}"><form class="ren" data-id="${esc(m.id)}"><input name="n" maxlength="20" value="${esc(m.name)}" aria-label="새 이름" ${dis}><button ${dis}>저장</button><button type="button" class="ghost" data-act="rcancel">취소</button></form></li>`;
@@ -1929,28 +2003,19 @@ function fitCards(){
 }
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{const B=$('#board');if(B&&B.dataset.fit)fitCards()});
 addEventListener('resize',()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)fitCards()});
-/* PC: 마우스 휠 한 번에 카드 두 줄씩 페이지 넘기듯 이동 */
-const wheelPg={lock:0,last:0,acc:0};
-function pageStops(){
-  const B=$('#board'),cs=[...B.querySelectorAll(':scope>.card')],max=document.documentElement.scrollHeight-innerHeight;
-  const rows=[];cs.map(c=>c.getBoundingClientRect().top+scrollY).sort((a,b)=>a-b).forEach(t=>{if(!rows.length||t-rows[rows.length-1]>40)rows.push(t)});
-  const st=[0];for(let r=2;r<rows.length;r+=2)st.push(Math.min(max,rows[r]-14));
-  if(max>st[st.length-1]+4&&rows.length<=2)st.push(max);
-  return [...new Set(st.map(v=>Math.max(0,Math.min(max,Math.round(v)))))].sort((a,b)=>a-b);
+/* 카드 가운데 영역(링크·예약·휴식 정보 등)이 카드의 세로 정중앙에 오도록 위아래 여백을 맞춤 */
+function centerBodies(){
+  document.querySelectorAll('#board .card .cbody').forEach(cb=>{const f=cb.parentElement;if(!f||!f.clientHeight)return;
+    cb.style.removeProperty('padding-top');cb.style.removeProperty('padding-bottom');
+    const k=[...cb.children].filter(e=>e.offsetParent&&!e.classList.contains('msg'));if(!k.length)return;
+    const cs=getComputedStyle(cb),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
+    const top=cb.offsetTop,bot=f.clientHeight-(cb.offsetTop+cb.offsetHeight),x=top-bot;
+    const ch=k[k.length-1].offsetTop+k[k.length-1].offsetHeight-k[0].offsetTop,room=Math.max(0,cb.clientHeight-pt-pb-ch-1);
+    const ex=Math.min(Math.abs(x),room);if(ex<1)return;
+    if(x>0)cb.style.setProperty('padding-bottom',(pb+ex)+'px','important');else cb.style.setProperty('padding-top',(pt+ex)+'px','important')})
 }
-addEventListener('wheel',e=>{
-  if(!isPC()||e.ctrlKey||document.body.classList.contains('locked')||document.body.classList.contains('modal-open'))return;
-  if(e.target.closest&&e.target.closest('#float,#modal,#manage'))return;
-  if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-  e.preventDefault();const now=Date.now();wheelPg.last=now;
-  if(now<wheelPg.lock)return;
-  wheelPg.acc+=e.deltaY;if(Math.abs(wheelPg.acc)<30)return;
-  const dir=Math.sign(wheelPg.acc);wheelPg.acc=0;
-  const st=pageStops(),y=scrollY;let t;
-  if(dir>0)t=st.find(v=>v>y+4);else t=[...st].reverse().find(v=>v<y-4);
-  if(t==null)return;
-  scrollTo({top:t,behavior:'smooth'});wheelPg.lock=now+650;
-},{passive:false});
+addEventListener('resize',()=>requestAnimationFrame(centerBodies));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>centerBodies());
 function fineFilter(){const box=$('#fres');if(!box)return;const q=(ui.fq||'').trim().toLowerCase();box.hidden=!q;let n=0;box.querySelectorAll('tbody tr').forEach(tr=>{const on=!!q&&tr.dataset.name.includes(q);tr.hidden=!on;if(on)n++});box.classList.toggle('empty',!!q&&!n)}
 document.addEventListener('input',e=>{if(e.target.id==='q2'){ui.q=e.target.value;$('#q').value=ui.q;$('#sdot').hidden=!ui.q.trim();render();return}if(e.target.id==='fq'){ui.fq=e.target.value;fineFilter()}else if(e.target.id==='thq'){ui.thq=e.target.value;const r=$('#thres');if(r)r.innerHTML=thSearchHtml(S,ui.thq)}});
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;ui.confirm=null;ui.rename=null;ui.pinFor=null;render()});
