@@ -691,6 +691,39 @@ details.fold .fbody{padding:10px 0 0!important}
   .tbl-btn{max-width:100%;white-space:normal;text-align:left;line-height:1.3;padding:8px 14px}
   .findbar,.side{min-width:0}
 }
+
+/* ===== v16 ===== */
+/* 출석표 주차 열: 폭 통일, 두 줄 */
+table.att{table-layout:fixed}
+table.att thead th.wkh,table.att tbody td{width:64px}
+table.att thead th.wkh{line-height:1.25;white-space:nowrap}
+table.att thead th.wkh small{white-space:nowrap}
+table.att thead th:first-child,table.att tbody th{width:150px}
+table.att thead th:last-child,table.att td.res{width:88px}
+@media (max-width:600px) and (pointer:coarse){
+  table.att thead th.wkh,table.att tbody td{width:44px}
+  table.att thead th:first-child,table.att tbody th{width:72px;min-width:0!important;max-width:none!important}
+  table.att thead th:last-child,table.att td.res{width:54px}
+  table.att{width:100%}
+  table.att thead th.wkh{font-size:12px}
+}
+/* 삭제된 카드 (관리자 전용) */
+.card.gone .face{background:linear-gradient(160deg,#3b2226,#2c1a1d)!important;border:1px solid #6e3a40!important;color:#f1d6d8;--ink:#f1d6d8;--mute:#c59ca0;--offline:#7a4a50;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card.gone .badge{background:#b84a55;color:#fff;border-color:#b84a55}
+.card.gone .who h3{opacity:.75;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(241,214,216,.5)}
+.card.gone .sn{opacity:.5;pointer-events:none}
+.card.gone .more-btn{background:#5a2c33!important;border-color:#c56a74!important}
+.goneinfo{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 10px;border-radius:14px;border:1.5px dashed #8a4a52;background:rgba(184,74,85,.1);text-align:center}
+.goneinfo svg{width:22px;height:22px;color:#e59aa2}
+.goneinfo b{font-size:14px;color:#ffc9ce}.goneinfo small{font-size:11.5px;color:#c59ca0}
+.card.gone .sdots,.card.gone .wsum{opacity:.7}
+@media (hover:hover) and (pointer:fine){.card.gone:hover .face{background:linear-gradient(160deg,#432629,#311c20)!important}}
+.gonechk{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid #b84a55;background:rgba(184,74,85,.12);color:#ffc9ce;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer}
+.gonechk{white-space:nowrap;flex:none}.gonechk input{width:18px!important;height:18px!important;min-height:18px!important;flex:none;padding:0;accent-color:#b84a55;margin:0}.gonechk span{white-space:nowrap}
+.gonechk[hidden]{display:none}
+.danger-box{background:rgba(184,74,85,.14)!important;border-color:#b84a55!important}
+.danger-box .rules{margin:8px 0}
+#purgeName{width:100%;margin-top:10px}
 </style>
 </head>
 <body>
@@ -712,6 +745,7 @@ details.fold .fbody{padding:10px 0 0!important}
   <div class="wrap">
     <h3>멤버 찾기</h3>
     <input id="q" type="search" autocomplete="off" placeholder="이름으로 검색" aria-label="멤버 이름 검색">
+    <label class="gonechk" id="goneChk" hidden><input type="checkbox" id="goneOnly"><span>삭제된 카드만 보기</span></label>
     <ul id="mlist" class="mlist"></ul>
   </div>
 </section>
@@ -997,6 +1031,21 @@ function dlgModal(V){
     return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head('제출한 링크 삭제',`${esc(m.name)} · ${seasonLabel(V.week)}`)}
     <div class="sheet-b">${L.length?L.map((l,i)=>`<div class="lrow"><span class="lnm">${favi(pfInfo(l.url)[1])}${esc(pfInfo(l.url)[0])} · ${esc(fmt(l.ms,1))}</span><a href="${esc(l.url)}" target="_blank" rel="noopener">열기</a><button type="button" class="ghost" data-act="asklink" data-i="${i}" ${dis}>삭제</button></div>`).join(''):'<p>이번 주에 제출한 링크가 없습니다.</p>'}${msg}</div></div>`;
   }
+  if(d.t==='purge'){
+    return `<div class="sheet small" role="alertdialog" aria-modal="true" aria-labelledby="mh">${head('영구 삭제')}<div class="sheet-b"><div class="warnbox danger-box"><b>⚠ 되돌릴 수 없습니다.</b><br><b>${esc(m.name)}</b> 님과 관련된 모든 기록을 처음부터 없었던 것처럼 지웁니다.<ul class="rules"><li>멤버 정보(이름·패스워드·SNS)</li><li>출석·제출 링크·휴식·게시 예약 기록</li><li>벌금 납부액과 납부 기록</li><li>가입 신청 폼 응답과 시트의 응답 줄</li></ul>계속하려면 아래에 이름 <b>${esc(m.name)}</b>을(를) 정확히 입력해 주세요.</div>
+    <input id="purgeName" type="text" autocomplete="off" placeholder="${esc(m.name)}" aria-label="확인용 이름 입력" ${dis}>${msg}<div class="dbtns"><button type="button" class="danger" data-act="dopurge" ${dis}>영구 삭제</button><button type="button" class="ghost" data-act="mclose">취소</button></div></div></div>`;
+  }
+  if(d.t==='rest'&&isGone(m)){
+    const cur=V.week,so=seasonOf(cur);
+    const first=[1,2,3,4,5,6,7,8].map(i=>(so.pre?0:so.n)+i).filter(n=>seasonKeys(n)[0]>cur).slice(0,6);
+    const sel=ui.restSel||String(first[0]);
+    return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head('휴식 상태로 되살리기',`${esc(m.name)} · 삭제돼 있던 기간부터 휴식으로 기록`)}
+    <form class="sheet-b dform restf" data-id="${esc(m.id)}"><p class="dl">복귀 예정 시즌</p>
+      <div class="ropts">${first.map(n=>`<label class="ropt"><input type="radio" name="ret" value="${n}" ${sel===String(n)?'checked':''}><span><b>시즌 ${n}</b> ${fmtY(startOf(seasonKeys(n)[0]))}부터</span></label>`).join('')}
+      <label class="ropt"><input type="radio" name="ret" value="미정" ${sel==='미정'?'checked':''}><span><b>복귀 날짜 미정</b></span></label></div>
+      <ul class="rules"><li>삭제돼 있던 기간과 휴식 기간은 결석이나 벌금으로 치지 않습니다.</li><li>복귀 날짜 미정이면 두 시즌 뒤에 다시 자동으로 카드가 정리됩니다.</li></ul>
+      ${msg}<div class="dbtns"><button ${dis}>휴식 상태로 되살리기</button><button type="button" class="ghost" data-act="mclose">닫기</button></div></form></div>`;
+  }
   if(d.t==='rest'){
     const cur=V.week,from=restStartFor(V,m),so=seasonOf(cur);
     const first=[1,2,3,4,5,6,7,8].map(i=>(so.pre?0:so.n)+i).filter(n=>seasonKeys(n)[0]>cur).slice(0,6);
@@ -1015,7 +1064,7 @@ function dlgModal(V){
 }
 /* 모든 멤버 × 시즌 주차 표 + 벌금 */
 function tableModal(V){
-  const ms=V.members.filter(m=>!isGone(m)||totals(V,m).yes||totals(V,m).fine||totals(V,m).paid),A=isAdmin(),dis=ui.busy?'disabled':'';
+  const A=isAdmin(),ms=V.members.filter(m=>!isGone(m)||(A&&(totals(V,m).yes||totals(V,m).fine||totals(V,m).paid))),dis=ui.busy?'disabled':'';
   const head=`<div class="sheet-h"><div style="flex:1"><h2 id="mh">출석표 / 벌금 기록 및 현황</h2></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>`;
   if(!ms.length)return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head}<div class="sheet-b"><p>아직 멤버가 없습니다.</p></div></div>`;
   const n=pickSeason(V,ui.ts),per=ms.map(m=>({m,r:seasonRec(V,m,n),t:totals(V,m)}));
@@ -1029,12 +1078,12 @@ function tableModal(V){
       if(w.fut)return `<td>${ico('e','예정')}</td>`;
       return `<td>${ico('n',`${nm} · 결석`)}</td>`};
   const resCell=p=>!p.r.app?`<td class="res"><small>${p.r.ws.some(w=>w.why==='rest')?'휴식':p.r.ws.some(w=>w.why==='gone')?'삭제 후':'가입 전'}</small></td>`:`<td class="res"><b>${p.r.yes}/${p.r.app}</b>${p.r.no?`<small class="neg">결석 ${p.r.no}</small>`:''}${p.r.app<SEASON_WEEKS?`<small>${SEASON_WEEKS-p.r.app}주 제외</small>`:''}</td>`;
-  const rows=per.map(p=>`<tr class="${isGone(p.m)?'gone':''}"><th scope="row"><span class="mn">${esc(p.m.name)}</span>${isGone(p.m)?'<small class="gtag">카드 삭제됨</small>':isRest(p.m)?'<small class="rtag">휴식 중</small>':''}<small>누적 ${p.t.yes}회${joinInfo(p.m)?` · ${joinInfo(p.m)}`:''}</small></th>${ks.map((k,i)=>cell(p,i)).join('')}${resCell(p)}</tr>`).join('');
+  const rows=per.map(p=>`<tr class="${isGone(p.m)?'gone':''}"><th scope="row"><span class="mn">${esc(p.m.name)}</span>${isGone(p.m)?'<small class="gtag">카드 삭제됨</small>':isRest(p.m)?'<small class="rtag">휴식 중</small>':''}${joinInfo(p.m)?`<small>${joinInfo(p.m)}</small>`:''}</th>${ks.map((k,i)=>cell(p,i)).join('')}${resCell(p)}</tr>`).join('');
   const foot=`<tr class="sum"><th scope="row">주차별 출석</th>${ks.map((k,i)=>{const fut=k>V.week,app=per.filter(p=>!p.r.ws[i].na).length,ok=per.filter(p=>p.r.ws[i].y).length;return `<td>${fut?'':`<span class="rate${app&&ok===app?' full':''}">${ok}/${app}</span>`}</td>`}).join('')}<td></td></tr>`;
-  const thead=`<tr><th scope="col">멤버</th>${ks.map((k,i)=>`<th scope="col" class="${k===V.week?'cur':''}${k>V.week?' fut':''}">${i+1}주차<small>${short(k)}(월)${k===V.week?' · 진행 중':''}</small></th>`).join('')}<th scope="col">결과</th></tr>`;
+  const thead=`<tr><th scope="col">멤버</th>${ks.map((k,i)=>`<th scope="col" class="wkh${k===V.week?' cur':''}${k>V.week?' fut':''}">${i+1}주차<small>~${short(k)}</small></th>`).join('')}<th scope="col">결과</th></tr>`;
   /* 벌금 현황: 접어 두고 필요할 때 펼침 */
-  const allM=V.members.filter(m=>!isGone(m)||totals(V,m).fine||totals(V,m).paid);
-  const tt=allM.map(m=>({m,t:totals(V,m)})),tsum=f=>tt.reduce((a,p)=>a+f(p),0);
+  const sumM=V.members.filter(m=>!isGone(m)||totals(V,m).fine||totals(V,m).paid),allM=sumM.filter(m=>A||!isGone(m));
+  const ttAll=sumM.map(m=>({m,t:totals(V,m)})),tt=ttAll.filter(p=>allM.includes(p.m)),tsum=f=>ttAll.reduce((a,p)=>a+f(p),0);
   const collected=tsum(p=>p.t.paid),used=(V.expenses||[]).reduce((a,e)=>a+e.amount,0),left=collected-used;
   const nm=p=>`${esc(p.m.name)}${isGone(p.m)?'<small class="gtag">삭제됨</small>':isRest(p.m)?'<small class="rtag">휴식</small>':''}`;
   const frow=p=>`<tr class="${isGone(p.m)?'gone':''}" data-name="${esc(p.m.name.toLowerCase())}"><th scope="row">${nm(p)}</th><td>${p.t.no}</td><td>${p.t.fine?won(p.t.fine):'–'}</td><td>${p.t.paid?won(p.t.paid):'–'}</td><td>${p.t.due?`<b class="neg">${won(p.t.due)}</b>`:p.t.fine?'<span class="okc">완납</span>':'–'}</td>${A?`<td class="adm"><span class="payb"><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="-1" aria-label="${esc(p.m.name)} 낸 금액 5만원 빼기" ${dis||!p.t.paid?'disabled':''}>−</button><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="1" aria-label="${esc(p.m.name)} 낸 금액 5만원 더하기" ${dis}>+</button></span>${isGone(p.m)?`<button type="button" class="restore" data-act="restore" data-id="${esc(p.m.id)}" ${dis}>되살리기</button>`:''}</td>`:''}</tr>`;
@@ -1062,7 +1111,7 @@ function tableModal(V){
   </section>`;
   return `<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="mh">${head}
   <div class="sheet-b"><section class="secA"><h3 class="sech"><span class="sdot"></span>출석표</h3>${seasonTabs(V,n,'ts')}<div class="legend"><span>${ico('y','출석')}출석</span><span>${ico('n','결석')}결석</span><span>${ico('p','미제출')}이번 주 미제출</span><span>${ico('rv','게시 예약')}게시 예약</span><span>${ico('rs','휴식')}휴식</span><span>${ico('e','예정')}예정</span><span>${ico('x','가입 전·삭제 후')}가입 전·삭제 후</span><span class="lnote">휴식·가입 전·삭제 후는 결석이나 벌금으로 집계하지 않습니다.</span></div>
-  <div class="tw"><table class="att"><thead>${thead}</thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div></section>
+  <div class="tw"><table class="att"><thead>${thead}</thead><tbody>${rows}</tbody></table></div></section>
   ${fineTbl}
 </div></div>`;
 }
@@ -1125,6 +1174,18 @@ function postBtns(m,L){
 function resRow(r,E,dis,big){
   return `<div class="resrow${big?' big':''}">${big?'':`<span class="rlab">${IC.rv}${short(r.due)} 예약</span>`}${E?`<button type="button" class="resbtn" data-act="dres" ${dis}>예약 링크 제출</button><button type="button" class="rescan" data-act="askcancel" data-rid="${esc(r.rid)}" ${dis}>예약 취소</button>`:''}</div>`;
 }
+/* 삭제된 카드: 관리자에게만 보임 */
+function goneCard(V,m,dis){
+  const open=ui.menu[m.id],sn=Math.max(1,seasonOf(V.week).n),sr=seasonRec(V,m,sn),t=totals(V,m);
+  const pop=open?`<div class="row pop"><button class="b-edit" data-act="gactive" ${dis}>활동 상태로 되살리기</button><button class="b-rest" data-act="grest" ${dis}>휴식 상태로 되살리기</button><button class="b-clear" data-act="askpurge" ${dis}>영구 삭제</button></div>`:'';
+  return `<article class="card gone" data-id="${esc(m.id)}"><div class="face">
+    <div class="ctop"><span class="badge">삭제됨</span><button type="button" class="more-btn" data-act="menu" aria-expanded="${open?'true':'false'}" aria-label="${esc(m.name)} 카드 메뉴" title="카드 메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="18.5" cy="12" r="2.1"/></svg><span>메뉴</span></button></div>
+    <div class="who"><h3>${esc(m.name)}</h3>${snsBtns(m)}<p class="when"></p></div>
+    <div class="cbody"><div class="goneinfo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>삭제된 카드</b><small>${m.gone?`${seasonLabel(m.gone)}에 삭제`:''}</small><small>다른 멤버에게는 보이지 않으며, 로그인할 수 없습니다.</small></div></div>
+    ${pop}
+    <div class="foot">${dots(sn,sr)}${chips(V,m)}</div>
+  </div></article>`;
+}
 function card(V,m,dis){
   const so=seasonOf(V.week),off=so.brk||so.pre,rest=isRest(m);
   const A=isAdmin(),E=canEdit(m),L=off||rest?[]:linksOf(V,m.id),l=L.length>0,msg=ui.msg[m.id],mine=S.me&&S.me.id===m.id;
@@ -1179,9 +1240,16 @@ function render(){
   $('#signup').hidden=!S.signupUrl;if(S.signupUrl)$('#signupLink').href=S.signupUrl;
   if(locked){$('#board').innerHTML='';$('#modal').innerHTML='';$('#modal').dataset.v='';document.body.style.overflow='';return}
   const V=S,dis=ui.busy?'disabled':'',A=isAdmin(),me=S.me;
-  const LM=liveMembers(V),qq=ui.q.trim().toLowerCase(),LMs=[...LM.filter(m=>!isRest(m)),...LM.filter(isRest)],shown=qq?LMs.filter(m=>m.name.toLowerCase().includes(qq)):LMs;  /* 휴식 중인 카드는 맨 뒤로 */
+  /* 순서: (내 카드) → 참여 중 → 휴식 중 → 삭제된 카드(관리자만) */
+  const myId=me&&me.role==='member'?me.id:'',GM=A?V.members.filter(isGone):[];
+  const LM=liveMembers(V),qq=ui.q.trim().toLowerCase();
+  let LMs=[...LM.filter(m=>m.id===myId),...LM.filter(m=>m.id!==myId&&!isRest(m)),...LM.filter(m=>m.id!==myId&&isRest(m)),...GM];
+  if(A&&ui.goneOnly)LMs=GM;
+  const shown=qq?LMs.filter(m=>m.name.toLowerCase().includes(qq)):LMs;
+  $('#goneChk').hidden=!A;$('#goneOnly').checked=!!(A&&ui.goneOnly);
   $('#board').innerHTML=qq&&!shown.length?`<div class="empty"><h3>검색 결과가 없습니다</h3><p>‘${esc(ui.q.trim())}’ 이름의 멤버가 없습니다.</p></div>`
-    :LM.length?shown.map(m=>card(V,m,dis)).join('')
+    :A&&ui.goneOnly&&!GM.length?'<div class="empty"><h3>삭제된 카드가 없습니다</h3></div>'
+    :LMs.length?shown.map(m=>isGone(m)?goneCard(V,m,dis):card(V,m,dis)).join('')
     :`<div class="empty"><h3>아직 멤버가 없습니다</h3>${A?'<p>오른쪽에서 이름과 패스워드를 넣어 멤버를 추가해 주세요.</p>':'<p>관리자가 멤버를 등록하면 출석 카드가 표시됩니다.</p>'}</div>`;
   $('#board').classList.toggle('admin',A);
   /* 오른쪽 패널 */
@@ -1268,7 +1336,8 @@ document.addEventListener('submit',e=>{
   }else if(f.classList.contains('restf')){
     const v=(f.querySelector('input[name=ret]:checked')||{}).value;if(!v){ui.dmsg={t:'복귀 시즌을 골라 주세요.',bad:1};return render()}
     const after=r=>{ui.dlg=null;ui.restSel=null;ui.msg[id]={t:r.msg}};after.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};
-    act('setRest',[tok.get(),id,v],after);
+    const gm=S.members.find(x=>x.id===id);
+    if(gm&&isGone(gm))act('restoreMember',[tok.get(),id,'rest',v],after);else act('setRest',[tok.get(),id,v],after);
   }else if(f.classList.contains('sub'))submit(id,f.elements.u.value);
   else if(f.classList.contains('ren'))act('renameMember',[tok.get(),id,f.elements.n.value],resetUi);
   else if(f.classList.contains('pinf')){
@@ -1285,6 +1354,10 @@ document.addEventListener('click',e=>{
   if(a==='edit'){ui.edit[id]=true;ui.menu={};delete ui.msg[id];render();document.querySelector(`form.sub[data-id="${id}"] input`)?.focus()}
   else if(a==='cancel'){ui.edit[id]=false;delete ui.draft[id];render()}
   else if(a==='clear'){ui.menu={};delete ui.msg[id];act('clearLink',[tok.get(),id])}
+  else if(a==='gactive'){ui.menu={};const m=S.members.find(x=>x.id===id);ui.dmsg=null;ui.dlg={t:'confirm',id,title:'활동 상태로 되살리기',ok:'되살리기',html:`${esc(m.name)} 님의 카드를 활동 상태로 되살리시겠습니까?<br>삭제돼 있던 기간은 휴식으로 처리되어 결석·벌금이 붙지 않으며, <b>${seasonLabel(S.week)}</b>부터 출석이 다시 집계됩니다.`,fn:'restoreMember',args:[id,'active']};render()}
+  else if(a==='grest'){ui.menu={};ui.dmsg=null;ui.restSel=null;ui.dlg={t:'rest',id};render()}
+  else if(a==='askpurge'){ui.menu={};const m=S.members.find(x=>x.id===id);ui.dmsg=null;ui.dlg={t:'purge',id};render()}
+  else if(a==='dopurge'){const v=$('#purgeName')?.value||'';const done=r=>{ui.dlg=null;ui.err=r.msg||''};done.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};act('purgeMember',[tok.get(),id,v],done)}
   else if(a==='menu'){const o=!ui.menu[id];ui.menu={};ui.cdel=null;if(o)ui.menu[id]=true;render()}
   else if(a==='crename'){ui.crename=id;ui.menu={};render();document.querySelector('form.cren input')?.focus()}
   else if(a==='cask'){ui.cdel=id;render()}
@@ -1313,7 +1386,7 @@ document.addEventListener('click',e=>{
   else if(a==='logout'){tok.set('');resetUi();ui.q='';$('#q').value='';ui.pwMsg=ui.myPinMsg=ui.addMsg='';refresh()}
 });
 document.addEventListener('toggle',e=>{const t=e.target;if(t.matches&&t.matches('details.fold[id]')){ui.fold[t.id]=t.open;const M=$('#modal');if(M.dataset.v)M.dataset.v=M.dataset.v+'';}},true);
-document.addEventListener('change',e=>{const t=e.target;if(t.matches('form.restf input[name=ret]')){ui.restSel=t.value;return render()}if(t.matches('#resDate')){ui.resDate=t.value;return}if(t.matches('select[data-act=hs]')){ui.hs=Number(t.value);render()}else if(t.matches('select[data-act=ts]')){ui.ts=Number(t.value);render()}else if(t.matches('select[data-act=fsel]')){ui.fsel=Number(t.value);render()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='goneOnly'){ui.goneOnly=t.checked;ui.menu={};return render()}if(t.matches('form.restf input[name=ret]')){ui.restSel=t.value;return render()}if(t.matches('#resDate')){ui.resDate=t.value;return}if(t.matches('select[data-act=hs]')){ui.hs=Number(t.value);render()}else if(t.matches('select[data-act=ts]')){ui.ts=Number(t.value);render()}else if(t.matches('select[data-act=fsel]')){ui.fsel=Number(t.value);render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.hist||ui.table||ui.dlg)){ui.hist=null;ui.table=false;ui.dlg=null;ui.dmsg=null;ui.restSel=null;render()}});
 function fineFilter(){const box=$('#fres');if(!box)return;const q=(ui.fq||'').trim().toLowerCase();box.hidden=!q;let n=0;box.querySelectorAll('tbody tr').forEach(tr=>{const on=!!q&&tr.dataset.name.includes(q);tr.hidden=!on;if(on)n++});box.classList.toggle('empty',!!q&&!n)}
 document.addEventListener('input',e=>{if(e.target.id==='fq'){ui.fq=e.target.value;fineFilter()}});
