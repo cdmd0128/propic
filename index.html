@@ -1153,7 +1153,7 @@ body.modal-open .fab,body.modal-open .sfab,body.modal-open .sfloat{display:none!
 .dring svg .dr{fill:#f5b94a}
 .dring svg .dt{fill:#1b1433}
 /* 10. 예약·휴식 인원 */
-.dchips{display:flex;gap:4px;justify-content:center;flex-wrap:nowrap}
+.dcnt{display:flex;gap:4px;justify-content:center;flex-wrap:nowrap}
 .dc{display:inline-block;padding:2px 7px;border-radius:99px;background:#1f1836;font:700 11px/1.3 'Noto Sans KR',sans-serif;white-space:nowrap}
 .dcr{color:#f5b94a}.dcs{color:#c9bcff}
 /* 11. 휴대폰: 찾기 버튼은 ☰ 버튼 위 */
@@ -1170,7 +1170,7 @@ body.modal-open .fab,body.modal-open .sfab,body.modal-open .sfloat{display:none!
 .who{height:112px;padding-top:2px;gap:6px}
 @media (max-width:600px) and (pointer:coarse){.who{height:84px!important;padding-top:2px!important}}
 .thslot{flex:none}
-@media (max-width:600px) and (pointer:coarse){.dchips{flex-direction:column;align-items:center;gap:3px}.dc{font-size:10px;padding:1px 7px}}
+@media (max-width:600px) and (pointer:coarse){.dcnt{flex-direction:column;align-items:center;gap:3px}.dc{font-size:10px;padding:1px 7px}}
 
 /* ===== v27: 관리자 여러 장 선택 ===== */
 .selbtn{min-height:36px;padding:0 14px;border-radius:99px;border:1.5px solid #8f7cf0;background:transparent;color:#cbbfff;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer}
@@ -1227,6 +1227,108 @@ body.selmode .fab,body.selmode .sfab{display:none!important}
   body.acct-top .findbar .gonechk[hidden],body.acct-top .findbar .selbtn[hidden]{display:none}
   body.acct-top .findbar .selbtn{border-color:#c9b6ff;color:#efeaff}
 }
+
+/* ===== v28 ===== */
+/* 1. 알림: 화면 위쪽에 잠깐 떴다 사라짐 */
+.notice{position:fixed!important;top:16px;left:50%;transform:translateX(-50%);z-index:150;margin:0!important;max-width:min(560px,calc(100vw - 24px));width:max-content;padding:12px 20px!important;border-radius:14px!important;background:#221b3a!important;border:1.5px solid #8f7cf0!important;color:#efeaff!important;font-weight:700;text-align:center;box-shadow:0 16px 36px -12px rgba(0,0,0,.75);pointer-events:none;opacity:1;transition:opacity 1s ease}
+.notice.bad{border-color:#ff8a7a!important;background:#3a1f24!important;color:#ffe2dd!important}
+.notice.fade{opacity:0}
+/* 2. 삭제된 카드만 보기 */
+.gonechk{background:rgba(224,68,47,.18)!important;border:1.5px solid #ff8a7a!important;color:#fff!important}
+.gonechk input{border-color:#ffb3a8!important}
+.gonechk:has(input:checked){background:#d63a2a!important;border-color:#d63a2a!important}
+.gonechk:has(input:checked) input{background:#fff!important;border-color:#fff!important}
+.gonechk:has(input:checked) input::after{background:#d63a2a}
+@media (hover:hover) and (pointer:fine){body.acct-top .findbar .gonechk{color:#fff!important}}
+/* 4. 링 도넛 */
+.dring svg .rbase{fill:none;stroke:#0d0820;stroke-width:9}
+.dring svg .rv1{fill:none;stroke:#4bf4ac;stroke-width:9}
+.dring svg .rv2{fill:none;stroke:#f5b94a;stroke-width:9}
+.dring svg .rout{fill:none;stroke:#000;stroke-width:1.2}
+/* 5. PC 배너: [도넛][다음 시즌 / 진행 중 시즌][이번 주 · 마감까지][버튼] */
+@media (hover:hover) and (pointer:fine){
+  .sgroup{display:flex!important;flex-direction:row!important;align-items:center;gap:16px;flex:none}
+  .sstack .sinfo{display:flex!important;flex-direction:column!important;justify-content:center}
+  .sgroup .prog{flex:none;position:relative;display:grid!important;place-items:center;margin:0!important;width:190px;height:190px}
+  .sgroup .donut{grid-area:1/1;width:100%;height:100%;margin:0!important;display:block}
+  .sgroup .dring{width:100%!important;height:100%!important}
+  .sgroup .dn{justify-content:flex-start;padding-top:25%}
+  .sgroup .dn b{font-size:clamp(30px,22%,52px)!important}
+  .sgroup .dn small{font-size:12px!important;margin-top:2px}
+  .sgroup .dlbl{position:absolute;left:0;right:0;top:56%;text-align:center;font-size:12px!important;color:#fff!important;z-index:1}
+  .sgroup .dcnt{position:absolute;left:50%;top:66%;transform:translateX(-50%);z-index:1;flex-direction:row}
+  .sgroup .dc{font-size:10.5px;padding:1px 6px}
+  .sstack{display:flex;flex-direction:column;gap:10px}
+  .sstack .sinfo{width:250px;box-sizing:border-box;margin:0!important}
+  .top .meta{align-items:center!important;gap:28px!important}
+}
+/* 7. PC 오른쪽 위 계정 상자 */
+@media (hover:hover) and (pointer:fine){
+  body.acct-top #manage.side{width:240px;padding:14px!important;border-radius:18px!important;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06))!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 18px 40px -16px rgba(10,4,40,.7)!important;color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  body.acct-top #manage.open{width:300px;background:#1d1438!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+  body.acct-top #manage h2{font:400 18px/1.2 Jua,sans-serif!important;color:#fff!important;display:flex;align-items:center;gap:8px}
+  body.acct-top #manage h2::before{content:"";width:9px;height:9px;border-radius:50%;background:#4bf4ac;box-shadow:0 0 0 3px rgba(75,244,172,.25);flex:none}
+  body.acct-top #manage .acctbtn{background:rgba(255,255,255,.14)!important;border:0!important;color:#fff!important;border-radius:10px!important;height:34px;min-height:34px;font-size:13px}
+  body.acct-top #manage .acctbtn:hover{background:rgba(255,255,255,.24)!important}
+  body.acct-top #manage .logoutbtn{background:transparent!important;border:1px solid rgba(255,190,180,.55)!important;color:#ffd6cf!important;border-radius:10px!important;height:32px;min-height:32px;font-size:12.5px}
+  body.acct-top #manage .logoutbtn:hover{background:rgba(255,120,100,.2)!important}
+  body.acct-top #manage .sub3{color:#d9ceff!important}
+  body.acct-top #manage .add button{background:#fff!important;border-color:#fff!important;color:#2a1a6b!important;border-radius:10px!important}
+  body.acct-top #manage input{border-radius:10px!important}
+}
+/* 8. 휴대폰: 테마 캘린더 날짜 목록을 가로 한 줄로 (밀어서 보기) */
+@media (max-width:600px) and (pointer:coarse){
+  .thsheet .dchips{display:flex!important;overflow-x:auto;gap:8px;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .thsheet .dchips>*{flex:0 0 112px;scroll-snap-align:start}
+}
+/* 9. 카드 아래쪽 글자 크기 */
+.thline{font-size:13px!important;height:28px!important}
+.thslot{height:28px!important}
+.fchip{height:28px;font-size:13.5px}
+.wsum .hist-btn{min-height:28px;font-size:13.5px}
+@media (max-width:600px) and (pointer:coarse){.thline{font-size:12px!important;height:26px!important}.thslot{height:26px!important}.fchip{height:26px;font-size:12.5px}.wsum .hist-btn{font-size:12.5px}}
+/* 10. 창 머리 색: 기능별 테마 색 */
+.attsheet .sheet-h{background:linear-gradient(135deg,#132b23,#1a3a2f)!important;color:#e6fff3!important;border-bottom:1px solid rgba(61,255,142,.35)}
+.attsheet .sheet-h h2{color:#e6fff3}.attsheet .sheet-h .x{background:rgba(61,255,142,.14)!important;color:#e6fff3!important}
+.finesheet .sheet-h{background:linear-gradient(135deg,#34191b,#452226)!important;color:#ffece9!important;border-bottom:1px solid rgba(255,157,143,.4)}
+.finesheet .sheet-h h2{color:#ffece9}.finesheet .sheet-h .x{background:rgba(255,157,143,.16)!important;color:#ffece9!important}
+.hlpsheet .sheet-h{background:linear-gradient(135deg,#2e2914,#3d3519)!important;color:#fff6d6!important;border-bottom:1px solid rgba(255,226,122,.4)}
+.hlpsheet .sheet-h h2{color:#fff6d6}.hlpsheet .sheet-h p{color:#e8dca8!important;opacity:1}.hlpsheet .sheet-h .x{background:rgba(255,226,122,.16)!important;color:#fff6d6!important}
+/* 11. 링크 추가 제출: 그림 보러가기와 같은 크기 */
+.addlink{align-self:stretch!important;width:100%;justify-content:center;min-height:40px;font-size:14px;border-radius:99px}
+@media (max-width:600px) and (pointer:coarse){.addlink{min-height:30px;font-size:12.5px}}
+
+/* 6. 가입 신청 알림 */
+.pendbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:36px;padding:0 12px;border-radius:10px;border:0;background:#ffcf4a!important;color:#2a1a00!important;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer;animation:pnd 2s ease-in-out infinite}
+.pendbtn b{background:#2a1a00;color:#ffcf4a;border-radius:99px;padding:1px 8px;font-size:12px}
+.pendbtn.alert{background:#d63a2a!important;color:#fff!important}.pendbtn.alert b{background:#fff;color:#d63a2a}
+.pendbtn[hidden]{display:none}
+@keyframes pnd{0%,100%{box-shadow:0 0 0 0 rgba(255,207,74,.5)}50%{box-shadow:0 0 0 5px rgba(255,207,74,0)}}
+@media (prefers-reduced-motion:reduce){.pendbtn{animation:none}}
+.pendsheet{width:min(100%,620px)}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plist li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.pinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pinfo b{font-size:17px}.pinfo small{color:var(--mute);font-size:12px}
+.pdup{font-style:normal;color:#ffb3a8;font-size:12px;font-weight:700}
+.psns{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px}.psns a{color:#9fd8ff;overflow-wrap:anywhere}
+.pbtns{display:flex;flex-direction:column;gap:6px;flex:none}
+.pbtns button{min-height:34px;min-width:72px;border-radius:99px;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer;border:0}
+.pbtns .pok{background:#4bf4ac;color:#0b2a1f}.pbtns .pno{background:transparent;color:#ffb3a8;border:1.5px solid #ff8a7a}
+.pbtns button:disabled{opacity:.45;cursor:not-allowed}
+
+/* 7-1. PC 계정 상자: 한 줄로 납작하게 (배너 내용과 겹치지 않게) */
+@media (hover:hover) and (pointer:fine){
+  body.acct-top #manage.side{top:14px!important;right:18px;width:auto!important;max-width:440px;padding:8px 104px 8px 14px!important;border-radius:14px!important}
+  body.acct-top #manage .mehead,body.acct-top #manage .adminhead{flex-direction:row!important;align-items:center!important;flex-wrap:nowrap;gap:8px!important}
+  body.acct-top #manage h2{font-size:16px!important;white-space:nowrap;margin:0 4px 0 0!important}
+  body.acct-top #manage .acctbtn{width:auto!important;flex:none;height:32px!important;min-height:32px!important;padding:0 12px!important;gap:8px}
+  body.acct-top #manage .pendbtn{width:auto!important;flex:none;min-height:32px;height:32px}
+  body.acct-top #manage .logoutbar{position:absolute!important;top:8px;right:8px;margin:0!important}
+  body.acct-top #manage .logoutbtn{width:88px!important;height:32px!important;min-height:32px!important}
+  body.acct-top #manage.open{width:360px!important;max-width:none;padding-right:14px!important}
+  body.acct-top #manage.open .mehead,body.acct-top #manage.open .adminhead{margin-right:92px}
+}
 </style>
 </head>
 <body>
@@ -1234,7 +1336,7 @@ body.selmode .fab,body.selmode .sfab{display:none!important}
 <header class="band top">
   <div class="wrap">
 
-    <div class="titlerow"><h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK</span></h1><div class="prog"><div class="donut" id="donut"></div><span class="lbl dlbl" id="dlblTxt">참여 중</span><span class="dchips" id="dchips"></span></div></div>
+    <div class="titlerow"><h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK</span></h1><div class="prog"><div class="donut" id="donut"></div><span class="lbl dlbl" id="dlblTxt">참여 중</span><span class="dcnt" id="dchips"></span></div></div>
     <div class="meta">
       <div class="tblock"><div class="trange"><span class="lbl">이번 주</span><strong id="range">-</strong></div><div class="tleft"><span class="lbl">마감까지</span><strong id="left">-</strong></div></div>
       <div class="sinfo scur"><span class="lbl"><i class="live" aria-hidden="true"></i><span id="seasonLbl">진행 중인 시즌</span></span><strong id="season">-</strong><span class="ssub" id="seasonSub"></span></div>
@@ -1291,7 +1393,7 @@ body.selmode .fab,body.selmode .sfab{display:none!important}
         <p id="myPinMsg" class="msg" hidden></p>
       </div>
       <div id="adminArea" hidden>
-        <div class="adminhead"><h2>멤버 관리</h2><button type="button" class="acctbtn" data-act="acct" aria-expanded="false">멤버 추가 · 비밀번호 <b aria-hidden="true">▾</b></button></div>
+        <div class="adminhead"><h2>멤버 관리</h2><button type="button" class="pendbtn" id="pendBtn" data-act="pend" hidden><span aria-hidden="true">🔔</span> 가입 신청 <b id="pendN">0</b></button><button type="button" class="acctbtn" data-act="acct" aria-expanded="false">설정 <b aria-hidden="true">▾</b></button></div>
         <form id="addForm" class="add pwf">
           <input id="addName" maxlength="20" placeholder="새 멤버 이름" autocomplete="off" aria-label="새 멤버 이름">
           <input id="addPin" maxlength="12" placeholder="패스워드 (4자 이상)" autocomplete="off" aria-label="새 멤버 패스워드">
@@ -1320,7 +1422,7 @@ body.selmode .fab,body.selmode .sfab{display:none!important}
 </main>
 </div>
 <script>
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){const mg=document.getElementById('manage'),tp=document.querySelector('.top');if(mg&&tp){tp.appendChild(mg);const fb=document.getElementById('findBox'),bc=document.querySelector('.btncol');if(fb&&bc)bc.appendChild(fb);document.body.classList.add('acct-top')}}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const mg=document.getElementById('manage'),tp=document.querySelector('.top');if(mg&&tp){tp.appendChild(mg);{const meta=tp.querySelector('.meta'),pg=tp.querySelector('.titlerow .prog'),sn=tp.querySelector('.sinfo.snext'),sc=tp.querySelector('.sinfo.scur');if(meta&&pg&&sn&&sc){const g=document.createElement('div');g.className='sgroup';const st=document.createElement('div');st.className='sstack';st.append(sn,sc);g.append(pg,st);meta.prepend(g)}}const fb=document.getElementById('findBox'),bc=document.querySelector('.btncol');if(fb&&bc)bc.appendChild(fb);document.body.classList.add('acct-top')}}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.documentElement.style.setProperty('--pw',Math.max(1320,(screen.availWidth||screen.width||1320))+'px');
 </script>
 <script>
@@ -1350,10 +1452,10 @@ function call(fn,...args){
     google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(new Error(String(e&&e.message||e).replace(/^Error:\s*/,''))))[fn](...args);
   });
 }
-const BUSY={login:'로그인하는 중…',submitLink:'링크를 제출하는 중…',clearLink:'링크를 지우는 중…',reservePost:'게시 예약을 저장하는 중…',fulfillReserve:'예약 링크를 제출하는 중…',cancelReserve:'게시 예약을 취소하는 중…',setRest:'휴식을 저장하는 중…',endRest:'복귀를 저장하는 중…',addTheme:'테마를 제안하는 중…',toggleTheme:'테마 참여를 저장하는 중…',deleteTheme:'테마를 삭제하는 중…',deleteMember:'카드를 삭제하는 중…',purgeMember:'영구 삭제하는 중…',bulkMembers:'선택한 카드를 처리하는 중…',restoreMember:'카드를 복구하는 중…',addMember:'멤버를 추가하는 중…',setPaid:'납부 기록을 저장하는 중…',addExpense:'사용 내역을 저장하는 중…',deleteExpense:'사용 내역을 지우는 중…'};
+const BUSY={login:'로그인하는 중…',submitLink:'링크를 제출하는 중…',clearLink:'링크를 지우는 중…',reservePost:'게시 예약을 저장하는 중…',fulfillReserve:'예약 링크를 제출하는 중…',cancelReserve:'게시 예약을 취소하는 중…',setRest:'휴식을 저장하는 중…',endRest:'복귀를 저장하는 중…',addTheme:'테마를 제안하는 중…',toggleTheme:'테마 참여를 저장하는 중…',deleteTheme:'테마를 삭제하는 중…',deleteMember:'카드를 삭제하는 중…',purgeMember:'영구 삭제하는 중…',bulkMembers:'선택한 카드를 처리하는 중…',approveSignup:'가입을 승인하는 중…',rejectSignup:'가입 신청을 거부하는 중…',reopenSignup:'가입 폼을 다시 여는 중…',restoreMember:'카드를 복구하는 중…',addMember:'멤버를 추가하는 중…',setPaid:'납부 기록을 저장하는 중…',addExpense:'사용 내역을 저장하는 중…',deleteExpense:'사용 내역을 지우는 중…'};
 async function act(fn,args,after){
   if(ui.busy)return;
-  ui.busy=true;ui.busyMsg=BUSY[fn]||'저장하는 중…';ui.err='';render();
+  ui.busy=true;ui.busyMsg=BUSY[fn]||'저장하는 중…';ui.err='';ui.errBad=false;render();
   try{
     const r=await call(fn,...args);
     if(r.token)tok.set(r.token);
@@ -1361,7 +1463,7 @@ async function act(fn,args,after){
     if(S.me===null&&tok.get()&&fn!=='getState'){tok.set('')}
     ui.busy=false;
     if(after)after(r);
-  }catch(e){ui.busy=false;ui.err=e.message;if(after&&after.fail)after.fail(e)}
+  }catch(e){ui.busy=false;ui.err=e.message;ui.errBad=true;if(after&&after.fail)after.fail(e)}
   render();
 }
 async function refresh(silent){
@@ -1631,7 +1733,7 @@ function tableModal(V){
     ${A?`<form class="expf"><input name="d" type="date" value="${ymdKst(Date.now())}" aria-label="사용 날짜" ${dis}><input name="a" type="number" min="100" step="100" inputmode="numeric" placeholder="금액(원)" aria-label="사용 금액(100원 단위)" ${dis}><input name="m" maxlength="60" placeholder="사용 내용" aria-label="사용 내용" ${dis}><button ${dis}>기록</button></form>${ui.expMsg?`<p class="msg ${ui.expMsg.bad?'bad':''}">${esc(ui.expMsg.t)}</p>`:''}`:''}
   </section>`;
   if(FIN)return `<div class="sheet wide finesheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head}<div class="sheet-b">${fineTbl}</div></div>`;
-  return `<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="mh">${head}
+  return `<div class="sheet wide attsheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head}
   <div class="sheet-b"><section class="secA"><h3 class="sech"><span class="sdot"></span>출석표</h3>${seasonTabs(V,n,'ts')}<div class="legend"><span>${ico('y','출석')}출석</span><span>${ico('n','결석')}결석</span><span>${ico('p','미제출')}이번 주 미제출</span><span>${ico('rv','게시 예약')}게시 예약</span><span>${ico('rs','휴식')}휴식</span><span>${ico('e','예정')}예정</span><span>${ico('x','가입 전·삭제 후')}가입 전·삭제 후</span><span class="lnote">휴식·가입 전·삭제 후는 결석이나 벌금으로 집계하지 않습니다.</span></div>
   <div class="tw"><table class="att"><thead>${thead}</thead><tbody>${rows}</tbody></table></div></section>
 </div></div>`;
@@ -1656,10 +1758,10 @@ function header(){
   const act_=liveMembers(S).filter(m=>!isRest(m)||(m.restFrom&&m.restFrom>cur)),n=act_.length,rs=liveMembers(S).length-n;
   const isAtt=m=>linksOf(S,m.id).length||cur in(((S.att||{})[m.id])||{}),isRes=m=>!isAtt(m)&&resLive(resFor(S,m.id,cur));
   const ok=so.brk||so.pre?0:act_.filter(isAtt).length,rv=so.brk||so.pre?0:act_.filter(isRes).length;
-  /* 점으로 된 링: 참여 인원 수만큼 점, 출석한 만큼 진하게 */
-  const N=Math.max(n,1),dr=Math.max(1.8,Math.min(4.6,Math.PI*26/N*0.55));
-  const dots_=Array.from({length:n},(_,k)=>{const a=-Math.PI/2+2*Math.PI*k/N;return `<circle class="${k<ok?'dv':k<ok+rv?'dr':'dt'}" cx="${(32+26*Math.cos(a)).toFixed(2)}" cy="${(32+26*Math.sin(a)).toFixed(2)}" r="${dr.toFixed(2)}"/>`}).join('');
-  const html=`<svg viewBox="0 0 64 64" aria-hidden="true">${dots_}</svg><span class="dn"><b>${ok}</b><small>출석</small></span>`;
+  /* 링: 출석(비취) → 게시 예약(주황) → 미제출(검정) 순서로 채움, 바깥·안쪽 테두리는 검은 선 */
+  const C=2*Math.PI*26,N=Math.max(n,1),seg=(cls,from,len)=>len>0?`<circle class="${cls}" cx="32" cy="32" r="26" stroke-dasharray="${(len/N*C).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-from/N*C).toFixed(2)}" transform="rotate(-90 32 32)"/>`:'';
+  const ringSvg=`<circle class="rbase" cx="32" cy="32" r="26"/>${seg('rv1',0,ok)}${seg('rv2',ok,rv)}<circle class="rout" cx="32" cy="32" r="30.6"/><circle class="rout" cx="32" cy="32" r="21.4"/>`;
+  const html=`<svg viewBox="0 0 64 64" aria-hidden="true">${ringSvg}</svg><span class="dn"><b>${ok}</b><small>출석</small></span>`;
   const D=$('#donut');const t=so.brk||so.pre?'휴식 주간이라 집계하지 않습니다':`참여 중 ${n}명 중 ${ok}명 출석, ${rv}명 게시 예약, 휴식 ${rs}명`;
   const full=`<div class="dring" role="img" aria-label="${t}">${html}</div>`;$('#dlblTxt').textContent=so.brk||so.pre?'휴식 주간':`참여 중 ${n}명`;{const ch=so.brk||so.pre?'':`<b class="dc dcr">예약 ${rv}명</b><b class="dc dcs">휴식 ${rs}명</b>`;const E=$('#dchips');if(E.dataset.v!==ch){E.dataset.v=ch;E.innerHTML=ch}}
   if(D.dataset.v!==full){D.dataset.v=full;D.innerHTML=full}
@@ -1733,6 +1835,12 @@ function bulkModal(V){
   return `<div class="sheet small" role="alertdialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">${BULK_NM[k]} · ${ms.length}장</h2></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div><div class="sheet-b"><div class="warnbox${k==='purge'||k==='delete'?' danger-box':''}">${note}</div>${names}
     ${k==='purge'?`<p>계속하려면 아래에 <b>영구 삭제</b>를 정확히 입력해 주세요.</p><input id="bulkConfirm" type="text" autocomplete="off" placeholder="영구 삭제" aria-label="확인 문구 입력" ${dis}>`:''}${msg}
     <div class="dbtns"><button type="button" class="${k==='purge'||k==='delete'?'danger':''}" data-act="bulkdo" ${dis}>${BULK_NM[k]}</button><button type="button" class="ghost" data-act="mclose">취소</button></div></div></div>`;
+}
+function pendModal(V){
+  const P=V.pend||[],dis=ui.busy?'disabled':'';
+  const blk=V.signupBlock?`<div class="warnbox danger-box"><b>⚠ 가입 폼이 자동으로 닫혀 있습니다.</b><br>${esc(V.signupBlock)} — 짧은 시간에 신청이 몰려 비정상 접수로 판단했습니다. 몰린 신청은 '차단'으로 표시되어 목록에 나오지 않습니다(‘가입 승인 대기’ 탭에서 확인 가능).<div class="dbtns"><button type="button" data-act="reopen" ${dis}>확인했습니다 · 폼 다시 열기</button></div></div>`:'';
+  const list=P.length?`<ul class="plist">${P.map(p=>`<li><div class="pinfo"><b>${esc(p.name)}</b><small>${esc(p.at)} 신청</small>${p.dup?'<em class="pdup">같은 이름의 멤버가 이미 있습니다</em>':''}${p.sns.length?`<span class="psns">${p.sns.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,40))}</a>`).join('')}</span>`:''}</div><div class="pbtns"><button type="button" class="pok" data-act="papprove" data-pid="${esc(p.pid)}" ${dis||p.dup?'disabled':''}>승인</button><button type="button" class="pno" data-act="preject" data-pid="${esc(p.pid)}" ${dis}>거부</button></div></li>`).join('')}</ul>`:'<p class="rnote">승인을 기다리는 가입 신청이 없습니다.</p>';
+  return `<div class="sheet pendsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">가입 신청</h2><p>승인하면 바로 멤버가 되어 로그인할 수 있습니다</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div><div class="sheet-b">${blk}${list}</div></div>`;
 }
 function helpModal(){
   return `<div class="sheet hlpsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">도움말</h2><p>출석부 사용법과 규칙</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div><div class="sheet-b"><ul class="help hlpl">${$('#helpList').innerHTML}</ul></div></div>`;
@@ -1830,7 +1938,11 @@ function moveBtns(V,m,dis){
 function render(){
   const nt=$('#notice'),msgs=[];
   if(ui.err)msgs.push(ui.err);
-  nt.hidden=!msgs.length;nt.textContent=msgs.join(' ');
+  /* 알림: 화면 위에 잠깐 떴다가(1.5초, 오류는 4초) 1초 동안 서서히 사라짐 — 레이아웃을 밀지 않음 */
+  {const txt=msgs.join(' ');if(txt!==nt.dataset.t){nt.dataset.t=txt;clearTimeout(nt._t1);clearTimeout(nt._t2);nt.classList.remove('fade');nt.classList.toggle('bad',!!ui.errBad);
+    if(txt){nt.textContent=txt;nt.hidden=false;const hold=ui.errBad?4000:1500;nt._t1=setTimeout(()=>nt.classList.add('fade'),hold);nt._t2=setTimeout(()=>{nt.hidden=true;nt.classList.remove('fade');if(ui.err===txt){ui.err='';ui.errBad=false}nt.dataset.t=''},hold+1000)}
+    else nt.hidden=true}}
+  Object.entries(ui.msg||{}).forEach(([k,m])=>{if(m&&!m.bad&&!m.tm)m.tm=setTimeout(()=>{if(ui.msg[k]===m){delete ui.msg[k];render()}},2500)});
   {const L=$('#loader');L.hidden=!ui.busy;if(ui.busy)$('#loaderTxt').textContent=ui.busyMsg||'저장하는 중…';}
   if(!S)return;
   /* 로그인 전: 로그인 창만 표시됩니다 */
@@ -1859,21 +1971,22 @@ function render(){
   $('#board').classList.toggle('admin',A);bulkUi(shown);BD.scrollLeft=keepX;carSync();if(!BD.style.zoom||!BD.dataset.fit){fitCards();if(BD.querySelector('.card'))BD.dataset.fit=1}
   /* 오른쪽 패널 */
   $('#meArea').hidden=!(me&&me.role==='member');$('#adminArea').hidden=!A;
+  {const pn=(V.pend||[]).length,blk=!!V.signupBlock,pb=$('#pendBtn');pb.hidden=!A||(!pn&&!blk);$('#pendN').textContent=blk?'차단됨':pn;pb.classList.toggle('alert',blk);if(A&&ui.pend===undefined&&pn){ui.pendSeen=pn}}
   if(me&&me.role==='member')$('#meName').textContent=me.name+' 님';
   [['#pwMsg','pwMsg'],['#myPinMsg','myPinMsg'],['#addMsg','addMsg']].forEach(([s,k])=>{const el=$(s);el.hidden=!ui[k];el.textContent=ui[k]});
   document.querySelectorAll('#manage input,#manage select,#manage button').forEach(el=>{el.disabled=ui.busy});
   renderList(V,dis);
   const hm=ui.hist&&V.members.find(m=>m.id===ui.hist),mt=ui.myth&&V.members.find(m=>m.id===ui.myth);
   let html,fhtml='';
-  if(isPC()){fhtml=ui.theme?themeModal(V):ui.table?tableModal(V):'';html=ui.bulk?bulkModal(V):mt?myThemesModal(V,mt):hm?histModal(V,hm):ui.dlg?dlgModal(V):ui.help?helpModal():''}
-  else html=ui.bulk?bulkModal(V):ui.theme?themeModal(V):mt?myThemesModal(V,mt):ui.table?tableModal(V):hm?histModal(V,hm):ui.dlg?dlgModal(V):ui.help?helpModal():'';
+  if(isPC()){fhtml=ui.theme?themeModal(V):ui.table?tableModal(V):'';html=ui.pend?pendModal(V):ui.bulk?bulkModal(V):mt?myThemesModal(V,mt):hm?histModal(V,hm):ui.dlg?dlgModal(V):ui.help?helpModal():''}
+  else html=ui.pend?pendModal(V):ui.bulk?bulkModal(V):ui.theme?themeModal(V):mt?myThemesModal(V,mt):ui.table?tableModal(V):hm?histModal(V,hm):ui.dlg?dlgModal(V):ui.help?helpModal():'';
   {const F=$('#float');if(F.dataset.v!==fhtml){const y=F.querySelector('.sheet-b')?.scrollTop||0,same=!!F.dataset.v&&!!fhtml&&F.dataset.k===(ui.theme?'theme':String(ui.table));F.dataset.v=fhtml;F.dataset.k=ui.theme?'theme':String(ui.table);F.innerHTML=fhtml?`<div class="fwin">${fhtml}</div>`:'';if(same&&F.querySelector('.sheet-b'))F.querySelector('.sheet-b').scrollTop=y}}
   const M=$('#modal');
   if(M.dataset.v!==html){const y=M.querySelector('.sheet-b')?.scrollTop||0,same=!!M.dataset.v&&!!html;M.dataset.v=html;M.innerHTML=html?`<div class="modal" data-act="mback">${html}</div>`:'';
     if(same&&M.querySelector('.sheet-b'))M.querySelector('.sheet-b').scrollTop=y;else if(html)M.querySelector('.x')?.focus()}
   fineFilter();sizeSheets();
   document.body.style.overflow=html?'hidden':'';document.body.classList.toggle('modal-open',!!html);
-  header();
+  header();sizeDonut();
   if(isPC()&&BD.querySelector('.card'))fitCards();
   centerBodies();
 }
@@ -1967,6 +2080,10 @@ document.addEventListener('click',e=>{
   if(Object.values(ui.menu).some(Boolean)&&!e.target.closest('.pop,.more-btn')){ui.menu={};ui.cdel=null;render()}
   if(!b)return;
   const id=b.closest('[data-id]')?.dataset.id||(ui.dlg&&ui.dlg.id),a=b.dataset.act;
+  if(a==='pend'){ui.pend=true;ui.drawerClose=true;document.body.classList.remove('drawer-open');render();return}
+  else if(a==='papprove'){act('approveSignup',[tok.get(),b.dataset.pid],r=>{ui.err=r.msg||''});return}
+  else if(a==='preject'){act('rejectSignup',[tok.get(),b.dataset.pid],r=>{ui.err=r.msg||''});return}
+  else if(a==='reopen'){act('reopenSignup',[tok.get()],r=>{ui.err=r.msg||''});return}
   if(a==='selmode'){ui.sel=ui.sel?null:new Set();ui.menu={};render();return}
   else if(a==='selcard'){if(!ui.sel)return;ui.sel.has(id)?ui.sel.delete(id):ui.sel.add(id);render();return}
   else if(a==='selall'){const vis=[...document.querySelectorAll('#board .card[data-id]')].map(c=>c.dataset.id);const all=vis.length&&vis.every(x=>ui.sel.has(x));vis.forEach(x=>all?ui.sel.delete(x):ui.sel.add(x));render();return}
@@ -2030,11 +2147,11 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='goneOnly'){ui
 function isPC(){return matchMedia('(hover:hover) and (pointer:fine)').matches}
 function closeTop(fl){
   const closeFloat=()=>{ui.theme=false;ui.thDel=null;ui.table=false};
-  const closeModal=()=>{ui.myth=null;ui.hist=null;ui.dlg=null;ui.dmsg=null;ui.restSel=null;ui.help=false;ui.bulk=null};
+  const closeModal=()=>{ui.myth=null;ui.hist=null;ui.dlg=null;ui.dmsg=null;ui.restSel=null;ui.help=false;ui.bulk=null;ui.pend=false};
   if(!isPC()){closeFloat();closeModal();return}
-  if(fl)closeFloat();else if(ui.myth||ui.hist||ui.dlg||ui.help||ui.bulk)closeModal();else closeFloat();
+  if(fl)closeFloat();else if(ui.myth||ui.hist||ui.dlg||ui.help||ui.bulk||ui.pend)closeModal();else closeFloat();
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.hist||ui.table||ui.dlg||ui.theme||ui.myth||ui.help||ui.bulk)){closeTop(false);render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.hist||ui.table||ui.dlg||ui.theme||ui.myth||ui.help||ui.bulk||ui.pend)){closeTop(false);render()}});
 /* 휴대폰: 넘겨보기(캐러셀) / 세로 목록 */
 ui.view='car';
 function applyView(){const car=ui.view!=='list';document.body.classList.toggle('view-car',car);document.querySelectorAll('#viewTg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===(car?'car':'list'))));carSync()}
@@ -2082,7 +2199,8 @@ function fitCards(){
   let z=Math.max(.55,Math.min(1,hr/MINCH));const ch=Math.max(MINCH,Math.min(620,hr/z));
   B.style.setProperty('--chx',ch.toFixed(1)+'px');
   const W=B.parentElement.clientWidth,cw=272;
-  const setCols=()=>{const inner=W/z;let n=Math.max(1,Math.round((inner+gap)/(cw+gap)));while(n>1&&(inner-gap*(n-1))/n<240)n--;while((inner-gap*n)/(n+1)>=240&&(inner-gap*(n-1))/n>300)n++;B.style.setProperty('grid-template-columns',`repeat(${n},minmax(0,1fr))`,'important')};
+  const setCols=()=>{const inner=W/z;let n=Math.max(1,Math.round((inner+gap)/(cw+gap)));while(n>1&&(inner-gap*(n-1))/n<240)n--;while((inner-gap*n)/(n+1)>=240&&(inner-gap*(n-1))/n>300)n++;const cnt=B.querySelectorAll(':scope>.card').length,w=(inner-gap*(n-1))/n;
+    if(cnt&&cnt<n){B.style.setProperty('grid-template-columns',`repeat(${cnt},${w.toFixed(2)}px)`,'important');B.style.setProperty('justify-content','center','important')}else{B.style.setProperty('grid-template-columns',`repeat(${n},minmax(0,1fr))`,'important');B.style.removeProperty('justify-content')}};
   B.style.zoom=z.toFixed(4);setCols();
   /* 실제 두 번째 줄 아래끝을 재서 한 번 더 맞춤 */
   const cs=[...B.querySelectorAll(':scope>.card')];
@@ -2092,6 +2210,7 @@ function fitCards(){
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{const B=$('#board');if(B&&B.dataset.fit)fitCards()});
 addEventListener('resize',()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)fitCards()});
 /* 카드 가운데 영역(링크·예약·휴식 정보 등)이 카드의 세로 정중앙에 오도록 위아래 여백을 맞춤 */
+function sizeDonut(){const st=document.querySelector('.sgroup .sstack'),pg=document.querySelector('.sgroup .prog');if(!st||!pg)return;const h=st.offsetHeight;if(h&&pg.dataset.h!==String(h)){pg.dataset.h=h;pg.style.width=pg.style.height=h+'px'}}
 function centerBodies(){
   document.querySelectorAll('#board .card .cbody').forEach(cb=>{const f=cb.parentElement;if(!f||!f.clientHeight)return;
     cb.style.removeProperty('padding-top');cb.style.removeProperty('padding-bottom');
