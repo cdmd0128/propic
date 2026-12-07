@@ -616,6 +616,81 @@ details.fold .fbody{padding:10px 0 0!important}
 .srow:hover{background:rgba(255,255,255,.09)}
 .srow.on{border-color:#ffa64a;background:rgba(255,170,70,.12)}
 .srow span{color:var(--mute)}.srow em{margin-left:auto;font-style:normal;font-weight:700}
+
+/* ===== v15 ===== */
+/* 추가 제출 버튼 */
+.addlink{align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:99px;border:1.5px dashed currentColor;background:transparent;color:var(--ink);font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer;white-space:nowrap}
+.addlink b{font-size:16px;line-height:1}
+.addlink:hover{background:rgba(255,255,255,.08)}
+.card.ok .addlink{color:#0b3d2c;border-color:rgba(11,42,31,.55)}.card.ok .addlink:hover{background:rgba(255,255,255,.35)}
+/* 5. 테두리 빛: 마스크 대신 카드 뒤에 깔아 모바일(사파리)에서도 회전이 보이게 */
+.ring{z-index:0!important;padding:0!important;-webkit-mask:none!important;mask:none!important;inset:-2px!important;border-radius:22px!important}
+.card.ok .face{z-index:1}
+.ring i,.halo i{width:1400px!important;height:1400px;aspect-ratio:auto!important}
+/* 2. 마우스 오버 확대: 깨짐 방지 */
+@media (hover:hover) and (pointer:fine){
+  .card{will-change:auto!important;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .card:hover,.card:focus-within{transform:translate3d(0,-8px,0) scale(1.06)}
+  .board:hover .card:not(:hover):not(:focus-within){filter:none!important}
+  .card:hover .face,.card:focus-within .face{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#2b2f38}
+  .card.ok:hover .face,.card.ok:focus-within .face{background-color:#4bf4ac}
+  .card.rest:hover .face{background:linear-gradient(160deg,#2c2944,#24223a)}
+}
+/* 4·6. 휴대폰: 콤팩트 카드, 잘림·겹침 없음 */
+@media (max-width:600px) and (pointer:coarse){
+  .card{--ch:404px}
+  .face{padding:10px!important;gap:8px!important}
+  .ctop{min-height:28px;gap:4px;flex-wrap:nowrap}
+  .badge{height:24px;padding:0 8px;font-size:11px;gap:4px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .badge i{width:6px;height:6px}
+  .card.mine .badge::after{margin-left:4px;padding:0 5px;font-size:10px;line-height:16px}
+  .more-btn{flex:none;height:28px!important;min-height:28px!important;padding:0 9px!important}
+  .more-btn span{display:none}
+  .who{height:88px!important;padding-top:4px!important;gap:5px!important}
+  .who h3{font-size:28px}
+  .sns{gap:6px!important}.sn{width:28px!important;height:28px!important}.sn img{inset:4px!important;width:20px!important;height:20px!important}
+  .when{font-size:11px;line-height:1.3}
+  .cbody{gap:6px!important;padding:4px 3px!important}
+  .post{min-height:38px!important;font-size:min(14px,8cqw)!important;letter-spacing:-.04em;padding:0 34px 0 8px!important}
+  .posts{gap:6px}
+  .posts.multi .post{min-height:34px!important;font-size:min(13px,7.4cqw)!important}
+  .post>span{text-overflow:clip!important}
+  .post .pfi{width:26px!important;height:26px!important;right:5px!important}
+  .posts.multi .post .pfi{width:24px!important;height:24px!important}
+  .waiting{min-height:40px;font-size:12px!important;padding:6px 8px!important;border-radius:14px!important;flex-direction:column}
+  form.sub{gap:5px}form.sub input{height:38px;min-height:38px;font-size:16px;padding:0 8px}form.sub button{height:38px;min-height:38px;padding:0 10px;font-size:13px}
+  .addlink{min-height:30px;padding:0 10px;font-size:12px}
+  .resrow .rlab{font-size:11px}
+  .resbtn,.rescan,.backbtn{min-height:32px!important;padding:0 8px!important;font-size:12px!important}
+  .restinfo{padding:6px!important;gap:1px}.restinfo span{font-size:11px}.restinfo b{font-size:17px!important}.restinfo small{font-size:11px}
+  .waiting.rv{flex-direction:column}
+  .foot{gap:6px!important;padding-top:8px!important}
+  .sdots{flex-direction:row!important;gap:6px!important}
+  .sdots .slbl{font-size:11px}
+  .sdots ol{gap:4px}
+  .sdots .c{width:22px!important;height:22px!important}
+  .sdots li small{font-size:9.5px}
+  .wsum{gap:5px;flex-wrap:nowrap}
+  .fchip{height:24px;padding:0 7px;font-size:11px}
+  .wsum button{min-height:26px;padding:0 7px;font-size:11.5px}
+  .row.pop{top:44px;left:6px;right:6px;padding:8px}
+  .msg{font-size:11.5px}
+  .fchip .fl{display:none}
+}
+@media (max-width:359px) and (pointer:coarse){
+  .board{grid-template-columns:minmax(0,1fr)!important}
+  .card{--ch:410px}
+}
+/* 6. 휴대폰 상단 배너 · 패널: 넘치거나 겹치지 않게 */
+@media (max-width:600px) and (pointer:coarse){
+  .meta{gap:12px 16px}
+  .meta>div{min-width:0;max-width:100%}
+  .meta strong{white-space:normal;overflow-wrap:anywhere}
+  .sinfo .ssub{white-space:normal}
+  h1{font-size:min(44px,11.5vw)}
+  .tbl-btn{max-width:100%;white-space:normal;text-align:left;line-height:1.3;padding:8px 14px}
+  .findbar,.side{min-width:0}
+}
 </style>
 </head>
 <body>
@@ -860,7 +935,7 @@ function dots(n,r){
 }
 function chips(V,m){
   const t=totals(V,m);
-  const f=!t.fine?'<span class="fchip z">벌금 없음</span>':t.due?`<span class="fchip due">벌금 미납 ${won(t.due)}</span>`:'<span class="fchip ok">벌금 완납</span>';
+  const f=!t.fine?'<span class="fchip z">벌금 없음</span>':t.due?`<span class="fchip due"><span class="fl">벌금&nbsp;</span>미납 ${won(t.due)}</span>`:'<span class="fchip ok">벌금 완납</span>';
   return `<div class="wsum">${f}<button type="button" class="hist-btn" data-act="hist" aria-haspopup="dialog">기록 보기</button></div>`;
 }
 const fmtY=ms=>{const d=new Date(ms+H9);return `${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${WD[d.getUTCDay()]})`};
@@ -1035,7 +1110,6 @@ function snsBtns(m){
 function menuPop(V,m,dis,o){
   const A=isAdmin(),E=canEdit(m),b=[];
   if(A&&ui.cdel===m.id)return `<div class="row pop"><p class="popq">카드를 삭제하시겠습니까?<br><small>출석·벌금 기록은 유지됩니다.</small></p><button class="b-clear" data-act="del" ${dis}>삭제</button><button class="b-cancel" data-act="cdcancel">취소</button></div>`;
-  if(E&&o.canAdd)b.push(`<button class="b-edit" data-act="edit" ${dis}>${o.n?'링크 추가 제출':'링크 제출'}</button>`);
   if(E&&o.n)b.push(`<button class="b-clear" data-act="dlinks" ${dis}>제출한 링크 삭제</button>`);
   if(E&&o.canRes)b.push(`<button class="b-res" data-act="dreserve" ${dis}>게시 예약</button>`);
   if(E)b.push(`<button class="b-edit" data-act="dsns" ${dis}>SNS 링크 관리</button>`);
@@ -1070,7 +1144,7 @@ function card(V,m,dis){
       ${E?`<button type="button" class="backbtn" data-act="askback" ${dis}>지금 복귀하기</button>${pend.length?`<button type="button" class="resbtn" data-act="dres" ${dis}>예약 링크 제출</button>`:''}`:''}`;
   }else if(curLive)body=`<p class="waiting rv"><span>${esc(fmtD(curRes.due))}</span> <span>게시 예정 (예약)</span></p>${resRow(curRes,E,dis,true)}`;
   else if(ed)body=(l?postBtns(m,L):'')+form;
-  else if(l)body=postBtns(m,L);
+  else if(l)body=postBtns(m,L)+(E&&canAdd&&L.length<10?`<button type="button" class="addlink" data-act="edit" ${dis}><b aria-hidden="true">+</b> 링크 추가 제출</button>`:'');
   else if(off)body=`<p class="waiting"><span>휴식 주간입니다</span> <span>${fmt(startOf(seasonKeys(so.pre?1:so.n+1)[0])).replace(/\(.\)$/,'')}부터 시즌 ${so.pre?1:so.n+1}</span></p>`;
   else body='<p class="waiting"><span>이번 주 게시글이</span> <span>아직 없습니다</span></p>';
   if(!rest&&past.length)body+=past.map(r=>resRow(r,E,dis,false)).join('');
@@ -1141,7 +1215,7 @@ const resetUi=()=>{ui.edit={};ui.draft={};ui.menu={};ui.cdel=null;ui.crename=nul
 function submit(id,raw){
   ui.draft[id]=raw;
   if(!tweetOk(raw)){ui.msg[id]={t:LINK_HELP,bad:1};return render()}
-  const after=r=>{resetUi();ui.msg[id]={t:r.msg||'저장했습니다.'}};
+  const after=r=>{resetUi();delete ui.msg[id]};
   after.fail=e=>{ui.msg[id]={t:e.message,bad:1};ui.err=''};
   act('submitLink',[tok.get(),id,raw],after);
 }
@@ -1180,7 +1254,7 @@ document.addEventListener('submit',e=>{
     act('reservePost',[tok.get(),id,d],after);
   }else if(f.classList.contains('resl')){
     const u=f.elements.u.value;if(!tweetOk(u)){ui.dmsg={t:LINK_HELP,bad:1};return render()}
-    const after=r=>{ui.dmsg={t:r.msg}};after.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};
+    const after=r=>{ui.dmsg=null;if(ui.dlg&&!pendingRes(S,ui.dlg.id).length)ui.dlg=null};after.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};
     act('fulfillReserve',[tok.get(),f.dataset.rid,u],after);
   }else if(f.classList.contains('snsf')){
     const done=r=>{ui.dmsg={t:r.msg}};done.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};
@@ -1202,10 +1276,6 @@ document.addEventListener('submit',e=>{
     if(p.length<4){ui.err='패스워드는 4자 이상으로 정해 주세요.';return render()}
     act('setMemberPin',[tok.get(),id,p],r=>{resetUi();ui.err=r.msg||''});
   }
-});
-document.addEventListener('paste',e=>{
-  const i=e.target;if(!(i.name==='u'&&i.closest('form.sub')))return;
-  setTimeout(()=>{if(tweetOk(i.value))submit(i.closest('form').dataset.id,i.value)},0);
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');
