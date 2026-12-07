@@ -1329,6 +1329,91 @@ body.selmode .fab,body.selmode .sfab{display:none!important}
   body.acct-top #manage.open{width:360px!important;max-width:none;padding-right:14px!important}
   body.acct-top #manage.open .mehead,body.acct-top #manage.open .adminhead{margin-right:92px}
 }
+
+/* ===== v29 ===== */
+/* 9. 버튼 2×2 */
+.btncol .topbtns{gap:8px!important}
+.brow .tbl-btn{padding:0 12px!important}
+/* 4. 창 머리 색(테마별) · 테두리 검정 */
+.sheet.attsheet .sheet-h:not(.thm-h){background:linear-gradient(135deg,#0f5c3e,#13784f)!important;color:#eafff4!important;border-bottom:1px solid rgba(61,255,142,.45)}
+.sheet.attsheet .sheet-h:not(.thm-h) h2{color:#eafff4}.sheet.attsheet .sheet-h .x{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.sheet.finesheet .sheet-h:not(.thm-h){background:linear-gradient(135deg,#8a3226,#a8463a)!important;color:#fff1ee!important;border-bottom:1px solid rgba(255,157,143,.5)}
+.sheet.finesheet .sheet-h:not(.thm-h) h2{color:#fff1ee}.sheet.finesheet .sheet-h .x{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.sheet.hlpsheet .sheet-h:not(.thm-h){background:linear-gradient(135deg,#6b5a12,#86711a)!important;color:#fffbe8!important;border-bottom:1px solid rgba(255,226,122,.5)}
+.sheet.hlpsheet .sheet-h:not(.thm-h) h2{color:#fffbe8}.sheet.hlpsheet .sheet-h:not(.thm-h) p{color:#f4e9b8!important;opacity:1}.sheet.hlpsheet .sheet-h .x{background:rgba(255,255,255,.16)!important;color:#fff!important}
+@media (hover:hover) and (pointer:fine){#float .sheet.wide.rsz{border:1.5px solid #000!important}}
+/* 5. 관리자 설정 안 추가·변경 버튼 노랑 */
+@media (hover:hover) and (pointer:fine){body.acct-top #manage .add button{background:#ffd23f!important;border-color:#ffd23f!important;color:#1a1600!important}}
+/* 7. 버튼·창·휴대폰 떠 있는 버튼: 계정 상자와 같은 반투명 유리 양식 (테마 색 유지) */
+.tbl-btn{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:12px!important;box-shadow:0 10px 24px -14px rgba(10,4,40,.7)!important}
+.tbl-btn:not(.thm):not(.hlp):not(.fin){background:linear-gradient(160deg,rgba(61,255,142,.22),rgba(61,255,142,.07))!important;border:1px solid rgba(61,255,142,.6)!important;color:#b9ffd9!important}
+.tbl-btn.fin{background:linear-gradient(160deg,rgba(255,157,143,.24),rgba(255,157,143,.08))!important;border:1px solid rgba(255,157,143,.65)!important;color:#ffd9d3!important}
+.tbl-btn.thm{background:linear-gradient(160deg,rgba(143,211,255,.24),rgba(143,211,255,.08))!important;border:1px solid rgba(143,211,255,.65)!important;color:#d6eeff!important}
+.tbl-btn.hlp{background:linear-gradient(160deg,rgba(255,226,122,.24),rgba(255,226,122,.08))!important;border:1px solid rgba(255,226,122,.65)!important;color:#fff3c4!important}
+.tbl-btn:hover{filter:brightness(1.12);transform:none!important}
+.fab,.sfab{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08))!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 12px 26px -12px rgba(0,0,0,.8)!important}
+.sfab .sdot{border-color:#2a1f4a!important}
+@media (max-width:999px) and (pointer:coarse){
+  .side{background:rgba(29,20,56,.86)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25)!important;color:#fff!important;--ink:#fff;--mute:rgba(235,228,255,.75);--line:rgba(255,255,255,.18)}
+  .side h2,.side h3,.side .sub3{color:#fff!important}
+  .side .add button,.side form button{background:#ffd23f!important;border-color:#ffd23f!important;color:#1a1600!important}
+  .side .logoutbtn{background:transparent!important;border:1px solid rgba(255,190,180,.6)!important;color:#ffd6cf!important}
+  .drawer-x{background:rgba(255,255,255,.14)!important;color:#fff!important}
+  .sfloat{background:rgba(29,20,56,.9)!important;border:1px solid rgba(255,255,255,.35)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .sfloat input{color:#fff!important;-webkit-text-fill-color:#fff}
+  .sfloat input::placeholder{color:rgba(235,228,255,.6);-webkit-text-fill-color:rgba(235,228,255,.6)}
+  .sfloat .sclose{background:rgba(255,255,255,.16)!important;color:#fff!important}
+}
+/* 8. 여러 장 선택 버튼: 삭제된 카드만 보기와 같은 양식 */
+.selbtn{display:inline-flex!important;align-items:center;gap:8px;min-height:40px;padding:0 14px!important;border-radius:99px!important;background:rgba(143,124,240,.18)!important;border:1.5px solid #a898ff!important;color:#fff!important;font:700 13px 'Noto Sans KR',sans-serif}
+.selbtn .selc{width:18px;height:18px;border-radius:50%;border:2px solid #c9bcff;display:grid;place-items:center;flex:none}
+.selbtn .selc::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .15s}
+.selbtn.on{background:#7c63e6!important;border-color:#7c63e6!important}
+.selbtn.on .selc{background:#fff;border-color:#fff}.selbtn.on .selc::after{background:#7c63e6;transform:scale(1)}
+.selbtn[hidden]{display:none!important}
+@media (max-width:600px) and (pointer:coarse){.findbar .wrap{justify-content:center!important}}
+/* 2·3. PC 배너: [출석 현황 · 시즌] | [타이틀 · 이번 주] | [계정 · 버튼] — 가운데 축 정렬 */
+.astat{display:none}
+@media (hover:hover) and (pointer:fine){
+  .bgrid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:36px}
+  .bl{justify-self:end;display:flex}
+  .bc{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+  .bc .titlerow{justify-content:center!important;margin:0}
+  .bc .tblock{align-items:center;text-align:center;display:flex;flex-direction:column}
+  .bc .tblock>div{display:flex;flex-direction:column;align-items:center}
+  .br{justify-self:start;position:relative;padding-top:52px;display:flex;flex-direction:column}
+  .top .meta{display:none!important}
+  body.acct-top #manage.side{position:absolute!important;top:0!important;right:0!important;left:auto!important}
+  .sgroup{align-items:stretch!important;gap:12px!important}
+  .sgroup .prog{width:auto!important;height:auto!important;display:flex!important;flex-direction:column}
+  .sgroup .donut,.sgroup .dlbl,.sgroup .dcnt{display:none!important}
+  .sstack .sinfo{width:228px!important}
+  .astat{display:flex;flex-direction:column;justify-content:center;gap:8px;width:168px;height:100%;padding:12px 14px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-family:'Noto Sans KR',sans-serif}
+  .astat .ah{font-size:12.5px;font-weight:700;color:rgba(240,234,255,.85)}
+  .astat .anum{display:flex;align-items:baseline;gap:6px;line-height:1}
+  .astat .anum b{font:800 40px/1 'Noto Sans KR',sans-serif;color:#fff}
+  .astat .anum span{font-size:15px;font-weight:700;color:rgba(240,234,255,.85)}
+  .astat .abar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#0d0820;border:1px solid #000}
+  .astat .abar i{display:block;height:100%}
+  .astat i.g{background:#4bf4ac}.astat i.o{background:#f5b94a}.astat i.k{background:#0d0820}.astat i.r{background:#b9a7ff}
+  .astat .aleg{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:3px;font-size:12.5px;font-weight:700}
+  .astat .aleg li{display:flex;align-items:center;gap:6px;color:#f4f0ff}
+  .astat .aleg li i{width:9px;height:9px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.5)}
+  .astat .aleg li b{margin-left:auto;font-weight:800}
+  .astat .aleg li.ar{color:#d9cfff;padding-top:3px;border-top:1px solid rgba(255,255,255,.15)}
+  .astat .aoff{margin:0;font-size:12.5px;color:rgba(240,234,255,.85)}
+}
+
+@media (hover:hover) and (pointer:fine){
+  .br .btncol{display:flex!important;flex-direction:column!important;width:340px!important;gap:8px}
+  .br .btncol .topbtns{width:100%!important;display:flex!important;flex-direction:column!important}
+  .br .brow{display:flex!important;flex-direction:row!important;width:100%}
+  .br .findbar{width:100%!important}
+  body.acct-top #manage.side{max-width:340px!important}
+  body.acct-top #manage .pendt{display:none}
+  body.acct-top #manage .adminhead h2{font-size:0!important}
+  body.acct-top #manage .adminhead h2::after{content:"관리자";font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -1336,15 +1421,14 @@ body.selmode .fab,body.selmode .sfab{display:none!important}
 <header class="band top">
   <div class="wrap">
 
-    <div class="titlerow"><h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK</span></h1><div class="prog"><div class="donut" id="donut"></div><span class="lbl dlbl" id="dlblTxt">참여 중</span><span class="dcnt" id="dchips"></span></div></div>
+    <div class="titlerow"><h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK</span></h1><div class="prog"><div class="donut" id="donut"></div><span class="lbl dlbl" id="dlblTxt">참여 중</span><span class="dcnt" id="dchips"></span><div class="astat" id="astat"></div></div></div>
     <div class="meta">
       <div class="tblock"><div class="trange"><span class="lbl">이번 주</span><strong id="range">-</strong></div><div class="tleft"><span class="lbl">마감까지</span><strong id="left">-</strong></div></div>
       <div class="sinfo scur"><span class="lbl"><i class="live" aria-hidden="true"></i><span id="seasonLbl">진행 중인 시즌</span></span><strong id="season">-</strong><span class="ssub" id="seasonSub"></span></div>
       <div class="sinfo snext"><span class="lbl">다음 시즌 <b class="dday" id="nextD"></b></span><strong id="nextSeason">-</strong><span class="ssub" id="nextSub"></span></div>
       <div class="btncol"><div class="topbtns">
     <div class="brow"><button type="button" class="tbl-btn" data-act="table" data-sec="att"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="2"/><path d="M1.5 6h13M6 6v8"/></svg><span>출석표</span><b class="chev" aria-hidden="true">›</b></button><button type="button" class="tbl-btn fin" data-act="table" data-sec="fine"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M5.3 5.5l1.4 5 1.3-3.5 1.3 3.5 1.4-5M4.8 8h6.4"/></svg><span>벌금 기록·현황</span><b class="chev" aria-hidden="true">›</b></button></div>
-    <button type="button" class="tbl-btn thm" data-act="theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/><circle cx="8" cy="10.5" r="1.6" fill="currentColor" stroke="none"/></svg><span>테마 캘린더</span><b class="chev" aria-hidden="true">›</b></button>
-    <button type="button" class="tbl-btn hlp" data-act="help"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4"/><circle cx="8" cy="11.6" r=".9" fill="currentColor" stroke="none"/></svg><span>도움말 · 사용법과 규칙</span><b class="chev" aria-hidden="true">›</b></button>
+    <div class="brow"><button type="button" class="tbl-btn thm" data-act="theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/><circle cx="8" cy="10.5" r="1.6" fill="currentColor" stroke="none"/></svg><span>테마 캘린더</span><b class="chev" aria-hidden="true">›</b></button><button type="button" class="tbl-btn hlp" data-act="help"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4"/><circle cx="8" cy="11.6" r=".9" fill="currentColor" stroke="none"/></svg><span>도움말</span><b class="chev" aria-hidden="true">›</b></button></div>
     </div></div>
     </div>
   </div>
@@ -1353,7 +1437,7 @@ body.selmode .fab,body.selmode .sfab{display:none!important}
   <div class="wrap">
     <h3>멤버 찾기</h3>
     <div class="qwrap"><svg class="qico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="이름으로 검색" aria-label="멤버 이름 검색"></div>
-    <label class="gonechk" id="goneChk" hidden><input type="checkbox" id="goneOnly"><span>삭제된 카드만 보기</span></label><button type="button" class="selbtn" id="selBtn" data-act="selmode" hidden>☑ 여러 장 선택</button>
+    <label class="gonechk" id="goneChk" hidden><input type="checkbox" id="goneOnly"><span>삭제된 카드만 보기</span></label><button type="button" class="selbtn" id="selBtn" data-act="selmode" hidden><i class="selc" aria-hidden="true"></i><span id="selTxt">여러 장 선택</span></button>
     <ul id="mlist" class="mlist"></ul>
   </div>
 </section>
@@ -1393,7 +1477,7 @@ body.selmode .fab,body.selmode .sfab{display:none!important}
         <p id="myPinMsg" class="msg" hidden></p>
       </div>
       <div id="adminArea" hidden>
-        <div class="adminhead"><h2>멤버 관리</h2><button type="button" class="pendbtn" id="pendBtn" data-act="pend" hidden><span aria-hidden="true">🔔</span> 가입 신청 <b id="pendN">0</b></button><button type="button" class="acctbtn" data-act="acct" aria-expanded="false">설정 <b aria-hidden="true">▾</b></button></div>
+        <div class="adminhead"><h2>멤버 관리</h2><button type="button" class="pendbtn" id="pendBtn" data-act="pend" hidden><span aria-hidden="true">🔔</span><span class="pendt"> 가입 신청</span> <b id="pendN">0</b></button><button type="button" class="acctbtn" data-act="acct" aria-expanded="false">설정 <b aria-hidden="true">▾</b></button></div>
         <form id="addForm" class="add pwf">
           <input id="addName" maxlength="20" placeholder="새 멤버 이름" autocomplete="off" aria-label="새 멤버 이름">
           <input id="addPin" maxlength="12" placeholder="패스워드 (4자 이상)" autocomplete="off" aria-label="새 멤버 패스워드">
@@ -1422,7 +1506,7 @@ body.selmode .fab,body.selmode .sfab{display:none!important}
 </main>
 </div>
 <script>
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){const mg=document.getElementById('manage'),tp=document.querySelector('.top');if(mg&&tp){tp.appendChild(mg);{const meta=tp.querySelector('.meta'),pg=tp.querySelector('.titlerow .prog'),sn=tp.querySelector('.sinfo.snext'),sc=tp.querySelector('.sinfo.scur');if(meta&&pg&&sn&&sc){const g=document.createElement('div');g.className='sgroup';const st=document.createElement('div');st.className='sstack';st.append(sn,sc);g.append(pg,st);meta.prepend(g)}}const fb=document.getElementById('findBox'),bc=document.querySelector('.btncol');if(fb&&bc)bc.appendChild(fb);document.body.classList.add('acct-top')}}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const mg=document.getElementById('manage'),tp=document.querySelector('.top');if(mg&&tp){tp.appendChild(mg);{const meta=tp.querySelector('.meta'),pg=tp.querySelector('.titlerow .prog'),sn=tp.querySelector('.sinfo.snext'),sc=tp.querySelector('.sinfo.scur');if(meta&&pg&&sn&&sc){const g=document.createElement('div');g.className='sgroup';const st=document.createElement('div');st.className='sstack';st.append(sn,sc);g.append(pg,st);meta.prepend(g)}}const fb=document.getElementById('findBox'),bc=document.querySelector('.btncol');if(fb&&bc)bc.appendChild(fb);{const wr=tp.querySelector('.wrap'),tr=tp.querySelector('.titlerow'),tb=tp.querySelector('.tblock'),sg=tp.querySelector('.sgroup');if(wr&&tr&&tb&&sg&&bc){const G=document.createElement('div');G.className='bgrid';const L=document.createElement('div');L.className='bl';const C=document.createElement('div');C.className='bc';const Rr=document.createElement('div');Rr.className='br';L.append(sg);C.append(tr,tb);Rr.append(mg,bc);G.append(L,C,Rr);wr.prepend(G)}}document.body.classList.add('acct-top')}}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.documentElement.style.setProperty('--pw',Math.max(1320,(screen.availWidth||screen.width||1320))+'px');
 </script>
 <script>
@@ -1765,6 +1849,11 @@ function header(){
   const D=$('#donut');const t=so.brk||so.pre?'휴식 주간이라 집계하지 않습니다':`참여 중 ${n}명 중 ${ok}명 출석, ${rv}명 게시 예약, 휴식 ${rs}명`;
   const full=`<div class="dring" role="img" aria-label="${t}">${html}</div>`;$('#dlblTxt').textContent=so.brk||so.pre?'휴식 주간':`참여 중 ${n}명`;{const ch=so.brk||so.pre?'':`<b class="dc dcr">예약 ${rv}명</b><b class="dc dcs">휴식 ${rs}명</b>`;const E=$('#dchips');if(E.dataset.v!==ch){E.dataset.v=ch;E.innerHTML=ch}}
   if(D.dataset.v!==full){D.dataset.v=full;D.innerHTML=full}
+  /* PC: 출석 현황 카드 (도넛 대신) */
+  {const A=$('#astat'),un=Math.max(0,n-ok-rv),pc=v=>n?(v/n*100).toFixed(2)+'%':'0';
+   const h=so.brk||so.pre?`<div class="ah">이번 주 출석</div><div class="anum"><b>–</b></div><p class="aoff">휴식 주간이라<br>집계하지 않습니다</p>`
+    :`<div class="ah">이번 주 출석</div><div class="anum"><b>${ok}</b><span>/ ${n}명</span></div><div class="abar" role="img" aria-label="${t}"><i class="g" style="width:${pc(ok)}"></i><i class="o" style="width:${pc(rv)}"></i><i class="k" style="width:${pc(un)}"></i></div><ul class="aleg"><li><i class="g"></i>출석<b>${ok}</b></li><li><i class="o"></i>게시 예약<b>${rv}</b></li><li><i class="k"></i>미제출<b>${un}</b></li><li class="ar"><i class="r"></i>휴식<b>${rs}</b></li></ul>`;
+   if(A.dataset.v!==h){A.dataset.v=h;A.innerHTML=h}}
 }
 
 /* SNS 프로필 버튼 (가입 폼에 적은 링크) */
@@ -1822,7 +1911,11 @@ function bulkUi(shown){
   const ids=new Set(shown.map(m=>m.id));[...ui.sel].forEach(id=>{if(!S.members.some(m=>m.id===id))ui.sel.delete(id)});
   document.querySelectorAll('#board .card[data-id]').forEach(c=>{const on=ui.sel.has(c.dataset.id);c.classList.toggle('picked',on);
     c.insertAdjacentHTML('beforeend',`<button type="button" class="selov" data-act="selcard" aria-pressed="${on}" aria-label="${esc(c.querySelector('h3')?.textContent||'')} 카드 선택"><i aria-hidden="true">${on?'✓':''}</i></button>`)});
-  const n=ui.sel.size,dis=n&&!ui.busy?'':'disabled',all=shown.length&&shown.every(m=>ui.sel.has(m.id));
+  bulkBar();
+}
+function bulkBar(){
+  const bar=$('#bulkbar');if(!ui.sel)return;const vis=[...document.querySelectorAll('#board .card[data-id]')].map(c=>c.dataset.id);
+  const n=ui.sel.size,dis=n&&!ui.busy?'':'disabled',all=vis.length&&vis.every(x=>ui.sel.has(x));
   const acts=ui.goneOnly?['restore','purge']:['rest','back','delete','purge'];
   bar.innerHTML=`<b class="bcount">${n}장 선택됨</b><button type="button" class="ghost" data-act="selall">${all?'전체 해제':'보이는 카드 전체 선택'}</button><span class="bsep"></span>${acts.map(k=>`<button type="button" class="${k==='purge'||k==='delete'?'danger':''}" data-act="bulkask" data-k="${k}" ${dis}>${BULK_NM[k]}</button>`).join('')}<button type="button" class="ghost" data-act="selmode">끝내기</button>`;
   bar.hidden=false;
@@ -1962,7 +2055,7 @@ function render(){
   let LMs=[...LM.filter(m=>m.id===myId),...LM.filter(m=>m.id!==myId&&att_(m)),...LM.filter(m=>m.id!==myId&&!isRest(m)&&!att_(m)),...LM.filter(m=>m.id!==myId&&isRest(m))];
   if(A&&ui.goneOnly)LMs=GM;  /* 삭제된 카드는 체크했을 때만, 그것만 표시 */
   const shown=qq?LMs.filter(m=>m.name.toLowerCase().includes(qq)):LMs;
-  $('#goneChk').hidden=!A;$('#goneOnly').checked=!!(A&&ui.goneOnly);if(!A)ui.sel=null;$('#selBtn').hidden=!A;$('#selBtn').classList.toggle('on',!!ui.sel);$('#selBtn').textContent=ui.sel?'✕ 선택 끝내기':'☑ 여러 장 선택';
+  $('#goneChk').hidden=!A;$('#goneOnly').checked=!!(A&&ui.goneOnly);if(!A)ui.sel=null;$('#selBtn').hidden=!A;$('#selBtn').classList.toggle('on',!!ui.sel);$('#selTxt').textContent=ui.sel?'선택 끝내기':'여러 장 선택';
   const BD=$('#board'),keepX=BD.scrollLeft;
   $('#board').innerHTML=qq&&!shown.length?`<div class="empty"><h3>검색 결과가 없습니다</h3><p>‘${esc(ui.q.trim())}’ 이름의 멤버가 없습니다.</p></div>`
     :A&&ui.goneOnly&&!GM.length?'<div class="empty"><h3>삭제된 카드가 없습니다</h3></div>'
@@ -2085,7 +2178,7 @@ document.addEventListener('click',e=>{
   else if(a==='preject'){act('rejectSignup',[tok.get(),b.dataset.pid],r=>{ui.err=r.msg||''});return}
   else if(a==='reopen'){act('reopenSignup',[tok.get()],r=>{ui.err=r.msg||''});return}
   if(a==='selmode'){ui.sel=ui.sel?null:new Set();ui.menu={};render();return}
-  else if(a==='selcard'){if(!ui.sel)return;ui.sel.has(id)?ui.sel.delete(id):ui.sel.add(id);render();return}
+  else if(a==='selcard'){if(!ui.sel)return;ui.sel.has(id)?ui.sel.delete(id):ui.sel.add(id);const c=b.closest('.card'),on=ui.sel.has(id);c.classList.toggle('picked',on);b.setAttribute('aria-pressed',on);b.querySelector('i').textContent=on?'✓':'';bulkBar();return}
   else if(a==='selall'){const vis=[...document.querySelectorAll('#board .card[data-id]')].map(c=>c.dataset.id);const all=vis.length&&vis.every(x=>ui.sel.has(x));vis.forEach(x=>all?ui.sel.delete(x):ui.sel.add(x));render();return}
   else if(a==='bulkask'){ui.bulk=b.dataset.k;ui.dmsg=null;render();setTimeout(()=>$('#bulkConfirm')?.focus(),50);return}
   else if(a==='bulkdo'){const k=ui.bulk,v=$('#bulkConfirm')?.value||'';
@@ -2141,7 +2234,8 @@ document.addEventListener('click',e=>{
   else if(a==='rcancel'||a==='pcancel'){ui.rename=null;ui.crename=null;ui.pinFor=null;render()}
   else if(a==='logout'){document.body.classList.remove('drawer-open');tok.set('');resetUi();ui.q='';$('#q').value='';ui.pwMsg=ui.myPinMsg=ui.addMsg='';refresh()}
 });
-let downEl=null;document.addEventListener('pointerdown',e=>{downEl=e.target},true);
+let downEl=null;document.addEventListener('pointerdown',e=>{downEl=e.target;if(document.body.classList.contains('search-open')&&!e.target.closest('#sfloat,#sfab')){ui.q='';$('#q2').value='';$('#q').value='';$('#sdot').hidden=true;document.body.classList.remove('search-open');$('#q2').blur();render()}},true);
+document.addEventListener('keydown',e=>{if(e.target.id==='q2'&&e.key==='Enter'){e.preventDefault();e.target.blur();document.body.classList.remove('search-open')}});
 document.addEventListener('toggle',e=>{const t=e.target;if(t.matches&&t.matches('details.fold[id]')){ui.fold[t.id]=t.open;const M=$('#modal');if(M.dataset.v)M.dataset.v=M.dataset.v+'';}},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='goneOnly'){ui.goneOnly=t.checked;ui.menu={};return render()}if(t.matches('form.restf input[name=ret]')){ui.restSel=t.value;return render()}if(t.matches('#resDate')){ui.resDate=t.value;return}if(t.matches('select[data-act=hs]')){ui.hs=Number(t.value);render()}else if(t.matches('select[data-act=ts]')){ui.ts=Number(t.value);render()}else if(t.matches('select[data-act=fsel]')){ui.fsel=Number(t.value);render()}});
 function isPC(){return matchMedia('(hover:hover) and (pointer:fine)').matches}
@@ -2210,7 +2304,7 @@ function fitCards(){
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{const B=$('#board');if(B&&B.dataset.fit)fitCards()});
 addEventListener('resize',()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)fitCards()});
 /* 카드 가운데 영역(링크·예약·휴식 정보 등)이 카드의 세로 정중앙에 오도록 위아래 여백을 맞춤 */
-function sizeDonut(){const st=document.querySelector('.sgroup .sstack'),pg=document.querySelector('.sgroup .prog');if(!st||!pg)return;const h=st.offsetHeight;if(h&&pg.dataset.h!==String(h)){pg.dataset.h=h;pg.style.width=pg.style.height=h+'px'}}
+function sizeDonut(){return;const st=document.querySelector('.sgroup .sstack'),pg=document.querySelector('.sgroup .prog');if(!st||!pg)return;const h=st.offsetHeight;if(h&&pg.dataset.h!==String(h)){pg.dataset.h=h;pg.style.width=pg.style.height=h+'px'}}
 function centerBodies(){
   document.querySelectorAll('#board .card .cbody').forEach(cb=>{const f=cb.parentElement;if(!f||!f.clientHeight)return;
     cb.style.removeProperty('padding-top');cb.style.removeProperty('padding-bottom');
