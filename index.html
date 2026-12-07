@@ -997,6 +997,48 @@ body.locked .logoutbar{display:none}
 .thcols li button:hover{background:rgba(143,211,255,.12)}
 .thcols li.past button{opacity:.55}
 .thcols .sw{font-size:11px;color:#a9bccc}.thcols li b{font-size:14px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
+
+/* ===== v24 ===== */
+/* 1. 휴대폰: 팝업이 브라우저 위·아래 막대에 가리지 않게 */
+.modal{height:100vh;height:100dvh;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.sheet{max-height:min(86vh,760px)}
+@supports (height:100dvh){.sheet{max-height:min(calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),760px)}}
+@media (max-width:600px) and (pointer:coarse){.sheet,.sheet.wide{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;width:100%}}
+/* 7. 점 링 도넛 */
+.dring svg .dv{fill:#1a1600}
+.dring svg .dt{fill:rgba(26,22,0,.2)}
+.dring .dn b{font-size:24px;line-height:1}
+.dring .dn small{font-size:10px;font-weight:700;opacity:.7}
+/* 3. 휴대폰: 떠 있는 멤버 찾기 */
+.sfab,.sfloat{display:none}
+@media (max-width:999px) and (pointer:coarse){
+  .sfab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:2px solid #1a1600;background:var(--sun);color:#1a1600;box-shadow:0 10px 24px -8px rgba(0,0,0,.7);padding:0;cursor:pointer}
+  .sfab svg{width:24px;height:24px}
+  .sfab .sdot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#e0442f;border:2px solid var(--sun)}
+  body.locked .sfab{display:none}
+  .sfloat{position:fixed;left:82px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:62;height:54px;align-items:center;gap:6px;padding:0 6px 0 16px;border-radius:99px;background:#fff;border:2px solid #1a1600;box-shadow:0 10px 24px -8px rgba(0,0,0,.7)}
+  body.search-open .sfloat{display:flex}
+  body.search-open .sfab{visibility:hidden}
+  .sfloat input{flex:1;min-width:0;height:42px;min-height:42px;border:0!important;background:transparent!important;color:#1a1600!important;-webkit-text-fill-color:#1a1600;font-size:16px;outline:none;padding:0}
+  .sfloat input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+  .sfloat .sclose{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:0;background:#1a1600;color:var(--sun);font-size:16px}
+  .findbar #q,.findbar h3{display:none}
+}
+/* 4. 넘겨보기: 한 장씩 끊지 않고 원하는 위치에서 멈춤 */
+@media (max-width:600px) and (pointer:coarse){
+  body.view-car .board{scroll-snap-type:none!important}
+  body.view-car .board>.card{scroll-snap-stop:normal!important}
+}
+/* 8. PC·넓은 화면: 배너 내용 가운데 정렬 */
+@media (min-width:1000px),(hover:hover) and (pointer:fine){
+  .top .wrap{display:flex;flex-direction:column;align-items:center}
+  .titlerow{justify-content:center!important}
+  .top .meta{justify-content:center!important}
+}
+/* 10. PC가 아닌 기기: 출석 카드 테두리 빛 효과 끔 */
+@media not all and (hover:hover) and (pointer:fine){
+  .card .halo,.card .ring{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -1004,7 +1046,7 @@ body.locked .logoutbar{display:none}
 <header class="band top">
   <div class="wrap">
 
-    <div class="titlerow"><h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK 출석부</span></h1><div class="prog"><div class="donut" id="donut"></div><span class="lbl dlbl">이번 주 출석<span id="restLbl"></span></span></div></div>
+    <div class="titlerow"><h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK 출석부</span></h1><div class="prog"><div class="donut" id="donut"></div><span class="lbl dlbl" id="dlblTxt">참여 중</span></div></div>
     <div class="meta">
       <div class="tblock"><div class="trange"><span class="lbl">이번 주</span><strong id="range">-</strong></div><div class="tleft"><span class="lbl">마감까지</span><strong id="left">-</strong></div></div>
       <div class="sinfo scur"><span class="lbl"><i class="live" aria-hidden="true"></i><span id="seasonLbl">진행 중인 시즌</span></span><strong id="season">-</strong><span class="ssub" id="seasonSub"></span></div>
@@ -1045,6 +1087,8 @@ body.locked .logoutbar{display:none}
   <div class="wrap layout">
     <div class="carnav" id="carNav" hidden><button type="button" class="cnb" data-act="carmove" data-d="-1" aria-label="이전 카드">‹</button><span id="carPos">1 / 1</span><button type="button" class="cnb" data-act="carmove" data-d="1" aria-label="다음 카드">›</button></div>
     <section id="board" class="board" aria-live="polite"><p class="loading">출석부를 불러오는 중…</p></section>
+    <button type="button" class="sfab" id="sfab" data-act="sopen" aria-label="멤버 찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><i class="sdot" id="sdot" hidden></i></button>
+    <div class="sfloat" id="sfloat"><input id="q2" type="search" autocomplete="off" placeholder="멤버 이름으로 찾기" aria-label="멤버 찾기"><button type="button" class="sclose" data-act="sclose" aria-label="닫기">✕</button></div>
     <button type="button" class="fab" id="fab" data-act="drawer" aria-label="내 정보 · 관리 메뉴 열기" aria-controls="manage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <div class="drawer-back" data-act="drawer"></div>
     <aside class="side" id="manage"><button type="button" class="drawer-x" data-act="drawer" aria-label="닫기">✕</button>
@@ -1421,9 +1465,12 @@ function header(){
   const L=$('#left');L.textContent=d?`${d}일 ${h}시간 ${mi}분`:`${h}시간 ${mi}분`;L.classList.toggle('urgent',diff<=3*DAY);
   const act_=liveMembers(S).filter(m=>!isRest(m)||(m.restFrom&&m.restFrom>cur)),n=act_.length,rs=liveMembers(S).length-n;
   const ok=so.brk||so.pre?0:act_.filter(m=>linksOf(S,m.id).length||cur in(((S.att||{})[m.id])||{})||resLive(resFor(S,m.id,cur))).length;
-  const C=2*Math.PI*26,f=n?ok/n:0,html=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="trk" cx="32" cy="32" r="26"/><circle class="val" cx="32" cy="32" r="26" stroke-dasharray="${(f*C).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 32 32)"/></svg><span class="dn"><b>${ok}</b><small>/ ${n}명</small></span>`;
-  const D=$('#donut');const t=so.brk||so.pre?'휴식 주간이라 집계하지 않습니다':`${n}명 중 ${ok}명 출석${rs?` · 휴식 ${rs}명`:''}`;
-  const full=`<div class="dring" role="img" aria-label="${t}">${html}</div>`;$('#restLbl').textContent=so.brk||so.pre?' · 휴식 주간':rs?` · 휴식 ${rs}명`:'';
+  /* 점으로 된 링: 참여 인원 수만큼 점, 출석한 만큼 진하게 */
+  const N=Math.max(n,1),dr=Math.max(1.8,Math.min(4.6,Math.PI*26/N*0.55));
+  const dots_=Array.from({length:n},(_,k)=>{const a=-Math.PI/2+2*Math.PI*k/N;return `<circle class="${k<ok?'dv':'dt'}" cx="${(32+26*Math.cos(a)).toFixed(2)}" cy="${(32+26*Math.sin(a)).toFixed(2)}" r="${dr.toFixed(2)}"/>`}).join('');
+  const html=`<svg viewBox="0 0 64 64" aria-hidden="true">${dots_}</svg><span class="dn"><b>${ok}</b><small>출석</small></span>`;
+  const D=$('#donut');const t=so.brk||so.pre?'휴식 주간이라 집계하지 않습니다':`참여 중 ${n}명 중 ${ok}명 출석`;
+  const full=`<div class="dring" role="img" aria-label="${t}">${html}</div>`;$('#dlblTxt').textContent=so.brk||so.pre?'휴식 주간':`참여 중 ${n}명`;
   if(D.dataset.v!==full){D.dataset.v=full;D.innerHTML=full}
 }
 
@@ -1582,7 +1629,8 @@ function render(){
   /* 순서: (내 카드) → 참여 중 → 휴식 중 → 삭제된 카드(관리자만) */
   const myId=me&&me.role==='member'?me.id:'',GM=A?V.members.filter(isGone):[];
   const LM=liveMembers(V),qq=ui.q.trim().toLowerCase();
-  let LMs=[...LM.filter(m=>m.id===myId),...LM.filter(m=>m.id!==myId&&!isRest(m)),...LM.filter(m=>m.id!==myId&&isRest(m))];
+  const att_=m=>!isRest(m)&&doneNow(V,m.id);
+  let LMs=[...LM.filter(m=>m.id===myId),...LM.filter(m=>m.id!==myId&&att_(m)),...LM.filter(m=>m.id!==myId&&!isRest(m)&&!att_(m)),...LM.filter(m=>m.id!==myId&&isRest(m))];
   if(A&&ui.goneOnly)LMs=GM;  /* 삭제된 카드는 체크했을 때만, 그것만 표시 */
   const shown=qq?LMs.filter(m=>m.name.toLowerCase().includes(qq)):LMs;
   $('#goneChk').hidden=!A;$('#goneOnly').checked=!!(A&&ui.goneOnly);
@@ -1591,7 +1639,7 @@ function render(){
     :A&&ui.goneOnly&&!GM.length?'<div class="empty"><h3>삭제된 카드가 없습니다</h3></div>'
     :LMs.length?shown.map(m=>isGone(m)?goneCard(V,m,dis):card(V,m,dis)).join('')
     :`<div class="empty"><h3>아직 멤버가 없습니다</h3>${A?'<p>오른쪽에서 이름과 패스워드를 넣어 멤버를 추가해 주세요.</p>':'<p>관리자가 멤버를 등록하면 출석 카드가 표시됩니다.</p>'}</div>`;
-  $('#board').classList.toggle('admin',A);BD.scrollLeft=keepX;carSync();
+  $('#board').classList.toggle('admin',A);BD.scrollLeft=keepX;carSync();if(!BD.style.zoom)fitCards();
   /* 오른쪽 패널 */
   $('#meArea').hidden=!(me&&me.role==='member');$('#adminArea').hidden=!A;
   if(me&&me.role==='member')$('#meName').textContent=me.name+' 님';
@@ -1709,6 +1757,8 @@ document.addEventListener('click',e=>{
   else if(a==='hs'||a==='ts'){}
   else if(a==='pay'){const m=S.members.find(x=>x.id===id)||(S.purged||[]).find(x=>x.id===id);if(m)act('setPaid',[tok.get(),id,Math.max(0,(m.paid||0)+FINE*Number(b.dataset.d))])}
   else if(a==='hist'){ui.hs=0;ui.hist=id;ui.table=false;ui.menu={};render()}
+  else if(a==='sopen'){document.body.classList.add('search-open');const i=$('#q2');i.value=ui.q;setTimeout(()=>i.focus(),50);return}
+  else if(a==='sclose'){document.body.classList.remove('search-open');return}
   else if(a==='view'){ui.view=b.dataset.v;try{localStorage.setItem('propicView',ui.view)}catch(_){};applyView();return}
   else if(a==='carmove'){const B=$('#board'),cs=[...B.children];const i=carIdx();const t=cs[Math.max(0,Math.min(cs.length-1,i+Number(b.dataset.d)))];if(t)B.scrollTo({left:t.offsetLeft-(B.clientWidth-t.clientWidth)/2,behavior:'smooth'});return}
   else if(a==='drawer'){document.body.classList.toggle('drawer-open')}
@@ -1721,7 +1771,7 @@ document.addEventListener('click',e=>{
   else if(a==='thdelno'){ui.thDel=null;render()}
   else if(a==='thdel'){const done=r=>{ui.thDel=null;ui.thMsg=null};done.fail=e=>{ui.thMsg={t:e.message,bad:1};ui.err=''};act('deleteTheme',[tok.get(),b.dataset.tid],done)}
   else if(a==='table'){ui.ts=0;ui.table=true;ui.hist=null;ui.menu={};render()}
-  else if(a==='mclose'||(a==='mback'&&e.target===b)){ui.myth=null;ui.theme=false;ui.thDel=null;ui.hist=null;ui.table=false;ui.dlg=null;ui.dmsg=null;ui.restSel=null;render()}
+  else if(a==='mclose'||(a==='mback'&&e.target===b&&downEl===b)){ui.myth=null;ui.theme=false;ui.thDel=null;ui.hist=null;ui.table=false;ui.dlg=null;ui.dmsg=null;ui.restSel=null;render()}
   else if(a==='dreserve'||a==='dres'||a==='drest'||a==='dsns'||a==='dlinks'){ui.menu={};ui.dmsg=null;ui.restSel=null;ui.dlg={t:{dreserve:'reserve',dres:'res',drest:'rest',dsns:'sns',dlinks:'links'}[a],id};render()}
   else if(a==='askback'){ui.menu={};ui.dmsg=null;ui.dlg={t:'confirm',id,title:'복귀 확인',ok:'복귀하기',html:`정말 복귀하시겠습니까?<br><b>${seasonLabel(S.week)}</b>부터 출석이 다시 집계되며, 마감까지 제출하지 않으면 결석(벌금 ${won(FINE)})으로 처리됩니다.`,fn:'endRest',args:[id]};render()}
   else if(a==='askcancel'){const rid=b.dataset.rid,r=(S.res||[]).find(x=>x.rid===rid);if(!r)return;const past=r.week<S.week;ui.menu={};ui.dmsg=null;ui.dlg={t:'confirm',id,title:'게시 예약 취소',ok:'예약 취소',html:`정말 ${seasonLabel(r.week)}의 게시 예약(${esc(fmtD(r.due))} 게시 예정)을 취소하시겠습니까?<br>${past?`<b>취소하면 해당 주는 결석으로 처리되며 벌금 ${won(FINE)}이 부과됩니다.</b>`:'취소 후에는 이번 주 마감(월요일 23:59)까지 링크를 제출해야 출석으로 인정됩니다.'}`,fn:'cancelReserve',args:[rid]};render()}
@@ -1740,6 +1790,7 @@ document.addEventListener('click',e=>{
   else if(a==='rcancel'||a==='pcancel'){ui.rename=null;ui.crename=null;ui.pinFor=null;render()}
   else if(a==='logout'){document.body.classList.remove('drawer-open');tok.set('');resetUi();ui.q='';$('#q').value='';ui.pwMsg=ui.myPinMsg=ui.addMsg='';refresh()}
 });
+let downEl=null;document.addEventListener('pointerdown',e=>{downEl=e.target},true);
 document.addEventListener('toggle',e=>{const t=e.target;if(t.matches&&t.matches('details.fold[id]')){ui.fold[t.id]=t.open;const M=$('#modal');if(M.dataset.v)M.dataset.v=M.dataset.v+'';}},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='goneOnly'){ui.goneOnly=t.checked;ui.menu={};return render()}if(t.matches('form.restf input[name=ret]')){ui.restSel=t.value;return render()}if(t.matches('#resDate')){ui.resDate=t.value;return}if(t.matches('select[data-act=hs]')){ui.hs=Number(t.value);render()}else if(t.matches('select[data-act=ts]')){ui.ts=Number(t.value);render()}else if(t.matches('select[data-act=fsel]')){ui.fsel=Number(t.value);render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.hist||ui.table||ui.dlg||ui.theme||ui.myth)){ui.myth=null;ui.theme=false;ui.thDel=null;ui.hist=null;ui.table=false;ui.dlg=null;ui.dmsg=null;ui.restSel=null;render()}});
@@ -1755,8 +1806,19 @@ addEventListener('resize',carSync);
 const SZ=(()=>{try{return JSON.parse(localStorage.getItem('propicSheet')||'{}')}catch(_){return {}}})();
 const sheetRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>{es.forEach(en=>{const el=en.target,k=el.dataset.sz;if(!k||!el.dataset.ready)return;SZ[k]={w:Math.round(el.offsetWidth),h:Math.round(el.offsetHeight)};try{localStorage.setItem('propicSheet',JSON.stringify(SZ))}catch(_){}})}):null;
 function sizeSheets(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;document.querySelectorAll('#modal .sheet.wide').forEach(el=>{const k=el.classList.contains('thsheet')?'theme':'table';el.dataset.sz=k;el.classList.add('rsz');if(SZ[k]){el.style.width=SZ[k].w+'px';el.style.height=SZ[k].h+'px'}if(sheetRO&&!el.dataset.obs){el.dataset.obs=1;sheetRO.observe(el)}requestAnimationFrame(()=>{el.dataset.ready=1})})}
+/* 넓은 화면: 카드가 화면에 위아래 두 줄로 딱 들어오도록 카드 전체 배율(zoom) 조정 — 내용은 비율 그대로 */
+function fitCards(){
+  const wide=matchMedia('(min-width:1000px),(hover:hover) and (pointer:fine)').matches;const B=$('#board');if(!B)return;
+  if(!wide){B.style.zoom='';return}
+  const pc=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const vh=pc?Math.max(600,(screen.availHeight||innerHeight)-(outerHeight-innerHeight||90)):innerHeight;
+  const base=parseFloat(getComputedStyle(document.querySelector('.card')||document.body).getPropertyValue('--ch'))||560;
+  const z=Math.max(.66,Math.min(1.15,(vh-16*3)/2/base));
+  B.style.zoom=z.toFixed(3);
+}
+addEventListener('resize',()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)fitCards()});
 function fineFilter(){const box=$('#fres');if(!box)return;const q=(ui.fq||'').trim().toLowerCase();box.hidden=!q;let n=0;box.querySelectorAll('tbody tr').forEach(tr=>{const on=!!q&&tr.dataset.name.includes(q);tr.hidden=!on;if(on)n++});box.classList.toggle('empty',!!q&&!n)}
-document.addEventListener('input',e=>{if(e.target.id==='fq'){ui.fq=e.target.value;fineFilter()}else if(e.target.id==='thq'){ui.thq=e.target.value;const r=$('#thres');if(r)r.innerHTML=thSearchHtml(S,ui.thq)}});
+document.addEventListener('input',e=>{if(e.target.id==='q2'){ui.q=e.target.value;$('#q').value=ui.q;$('#sdot').hidden=!ui.q.trim();render();return}if(e.target.id==='fq'){ui.fq=e.target.value;fineFilter()}else if(e.target.id==='thq'){ui.thq=e.target.value;const r=$('#thres');if(r)r.innerHTML=thSearchHtml(S,ui.thq)}});
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;ui.confirm=null;ui.rename=null;ui.pinFor=null;render()});
 
 applyView();
