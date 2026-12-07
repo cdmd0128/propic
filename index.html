@@ -44,9 +44,9 @@ h1 .bar-sep{opacity:.35;margin:0 .15em}
 .notice:not([hidden]){margin-inline:max(5vw,16px)}
 @media(min-width:1380px){.notice:not([hidden]){margin-inline:auto}}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px) and (pointer:coarse){.layout{grid-template-columns:minmax(0,1fr)}}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),250px));justify-content:start;gap:14px}
-@media(max-width:600px){.board{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}}
+@media(max-width:600px) and (pointer:coarse){.board{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}}
 .card{position:relative;display:grid;border-radius:20px;container-type:inline-size}
 .face{position:relative;min-height:125cqw;display:flex;flex-direction:column;gap:12px;text-align:center;padding:14px;border-radius:20px;transition:background .3s,box-shadow .3s;
 background:linear-gradient(160deg,light-dark(rgba(255,255,255,.82),rgba(255,255,255,.10)),light-dark(rgba(236,239,246,.55),rgba(255,255,255,.03)));
@@ -109,7 +109,7 @@ font:700 18px/1 "Noto Sans KR",sans-serif;letter-spacing:-.03em;white-space:nowr
 box-shadow:0 1px 2px rgba(120,30,70,.14),0 4px 8px -2px rgba(120,30,70,.19),0 14px 22px -10px rgba(120,30,70,.42);transition:transform .18s,box-shadow .18s}
 .post .ico{position:absolute;right:6px;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#2a0f1f;background:linear-gradient(135deg,#ffc2a3,#ffa3ea);transition:transform .25s}
 .post svg{width:15px;height:15px}
-@media(max-width:600px){.post{padding:0 10px;font-size:16px}}
+@media(max-width:600px) and (pointer:coarse){.post{padding:0 10px;font-size:16px}}
 .post:hover{transform:translateY(-1px);background:linear-gradient(180deg,light-dark(rgba(255,255,255,.75),#fff),light-dark(rgba(255,255,255,.4),rgba(255,255,255,.88)));box-shadow:0 2px 3px rgba(120,30,70,.16),0 6px 12px -2px rgba(120,30,70,.21),0 18px 28px -10px rgba(120,30,70,.48)}
 .post:hover .ico{transform:rotate(45deg)}
 .waiting{margin:0;min-height:48px;display:flex;flex-wrap:wrap;gap:0 .3em;padding:6px 14px;text-align:center;line-height:1.45;align-items:center;justify-content:center;border-radius:99px;border:1.5px dashed var(--offline);font-size:13px;color:var(--mute)}
@@ -158,7 +158,7 @@ button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
 .side button.ghost{background:transparent;color:var(--sunink);border-color:rgba(26,22,0,.4)}
 .side button.danger{background:#c62f1a;border-color:#c62f1a;color:#fff}
 .side .addmsg,.side .msg.bad{color:#a31d09}
-@media(min-width:901px){.side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}}
+@media(min-width:901px),(hover:hover) and (pointer:fine){.side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}}
 .side h2{font-size:24px;margin-bottom:12px}
 .adminhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.adminhead h2{margin:0}
 .adminhead button{min-height:36px;padding:0 12px;font-size:14px}
@@ -185,7 +185,7 @@ button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
 .help li{margin:4px 0}
 .addmsg{margin:8px 0 0;font-size:14px;color:var(--red)}
 #pwMsg{margin-top:8px}
-@media(max-width:600px){.meta{gap:12px 24px}.meta strong{font-size:17px}}
+@media(max-width:600px) and (pointer:coarse){.meta{gap:12px 24px}.meta strong{font-size:17px}}
 .side .adminhead button[data-act=logout]{background:#9e2b2b;border-color:#9e2b2b;color:#fff}.side .adminhead button[data-act=logout]:hover{background:#b33434;border-color:#b33434}
 .findbar{padding:18px max(5vw,16px) 0}
 .findbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
@@ -366,7 +366,7 @@ table.fine{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px
 .tbl-btn{position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px;border:0;border-radius:99px;background:#1c1f24;color:#3dff8e;font:700 14px/1 "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
 .tbl-btn:hover{background:#2a2e35}
 .tbl-btn svg{width:16px;height:16px}
-@media(max-width:600px){.top .wrap{display:flex;flex-direction:column}.tbl-btn{position:static;order:9;align-self:flex-start;margin-top:18px}
+@media(max-width:600px) and (pointer:coarse){.top .wrap{display:flex;flex-direction:column}.tbl-btn{position:static;order:9;align-self:flex-start;margin-top:18px}
 .att th,.att td{padding:7px 6px}.att td:first-child small{display:block}}
 .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(15,17,20,.55)}
 .sheet{width:min(100%,560px);max-height:min(86vh,760px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);overflow:hidden}
@@ -403,8 +403,8 @@ table.att{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;
 .sheet-f{margin:12px 0 0;font-size:12.5px;color:var(--mute)}
 
 /* ===== v13: 모든 카드 동일 크기 (상태와 무관하게 고정) — 이후 변경에서도 유지 ===== */
-.card{--ch:460px}
-@media(max-width:600px){.card{--ch:540px}}
+.card{--ch:520px}
+@media(max-width:600px) and (pointer:coarse){.card{--ch:580px}}
 @container (max-width:230px){
   .post{min-height:40px;font-size:14px!important;padding:0 38px 0 10px!important}
   .post .pfi{width:26px!important;height:26px!important;right:5px}
@@ -412,7 +412,8 @@ table.att{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;
   .restinfo{padding:8px!important}.restinfo b{font-size:18px!important}
   .resbtn,.rescan,.backbtn{min-height:34px;padding:0 8px;font-size:12.5px}
   .resrow.big{flex-direction:column}.resrow.big .resbtn,.resrow.big .rescan{width:100%;flex:none}
-  .sub{flex-direction:column}.sub input,.sub button{width:100%}
+  .sub{flex-direction:row;flex-wrap:nowrap!important;gap:6px}.sub input{flex:1 1 0;min-width:0;padding:0 10px}.sub button{flex:none;padding:0 12px}
+  .more-btn span{display:none}.more-btn{padding:0 10px!important}
 }
 .face{min-height:0!important;height:var(--ch);overflow:hidden}
 .cbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:8px;justify-content:safe center;scrollbar-width:thin;padding:2px}
@@ -463,7 +464,7 @@ details.fold>summary::-webkit-details-marker,details.sfold>summary::-webkit-deta
 details[open]>summary .fs-c{transform:rotate(180deg)}
 .fbody{padding:0 16px 16px}
 .money{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-@media(max-width:600px){.money{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px) and (pointer:coarse){.money{grid-template-columns:repeat(2,1fr)}}
 .money>div{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:4px}
 .money span{font-size:12px;color:var(--mute)}.money b{font-size:16px}
 .money .left{background:rgba(61,255,142,.12);outline:1.5px solid rgba(61,255,142,.5)}.money .left b{color:#3dff8e}
@@ -484,7 +485,7 @@ details.sfold>summary span{color:var(--mute)}details.sfold>summary em{margin-lef
 .exps .ed{color:var(--mute);font-variant-numeric:tabular-nums}.exps .em{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .exps b{color:#ff8a7a}.exps button{min-height:28px;padding:0 10px;font-size:12px}
 .expf{display:grid;grid-template-columns:150px 120px 1fr auto;gap:6px;margin-top:10px}
-@media(max-width:600px){.expf{grid-template-columns:1fr 1fr}.expf input[name=m]{grid-column:1/-1}.expf button{grid-column:1/-1}}
+@media(max-width:600px) and (pointer:coarse){.expf{grid-template-columns:1fr 1fr}.expf input[name=m]{grid-column:1/-1}.expf button{grid-column:1/-1}}
 .expf input{min-height:40px;height:40px}
 /* 확인 창 · SNS · 링크 관리 */
 .sheet.small{max-width:420px}
@@ -495,19 +496,139 @@ button.danger{background:#c9584a;color:#fff}button.danger:hover{background:#d96a
 .lrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);margin-bottom:6px;font-size:13px}
 .lrow .lnm{flex:1;display:flex;align-items:center;gap:6px}.lrow .lnm img{width:16px;height:16px}
 .lrow a{color:#3dff8e}
+
+/* ===== v14 ===== */
+/* PC: 창 폭을 줄여도 배치·크기가 바뀌지 않음 (좁으면 가로 스크롤) */
+@media (hover:hover) and (pointer:fine){
+  body{min-width:1320px}
+  .band{padding:48px 40px}
+  .wrap{width:1240px;max-width:none}
+  h1{font-size:54px}
+  .board{grid-template-columns:repeat(3,272px)!important;gap:16px}
+}
+/* 카드 폭 (휴대폰은 2열 꽉 채움) */
+.board{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),272px))}
+@media (max-width:600px) and (pointer:coarse){.board{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}}
+/* 2. 입력칸 포커스 테두리가 잘리지 않게 */
+.cbody{padding:6px 5px!important}
+.card input:focus-visible,.card button:focus-visible{outline-offset:0}
+/* 6. 이름·SNS: 위로 붙지 않게, 모든 카드에서 같은 높이 */
+.who{height:136px;justify-content:flex-start;padding-top:14px;gap:8px}
+/* 7. ⋯ 메뉴 버튼: 버튼처럼 보이게 */
+.more-btn{width:auto!important;height:32px!important;min-height:32px!important;padding:0 12px 0 9px!important;display:inline-flex!important;align-items:center;gap:5px;border-radius:99px;
+  background:#3a3f4b!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.4)!important;font:700 12.5px/1 'Noto Sans KR',sans-serif!important;cursor:pointer;
+  box-shadow:0 2px 0 rgba(0,0,0,.35),0 6px 12px -6px rgba(0,0,0,.6);transition:transform .12s,background .12s}
+.more-btn svg{width:16px;height:16px;fill:currentColor}
+.more-btn:hover{background:#4a505e!important;transform:translateY(-1px)}
+.more-btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.more-btn[aria-expanded=true]{background:#fff!important;color:#1c1f24!important;border-color:#fff!important}
+.card.ok .more-btn{background:#0b3d2c!important;color:#fff!important;border-color:#0b3d2c!important}
+.card.ok .more-btn:hover{background:#125a41!important}
+.card.ok .more-btn[aria-expanded=true]{background:#fff!important;color:#0b3d2c!important}
+.card.rest .more-btn{background:#4d4778!important;border-color:#b9a7ff!important;color:#fff!important}
+.card.resv .more-btn{border-color:#f5b94a!important}
+/* 17. SNS 아이콘: 배경 없이 아이콘만, 한 줄 최대 4개 */
+.sns{display:flex;flex-wrap:nowrap;justify-content:center;gap:12px;margin:2px 0 0}
+.sn{width:36px!important;height:36px!important;border-radius:10px!important;background:transparent!important;border:0!important;box-shadow:none!important;flex:none}
+.sn img{inset:5px!important;width:26px!important;height:26px!important;border-radius:6px}
+.sn span{color:var(--ink)!important;font-size:13px!important}
+.sn:hover{background:rgba(255,255,255,.1)!important;filter:none}
+.card.ok .sn:hover{background:rgba(11,42,31,.1)!important}
+@container (max-width:230px){.sns{gap:6px}.sn{width:30px!important;height:30px!important}.sn img{inset:4px!important;width:22px!important;height:22px!important}}
+/* 16. PC: 마우스를 올린 카드 확대 (움직임은 올릴 때 한 번만) */
+@media (hover:hover) and (pointer:fine){
+  .card{transition:transform .22s cubic-bezier(.2,.9,.3,1.15),filter .22s;transform-origin:50% 60%;will-change:transform}
+  .card:hover,.card:focus-within{transform:translateY(-8px) scale(1.07);z-index:5}
+  .card:hover .face{box-shadow:0 26px 46px -16px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.18)}
+  .card.ok:hover .face{box-shadow:0 0 22px rgba(0,255,145,.6),0 26px 46px -16px rgba(20,120,80,.9)}
+  .board:hover .card:not(:hover):not(:focus-within){filter:brightness(.82)}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+/* 18. 배너: 진행 중인 시즌 / 다음 시즌 구분 */
+.sinfo.scur,.sinfo.snext{padding:10px 14px;border-radius:14px}
+.sinfo.scur{background:#1c1f24;color:#fff}
+.sinfo.scur .lbl{opacity:1;color:#3dff8e;display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.sinfo.scur .ssub{color:#c9ccd3;opacity:1}
+.live{width:8px;height:8px;border-radius:50%;background:#3dff8e;box-shadow:0 0 0 3px rgba(61,255,142,.25)}
+.sinfo.snext{border:1.5px dashed rgba(26,22,0,.45)}
+.sinfo.snext strong{opacity:.85}
+.dday{margin-left:4px;padding:1px 7px;border-radius:99px;background:rgba(26,22,0,.12);font-size:11.5px}
+.meta strong.urgent{color:#c4160a!important}
+.meta strong.urgent::before{content:"● ";font-size:.7em;vertical-align:.15em}
+/* 20. 휴대폰 제목: PROPIC / ONE WEEK 출석부 두 줄 */
+h1 .t1,h1 .t2{white-space:nowrap}
+@media (max-width:600px) and (pointer:coarse){h1{font-size:44px;line-height:1.05}h1 .bar-sep{display:none}h1 .t1,h1 .t2{display:block}}
+/* 14. 출석표(초록) / 벌금(주황) 구역 구분 */
+.secA,.secF{border-radius:18px;padding:14px;margin-bottom:16px}
+.secA{background:rgba(61,255,142,.05);border:1.5px solid rgba(61,255,142,.35)}
+.secF{background:rgba(255,170,70,.06);border:1.5px solid rgba(255,170,70,.45)}
+.sech{display:flex;align-items:center;gap:8px;font-size:20px;margin:0 0 12px}
+.sdot{width:10px;height:10px;border-radius:3px}
+.secA .sech{color:#5fffaa}.secA .sdot{background:#3dff8e}
+.secF .sech{color:#ffc27a}.secF .sdot{background:#ffa64a}
+.secF .money .left{background:rgba(255,170,70,.14);outline-color:rgba(255,170,70,.6)}.secF .money .left b{color:#ffc27a}
+/* 15. 출석표: 멤버를 세로로 (멤버가 늘어도 좌우 스크롤이 길어지지 않음) */
+table.att th,table.att td{padding:8px 6px}
+table.att tbody th{position:sticky;left:0;z-index:1;background:#272a32;text-align:left;min-width:110px;max-width:160px;white-space:normal}
+table.att tbody th .mn{font-weight:700}
+table.att tbody th small{display:block;font-weight:500;font-size:11px;color:var(--mute)}
+table.att thead th small{display:block;font-weight:500;font-size:11px;color:var(--mute)}
+table.att thead th.cur{background:#2a2714;color:#ffd23f}
+table.att thead th.fut{opacity:.6}
+table.att td.res b{display:block}table.att td.res small{display:block;font-size:11px;color:var(--mute)}table.att td.res small.neg{color:#ff8a7a}
+table.att tfoot th{text-align:left;background:#24262c;position:sticky;left:0}
+table.att tfoot td,table.att tfoot th{border-top:1px solid var(--line);font-weight:700}
+table.att tr.gone th,table.att tr.gone td{opacity:.6}
+@media (max-width:600px) and (pointer:coarse){
+  table.att th,table.att td{padding:7px 3px}
+  table.att tbody th{min-width:72px;max-width:88px}
+  table.att td.res small{font-size:10px}
+  .secA .tw,.secF .tw{margin:0 -4px}
+  table.att .c{width:24px;height:24px}
+  table.att thead th small{font-size:10px}
+  .sheet-h h2{font-size:21px}
+  .secA,.secF{padding:10px}
+}
+/* 9·11. 접기/펼치기: 버튼답게, 눈에 띄게 */
+details.fold{margin:10px 0;border:0!important;background:transparent!important}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 10px 0 16px!important;border-radius:14px;
+  background:#2f333d;border:1.5px solid rgba(255,255,255,.28);box-shadow:0 2px 0 rgba(0,0,0,.35);transition:background .15s,transform .12s}
+details.fold>summary:hover{background:#393e4a}
+details.fold>summary:active{transform:translateY(1px)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold .fs-t{font:700 15px 'Noto Sans KR',sans-serif}
+details.fold .fs-m{font-size:12.5px;color:var(--mute)}
+details.fold .tgl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;background:#ffd23f;color:#1a1600;font:800 12.5px 'Noto Sans KR',sans-serif}
+details.fold .tgl::before{content:"펼치기"}
+details.fold[open] .tgl::before{content:"접기"}
+details.fold .tgl i{font-style:normal;transition:transform .2s;display:inline-block}
+details.fold[open] .tgl i{transform:rotate(180deg)}
+details.fold[open]>summary{border-color:#ffd23f}
+details.fold .fbody{padding:10px 0 0!important}
+.secF details.fold>summary{background:#3a2f22;border-color:rgba(255,170,70,.55)}
+.secF details.fold>summary:hover{background:#463826}
+.fsearch input{width:100%;min-height:44px;height:44px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(255,170,70,.5);background:#1d2027;color:var(--ink)}
+.fres{margin-top:8px}.fres .fnone{display:none;padding:10px}.fres.empty table{display:none}.fres.empty .fnone{display:block}
+.fsp{margin:4px 0 8px}
+.fsp .sspan b{color:#ffc27a}
+.slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.srow{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--ink);font:500 13px 'Noto Sans KR',sans-serif;cursor:pointer;text-align:left}
+.srow:hover{background:rgba(255,255,255,.09)}
+.srow.on{border-color:#ffa64a;background:rgba(255,170,70,.12)}
+.srow span{color:var(--mute)}.srow em{margin-left:auto;font-style:normal;font-weight:700}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="band top">
   <div class="wrap">
-    <button type="button" class="tbl-btn" data-act="table"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="2"/><path d="M1.5 6h13M6 6v8"/></svg><span>주차별 출석표 보기</span><b class="chev" aria-hidden="true">›</b></button>
-    <h1>PROPIC<span class="bar-sep">|</span>ONE WEEK 출석부</h1>
+    <button type="button" class="tbl-btn" data-act="table"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="2"/><path d="M1.5 6h13M6 6v8"/></svg><span>출석표 / 벌금 기록 및 현황</span><b class="chev" aria-hidden="true">›</b></button>
+    <h1><span class="t1">PROPIC</span><span class="bar-sep">|</span><span class="t2">ONE WEEK 출석부</span></h1>
     <div class="meta">
       <div><span class="lbl">이번 주</span><strong id="range">-</strong></div>
       <div><span class="lbl">마감까지</span><strong id="left">-</strong></div>
-      <div class="sinfo"><span class="lbl" id="seasonLbl">시즌</span><strong id="season">-</strong><span class="ssub" id="seasonSub"></span></div>
-      <div class="sinfo"><span class="lbl">다음 시즌</span><strong id="nextSeason">-</strong></div>
+      <div class="sinfo scur"><span class="lbl"><i class="live" aria-hidden="true"></i><span id="seasonLbl">진행 중인 시즌</span></span><strong id="season">-</strong><span class="ssub" id="seasonSub"></span></div>
+      <div class="sinfo snext"><span class="lbl">다음 시즌 <b class="dday" id="nextD"></b></span><strong id="nextSeason">-</strong><span class="ssub" id="nextSub"></span></div>
       <div class="prog"><span class="lbl">이번 주 출석</span><div class="donut" id="donut"></div></div>
     </div>
   </div>
@@ -570,9 +691,9 @@ button.danger{background:#c9584a;color:#fff}button.danger:hover{background:#d96a
         <li>내 카드에 이번 주 게시글 링크를 제출하면 출석입니다. X · 인스타그램 · 아트스테이션 · 픽시브 게시글이 인정됩니다.</li>
           <li>미리 그린 그림을 나중에 올리고 싶다면 카드 ⋯ → ‘게시 예약’에서 올릴 날짜를 고르세요. 그날 23:59까지 올리고 링크를 제출하면 그 주 출석입니다.</li>
           <li>쉬고 싶을 때는 카드 ⋯ → ‘휴식하기’. 휴식하는 주는 결석·벌금이 아니고, 기록도 그대로 남습니다.</li>
-        <li>출석은 링크를 제출한 시각이 아니라 SNS에 글을 게시한 시각으로 판정합니다. 예) 월요일 22:00(마감 전)에 글을 올리고 링크는 깜빡해서 화요일에 붙여넣어도, 마감 전에 올린 글이라 그 주 출석으로 인정됩니다. 반대로 화요일 00:00 이후에 올린 글은 다음 주 출석이 됩니다.</li>
+        <li>이번 주 제출 기간(화요일 00:00 ~ 월요일 23:59) 안에 게시한 글만 제출할 수 있으며, 링크도 같은 기간 안에 제출해야 합니다. 기간 밖에 게시한 글은 제출되지 않습니다.</li>
                 <li>4주가 한 시즌이고, 시즌이 끝나면 2주간 휴식합니다. 결석 1회마다 벌금 5만원입니다.</li>
-          <li>카드의 ‘기록 보기’에서 시즌별 출석과 내 벌금·미납액을, 맨 위 ‘주차별 출석표’에서 모든 멤버의 시즌별 출석과 벌금을 한눈에 볼 수 있습니다.</li>
+          <li>카드의 ‘기록 보기’에서 시즌별 출석과 내 벌금·미납액을, 맨 위 ‘출석표 / 벌금 기록 및 현황’에서 모든 멤버의 시즌별 출석과 벌금을 한눈에 볼 수 있습니다.</li>
       </ul>
     </aside>
   </div>
@@ -585,7 +706,7 @@ const H9=9*3600e3,DAY=864e5,TOKEN_KEY='propic_token';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S=null;
-const ui={edit:{},msg:{},draft:{},busy:false,err:'',confirm:null,rename:null,pinFor:null,where:null,crename:null,cdel:null,
+const ui={fold:{},edit:{},msg:{},draft:{},busy:false,err:'',confirm:null,rename:null,pinFor:null,where:null,crename:null,cdel:null,
   stampId:null,hist:null,table:false,hs:0,ts:0,addMsg:'',q:'',more:{},menu:{},loginMsg:'',pwMsg:'',myPinMsg:''};
 
 /* ── 로그인 토큰 (이 기기 브라우저에 30일 보관) ── */
@@ -777,7 +898,7 @@ function dlgModal(V){
     <form class="sheet-b dform resf" data-id="${esc(m.id)}">
       <label class="dl" for="resDate">그림을 올릴 날짜</label>
       <input id="resDate" name="d" type="date" min="${today}" value="${esc(ui.resDate||'')}" required ${dis}>
-      <ul class="rules"><li><b>${seasonLabel(V.week)}</b>는 <b>예약</b>으로 표시되며 결석으로 집계하지 않습니다.</li><li>선택한 날짜 <b>23:59까지</b> 게시한 글이면 인정됩니다. (그 이전 게시도 인정)</li><li>게시 후 카드의 <b>‘예약 링크 제출’</b>로 링크를 제출하면 출석으로 확정됩니다. 링크는 선택한 날짜로부터 7일 이내에 제출해 주세요.</li><li>기한 내에 링크가 제출되지 않으면 해당 주는 <b>결석</b>(벌금 ${won(FINE)})으로 처리됩니다.</li><li>예약한 그림과 매주 제출하는 그림은 별개이며, 한 게시글은 한 주에만 인정됩니다.</li></ul>
+      <ul class="rules"><li><b>${seasonLabel(V.week)}</b>는 <b>예약</b>으로 표시되며 결석으로 집계하지 않습니다.</li><li><b>예약한 시점부터 선택한 날짜 23:59까지</b> 게시한 글만 인정됩니다. 예약 전에 게시한 글은 인정되지 않습니다.</li><li>게시 후 카드의 <b>‘예약 링크 제출’</b>로 링크를 제출하면 출석으로 확정됩니다. 링크는 선택한 날짜로부터 7일 이내에 제출해 주세요.</li><li>기한 내에 링크가 제출되지 않으면 해당 주는 <b>결석</b>(벌금 ${won(FINE)})으로 처리됩니다.</li><li>예약한 그림과 매주 제출하는 그림은 별개이며, 한 게시글은 한 주에만 인정됩니다.</li></ul>
       ${msg}<div class="dbtns"><button ${dis}>예약하기</button><button type="button" class="ghost" data-act="mclose">취소</button></div></form></div>`;
   }
   if(d.t==='res'){
@@ -820,47 +941,53 @@ function dlgModal(V){
 /* 모든 멤버 × 시즌 주차 표 + 벌금 */
 function tableModal(V){
   const ms=V.members.filter(m=>!isGone(m)||totals(V,m).yes||totals(V,m).fine||totals(V,m).paid),A=isAdmin(),dis=ui.busy?'disabled':'';
-  const head=`<div class="sheet-h"><div style="flex:1"><h2 id="mh">주차별 출석표</h2><p>시즌별 · 마감(월요일 23:59) 기준 · 결석 1회에 ${won(FINE)}</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>`;
+  const head=`<div class="sheet-h"><div style="flex:1"><h2 id="mh">출석표 / 벌금 기록 및 현황</h2></div><button type="button" class="x" data-act="mclose" aria-label="닫기">✕</button></div>`;
   if(!ms.length)return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head}<div class="sheet-b"><p>아직 멤버가 없습니다.</p></div></div>`;
   const n=pickSeason(V,ui.ts),per=ms.map(m=>({m,r:seasonRec(V,m,n),t:totals(V,m)}));
-  const rows=seasonKeys(n).map((k,i)=>{
-    const now=k===V.week,fut=k>V.week;
-    const cells=per.map(p=>{const w=p.r.ws[i],nm=esc(p.m.name);
+  const ks=seasonKeys(n);
+  const cell=(p,i)=>{const w=p.r.ws[i],nm=esc(p.m.name);
       if(w.y)return `<td>${ico('y',`${nm} · ${w.ms?fmt(w.ms,1)+' 게시':'출석'}`)}</td>`;
       if(w.why==='rest')return `<td>${ico('rs',`${nm} · 휴식 (결석·벌금 아님)`)}</td>`;
       if(w.na)return `<td>${ico('x',w.why==='gone'?'카드 삭제 후':'가입 전')}</td>`;
       if(w.r)return `<td>${ico('rv',`${nm} · ${fmtD(w.rv.due)}까지 게시 예약`)}</td>`;
       if(w.now)return `<td>${ico('p',`${nm} · 미제출`)}</td>`;
       if(w.fut)return `<td>${ico('e','예정')}</td>`;
-      return `<td>${ico('n',`${nm} · 결석`)}</td>`}).join('');
-    const app=per.filter(p=>!p.r.ws[i].na).length,ok=per.filter(p=>p.r.ws[i].y).length;
-    return `<tr class="${now?'cur':''}${fut?' fut':''}"><td>${i+1}주차 <small>${short(k)}(월)</small>${now?' <small class="ing">진행 중</small>':''}</td>${cells}<td>${fut?'':`<span class="rate${app&&ok===app?' full':''}">${ok}/${app}</span>`}</td></tr>`}).join('');
-  const sum=(f)=>per.reduce((a,p)=>a+f(p),0);
-  const foot=`<tr class="sum"><td>시즌 ${n} 결과</td>${per.map(p=>!p.r.app?`<td><small>${p.r.ws.some(w=>w.why==='rest')?'휴식':p.r.ws.some(w=>w.why==='gone')?'삭제 후':'가입 전'}</small></td>`:`<td>${p.r.yes}/${p.r.app}${p.r.app<SEASON_WEEKS?`<small>${SEASON_WEEKS-p.r.app}주 제외(${[...new Set(p.r.ws.filter(w=>w.na).map(w=>({rest:'휴식',join:'가입 전',gone:'삭제 후'})[w.why]))].join('·')})</small>`:''}${p.r.no?`<small class="neg">결석 ${p.r.no}</small>`:''}</td>`).join('')}<td></td></tr>`;
+      return `<td>${ico('n',`${nm} · 결석`)}</td>`};
+  const resCell=p=>!p.r.app?`<td class="res"><small>${p.r.ws.some(w=>w.why==='rest')?'휴식':p.r.ws.some(w=>w.why==='gone')?'삭제 후':'가입 전'}</small></td>`:`<td class="res"><b>${p.r.yes}/${p.r.app}</b>${p.r.no?`<small class="neg">결석 ${p.r.no}</small>`:''}${p.r.app<SEASON_WEEKS?`<small>${SEASON_WEEKS-p.r.app}주 제외</small>`:''}</td>`;
+  const rows=per.map(p=>`<tr class="${isGone(p.m)?'gone':''}"><th scope="row"><span class="mn">${esc(p.m.name)}</span>${isGone(p.m)?'<small class="gtag">카드 삭제됨</small>':isRest(p.m)?'<small class="rtag">휴식 중</small>':''}<small>누적 ${p.t.yes}회${joinInfo(p.m)?` · ${joinInfo(p.m)}`:''}</small></th>${ks.map((k,i)=>cell(p,i)).join('')}${resCell(p)}</tr>`).join('');
+  const foot=`<tr class="sum"><th scope="row">주차별 출석</th>${ks.map((k,i)=>{const fut=k>V.week,app=per.filter(p=>!p.r.ws[i].na).length,ok=per.filter(p=>p.r.ws[i].y).length;return `<td>${fut?'':`<span class="rate${app&&ok===app?' full':''}">${ok}/${app}</span>`}</td>`}).join('')}<td></td></tr>`;
+  const thead=`<tr><th scope="col">멤버</th>${ks.map((k,i)=>`<th scope="col" class="${k===V.week?'cur':''}${k>V.week?' fut':''}">${i+1}주차<small>${short(k)}(월)${k===V.week?' · 진행 중':''}</small></th>`).join('')}<th scope="col">결과</th></tr>`;
   /* 벌금 현황: 접어 두고 필요할 때 펼침 */
   const allM=V.members.filter(m=>!isGone(m)||totals(V,m).fine||totals(V,m).paid);
   const tt=allM.map(m=>({m,t:totals(V,m)})),tsum=f=>tt.reduce((a,p)=>a+f(p),0);
   const collected=tsum(p=>p.t.paid),used=(V.expenses||[]).reduce((a,e)=>a+e.amount,0),left=collected-used;
   const nm=p=>`${esc(p.m.name)}${isGone(p.m)?'<small class="gtag">삭제됨</small>':isRest(p.m)?'<small class="rtag">휴식</small>':''}`;
-  const fr=tt.map(p=>`<tr class="${isGone(p.m)?'gone':''}"><th scope="row">${nm(p)}</th><td>${p.t.no}</td><td>${p.t.fine?won(p.t.fine):'–'}</td><td>${p.t.paid?won(p.t.paid):'–'}</td><td>${p.t.due?`<b class="neg">${won(p.t.due)}</b>`:p.t.fine?'<span class="okc">완납</span>':'–'}</td>${A?`<td class="adm"><span class="payb"><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="-1" aria-label="${esc(p.m.name)} 낸 금액 5만원 빼기" ${dis||!p.t.paid?'disabled':''}>−</button><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="1" aria-label="${esc(p.m.name)} 낸 금액 5만원 더하기" ${dis}>+</button></span>${isGone(p.m)?`<button type="button" class="restore" data-act="restore" data-id="${esc(p.m.id)}" ${dis}>되살리기</button>`:''}</td>`:''}</tr>`).join('');
-  const seasonFold=Array.from({length:lastSeason(V)},(_,k)=>lastSeason(V)-k).map(sn=>{
-    const rs=allM.map(m=>({m,r:seasonRec(V,m,sn)})).filter(p=>p.r.app||p.r.fine),tot=rs.reduce((a,p)=>a+p.r.fine,0),sp=seasonSpan(sn);
-    return `<details class="sfold"${ui.fineS===sn?' open':''} data-sn="${sn}"><summary><b>시즌 ${sn}</b><span>${fmtY(sp.from).replace(/\(.\)$/,'')} ~ ${fmtY(sp.to).replace(/\(.\)$/,'')}</span><em>${tot?won(tot):'벌금 없음'}</em></summary>
-      <ul class="sfine">${rs.map(p=>`<li class="${p.r.fine?'has':''}"><span>${esc(p.m.name)}</span><b>${p.r.fine?won(p.r.fine):'0원'}</b><small>${p.r.no?`결석 ${p.r.no}`:p.r.app?'결석 없음':'집계 제외'}</small></li>`).join('')}</ul></details>`}).join('');
+  const frow=p=>`<tr class="${isGone(p.m)?'gone':''}" data-name="${esc(p.m.name.toLowerCase())}"><th scope="row">${nm(p)}</th><td>${p.t.no}</td><td>${p.t.fine?won(p.t.fine):'–'}</td><td>${p.t.paid?won(p.t.paid):'–'}</td><td>${p.t.due?`<b class="neg">${won(p.t.due)}</b>`:p.t.fine?'<span class="okc">완납</span>':'–'}</td>${A?`<td class="adm"><span class="payb"><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="-1" aria-label="${esc(p.m.name)} 낸 금액 5만원 빼기" ${dis||!p.t.paid?'disabled':''}>−</button><button type="button" data-act="pay" data-id="${esc(p.m.id)}" data-d="1" aria-label="${esc(p.m.name)} 낸 금액 5만원 더하기" ${dis}>+</button></span>${isGone(p.m)?`<button type="button" class="restore" data-act="restore" data-id="${esc(p.m.id)}" ${dis}>되살리기</button>`:''}</td>`:''}</tr>`;
+  const fhead=`<thead><tr><th scope="col">멤버</th><th scope="col">결석</th><th scope="col">벌금</th><th scope="col">낸 금액</th><th scope="col">미납</th>${A?'<th scope="col">낸 금액 기입</th>':''}</tr></thead>`;
+  const fr=tt.map(frow).join('');
+  const FOLD=(id,title,meta,body,cls='')=>`<details class="fold ${cls}" id="${id}"${ui.fold[id]?' open':''}><summary><span class="fs-t">${title}</span>${meta?`<span class="fs-m">${meta}</span>`:''}<span class="tgl" aria-hidden="true"><i>▾</i></span></summary><div class="fbody">${body}</div></details>`;
+  const seasonList=sn=>{const rs=allM.map(m=>({m,r:seasonRec(V,m,sn)})).filter(p=>p.r.app||p.r.fine);return rs.length?`<ul class="sfine">${rs.map(p=>`<li class="${p.r.fine?'has':''}"><span>${esc(p.m.name)}</span><b>${p.r.fine?won(p.r.fine):'0원'}</b><small>${p.r.no?`결석 ${p.r.no}`:p.r.app?'결석 없음':'집계 제외'}</small></li>`).join('')}</ul>`:'<p class="rnote">이 시즌에 집계된 멤버가 없습니다.</p>'};
+  const sTot=sn=>allM.reduce((a,m)=>a+seasonRec(V,m,sn).fine,0);
+  const LS=lastSeason(V),fs=Math.min(Math.max(1,ui.fsel||LS),LS),fsp=seasonSpan(fs);
+  const allSeasons=Array.from({length:LS},(_,k)=>LS-k).map(sn=>{const sp=seasonSpan(sn),tot=sTot(sn);return `<li><button type="button" class="srow${sn===fs?' on':''}" data-act="fsel" data-sn="${sn}"><b>시즌 ${sn}</b><span>${fmtY(sp.from).replace(/\(.\)$/,'')} ~ ${fmtY(sp.to).replace(/\(.\)$/,'')}</span><em>${tot?won(tot):'벌금 없음'}</em></button></li>`}).join('');
   const exps=(V.expenses||[]).slice().sort((a,b)=>a.ymd<b.ymd?1:-1);
-  const fineTbl=`<details class="fold"${ui.fineOpen?' open':''} id="fineFold"><summary><span class="fs-t">벌금 현황</span><span class="fs-m">남은 돈 <b>${left.toLocaleString()}원</b> · 미납 ${won(tsum(p=>p.t.due))}</span><span class="fs-c" aria-hidden="true">▾</span></summary>
-  <div class="fbody">
+  const fineTbl=`<section class="secF"><h3 class="sech"><span class="sdot"></span>벌금 기록 및 현황</h3>
     <div class="money"><div><span>부과된 벌금</span><b>${won(tsum(p=>p.t.fine))}</b></div><div><span>모인 금액</span><b>${collected.toLocaleString()}원</b></div><div><span>사용 금액</span><b>${used.toLocaleString()}원</b></div><div class="left"><span>남은 돈</span><b>${left.toLocaleString()}원</b></div></div>
-    <h4 class="fh4">멤버별 합계 <small>모든 시즌 · 결석 1회 ${won(FINE)}</small></h4>
-    <div class="tw"><table class="fine"><thead><tr><th scope="col">멤버</th><th scope="col">결석</th><th scope="col">벌금</th><th scope="col">낸 금액</th><th scope="col">미납</th>${A?'<th scope="col">낸 금액 기입</th>':''}</tr></thead><tbody>${fr}</tbody></table></div>
-    <h4 class="fh4">시즌별 벌금 <small>시즌을 눌러 펼쳐 보세요</small></h4>${seasonFold}
+    <h4 class="fh4">멤버별 합계 <small>모든 시즌 · 결석 1회 ${won(FINE)} · 미납 합계 ${won(tsum(p=>p.t.due))}</small></h4>
+    <div class="fsearch"><input id="fq" type="search" autocomplete="off" placeholder="이름으로 검색" aria-label="멤버별 합계에서 이름 검색" value="${esc(ui.fq||'')}"></div>
+    <div class="tw fres" id="fres"><table class="fine">${fhead}<tbody>${fr}</tbody></table><p class="rnote fnone">검색한 이름의 멤버가 없습니다.</p></div>
+    ${FOLD('foldAll','전체 멤버 합계 보기',`${tt.length}명`,`<div class="tw"><table class="fine">${fhead}<tbody>${fr}</tbody></table></div>`)}
+    <h4 class="fh4">시즌별 벌금</h4>
+    <div class="spick fsp"><label class="ssel"><span class="sr">시즌 선택</span><select data-act="fsel" aria-label="벌금을 볼 시즌 선택">${Array.from({length:LS},(_,k)=>LS-k).map(sn=>`<option value="${sn}" ${sn===fs?'selected':''}>시즌 ${sn}</option>`).join('')}</select></label><p class="sspan">${fmtY(fsp.from)} ~ ${fmtY(fsp.to)} · 합계 <b>${won(sTot(fs))}</b></p></div>
+    ${seasonList(fs)}
+    ${FOLD('foldSeasons','모든 시즌 목록 보기',`${LS}개 시즌`,`<ul class="slist">${allSeasons}</ul>`)}
     <h4 class="fh4">사용 내역 <small>모인 금액 − 사용 금액 = 남은 돈</small></h4>
     ${exps.length?`<ul class="exps">${exps.map(e=>`<li><span class="ed">${esc(e.ymd.slice(2).replace(/-/g,'.'))}</span><span class="em">${esc(e.memo)}</span><b>−${e.amount.toLocaleString()}원</b>${A?`<button type="button" class="ghost" data-act="delexp" data-eid="${esc(e.eid)}" ${dis} aria-label="${esc(e.memo)} 삭제">삭제</button>`:''}</li>`).join('')}</ul>`:'<p class="rnote">아직 사용 내역이 없습니다.</p>'}
     ${A?`<form class="expf"><input name="d" type="date" value="${ymdKst(Date.now())}" aria-label="사용 날짜" ${dis}><input name="a" type="number" min="100" step="100" inputmode="numeric" placeholder="금액(원)" aria-label="사용 금액(100원 단위)" ${dis}><input name="m" maxlength="60" placeholder="사용 내용" aria-label="사용 내용" ${dis}><button ${dis}>기록</button></form>${ui.expMsg?`<p class="msg ${ui.expMsg.bad?'bad':''}">${esc(ui.expMsg.t)}</p>`:''}`:''}
-  </div></details>`;
+  </section>`;
   return `<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="mh">${head}
-  <div class="sheet-b">${seasonTabs(V,n,'ts')}<div class="legend"><span>${ico('y','출석')}출석</span><span>${ico('n','결석')}결석</span><span>${ico('p','미제출')}이번 주 미제출</span><span>${ico('rv','게시 예약')}게시 예약</span><span>${ico('rs','휴식')}휴식</span><span>${ico('e','예정')}예정</span><span>${ico('x','가입 전·삭제 후')}가입 전·삭제 후</span><span class="lnote">휴식·가입 전·삭제 후는 결석이나 벌금으로 집계하지 않습니다.</span></div>
-  <div class="tw"><table class="att"><thead><tr><th scope="col">주차</th>${per.map(p=>`<th scope="col">${esc(p.m.name)}${isGone(p.m)?'<small class="gtag">카드 삭제됨</small>':isRest(p.m)?'<small class="rtag">휴식 중</small>':''}<small>누적 ${p.t.yes}회</small>${joinInfo(p.m)?`<small class="join">${joinInfo(p.m)}</small>`:''}</th>`).join('')}<th scope="col">합계</th></tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>
+  <div class="sheet-b"><section class="secA"><h3 class="sech"><span class="sdot"></span>출석표</h3>${seasonTabs(V,n,'ts')}<div class="legend"><span>${ico('y','출석')}출석</span><span>${ico('n','결석')}결석</span><span>${ico('p','미제출')}이번 주 미제출</span><span>${ico('rv','게시 예약')}게시 예약</span><span>${ico('rs','휴식')}휴식</span><span>${ico('e','예정')}예정</span><span>${ico('x','가입 전·삭제 후')}가입 전·삭제 후</span><span class="lnote">휴식·가입 전·삭제 후는 결석이나 벌금으로 집계하지 않습니다.</span></div>
+  <div class="tw"><table class="att"><thead>${thead}</thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div></section>
   ${fineTbl}
 </div></div>`;
 }
@@ -877,9 +1004,10 @@ function header(){
   const nx=so.pre?1:so.n+1,nsp=seasonSpan(nx);
   if(so.brk||so.pre){$('#seasonLbl').textContent='지금';$('#season').textContent='휴식 주간';$('#seasonSub').textContent=so.pre?'':`시즌 ${so.n} 끝 (${fmtY(seasonSpan(so.n).to).replace(/\(.\)$/,'')})`}
   else{const sp=seasonSpan(so.n);$('#seasonLbl').textContent='진행 중인 시즌';$('#season').textContent=`시즌 ${so.n} · ${so.w}주차 / ${SEASON_WEEKS}주`;$('#seasonSub').textContent=`${fmtY(sp.from).replace(/\(.\)$/,'')} ~ ${fmtY(sp.to).replace(/\(.\)$/,'')}`}
-  $('#nextSeason').textContent=`시즌 ${nx} · ${fmtY(nsp.from)} 시작`;
+  $('#nextSeason').textContent=`시즌 ${nx}`;$('#nextSub').textContent=`${fmtY(nsp.from)} 시작`;
+  {const dd=Math.ceil((nsp.from-now)/DAY);$('#nextD').textContent=dd>0?`D-${dd}`:'';}
   const diff=endOf(cur)-now,d=Math.floor(diff/DAY),h=Math.floor(diff%DAY/3600e3),mi=Math.floor(diff%3600e3/60e3);
-  const L=$('#left');L.textContent=d?`${d}일 ${h}시간 ${mi}분`:`${h}시간 ${mi}분`;L.classList.toggle('urgent',diff<DAY);
+  const L=$('#left');L.textContent=d?`${d}일 ${h}시간 ${mi}분`:`${h}시간 ${mi}분`;L.classList.toggle('urgent',diff<=3*DAY);
   const act_=liveMembers(S).filter(m=>!isRest(m)||(m.restFrom&&m.restFrom>cur)),n=act_.length,rs=liveMembers(S).length-n;
   const ok=so.brk||so.pre?0:act_.filter(m=>linksOf(S,m.id).length||cur in(((S.att||{})[m.id])||{})||resLive(resFor(S,m.id,cur))).length;
   const C=2*Math.PI*26,f=n?ok/n:0,html=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="trk" cx="32" cy="32" r="26"/><circle class="val" cx="32" cy="32" r="26" stroke-dasharray="${(f*C).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 32 32)"/></svg><span class="dn"><b>${ok}</b><small>/ ${n}명</small></span>`;
@@ -931,7 +1059,7 @@ function card(V,m,dis){
   const ed=!off&&!rest&&!curLive&&E&&(!l||ui.edit[m.id]);
   const canRes=!off&&!rest&&!l&&!curRes,canAdd=!off&&!rest&&!curLive;
   const sn=Math.max(1,so.n),sr=seasonRec(V,m,sn);
-  const menuBtn=E||A?`<button type="button" class="more-btn" data-act="menu" aria-expanded="${ui.menu[m.id]?'true':'false'}" aria-label="${esc(m.name)} 카드 메뉴">⋯</button>`:'';
+  const menuBtn=E||A?`<button type="button" class="more-btn" data-act="menu" aria-expanded="${ui.menu[m.id]?'true':'false'}" aria-label="${esc(m.name)} 카드 메뉴" title="카드 메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="18.5" cy="12" r="2.1"/></svg><span>메뉴</span></button>`:'';
   const badge=rest?'휴식 중':l?'<i></i>이번 주 출석':curLive?'게시 예약':off?'휴식 주간':'미제출';
   const form=`<form class="sub${l?' re':''}" data-id="${esc(m.id)}" novalidate><input name="u" type="text" inputmode="url" autocomplete="off" placeholder="게시글 링크" aria-label="${esc(m.name)}의 게시글 링크 (X·인스타그램·아트스테이션·픽시브)" value="${esc(ui.draft[m.id]||'')}" ${dis}><button ${dis}>제출</button>${l?'<button type="button" class="ghost" data-act="cancel">닫기</button>':''}</form>`;
   let body;
@@ -991,6 +1119,7 @@ function render(){
   const M=$('#modal'),hm=ui.hist&&V.members.find(m=>m.id===ui.hist),html=ui.table?tableModal(V):hm?histModal(V,hm):ui.dlg?dlgModal(V):'';
   if(M.dataset.v!==html){const y=M.querySelector('.sheet-b')?.scrollTop||0,same=!!M.dataset.v&&!!html;M.dataset.v=html;M.innerHTML=html?`<div class="modal" data-act="mback">${html}</div>`:'';
     if(same&&M.querySelector('.sheet-b'))M.querySelector('.sheet-b').scrollTop=y;else if(html)M.querySelector('.x')?.focus()}
+  fineFilter();
   document.body.style.overflow=html?'hidden':'';
   header();
 }
@@ -1101,6 +1230,7 @@ document.addEventListener('click',e=>{
   else if(a==='asklink'){const L=linksOf(S,id),l=L[Number(b.dataset.i)];if(!l)return;ui.dmsg=null;ui.dlg={t:'confirm',id,title:'링크 삭제',ok:'삭제',html:`이 링크를 삭제하시겠습니까?<br><small>${esc(l.url)}</small>${L.length===1?'<br><b>남은 링크가 없으면 이번 주는 미제출 상태가 됩니다.</b>':''}`,fn:'clearLink',args:[id,l.url]};render()}
   else if(a==='doconfirm'){const d=ui.dlg;if(!d)return;const done=r=>{ui.dlg=null;ui.msg[d.id]={t:r.msg||'처리했습니다.'}};done.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};act(d.fn,[tok.get(),...d.args],done)}
   else if(a==='snsdel'){const slot=Number(b.dataset.slot);const done=r=>{ui.dmsg={t:r.msg}};done.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};act('updateSns',[tok.get(),id,slot,''],done)}
+  else if(a==='fsel'&&b.dataset.sn){ui.fsel=Number(b.dataset.sn);render()}
   else if(a==='delexp'){const eid=b.dataset.eid;act('deleteExpense',[tok.get(),eid],r=>{})}
   else if(a==='restore'){act('restoreMember',[tok.get(),id],r=>{ui.err=r.msg||''})}
   else if(a==='up'||a==='down'){act('moveMember',[tok.get(),id,a==='up'?-1:1])}
@@ -1112,9 +1242,11 @@ document.addEventListener('click',e=>{
   else if(a==='rcancel'||a==='pcancel'){ui.rename=null;ui.crename=null;ui.pinFor=null;render()}
   else if(a==='logout'){tok.set('');resetUi();ui.q='';$('#q').value='';ui.pwMsg=ui.myPinMsg=ui.addMsg='';refresh()}
 });
-document.addEventListener('toggle',e=>{const t=e.target;if(t.id==='fineFold')ui.fineOpen=t.open;else if(t.classList&&t.classList.contains('sfold')&&t.open)ui.fineS=Number(t.dataset.sn)},true);
-document.addEventListener('change',e=>{const t=e.target;if(t.matches('form.restf input[name=ret]')){ui.restSel=t.value;return render()}if(t.matches('#resDate')){ui.resDate=t.value;return}if(t.matches('select[data-act=hs]')){ui.hs=Number(t.value);render()}else if(t.matches('select[data-act=ts]')){ui.ts=Number(t.value);render()}});
+document.addEventListener('toggle',e=>{const t=e.target;if(t.matches&&t.matches('details.fold[id]')){ui.fold[t.id]=t.open;const M=$('#modal');if(M.dataset.v)M.dataset.v=M.dataset.v+'';}},true);
+document.addEventListener('change',e=>{const t=e.target;if(t.matches('form.restf input[name=ret]')){ui.restSel=t.value;return render()}if(t.matches('#resDate')){ui.resDate=t.value;return}if(t.matches('select[data-act=hs]')){ui.hs=Number(t.value);render()}else if(t.matches('select[data-act=ts]')){ui.ts=Number(t.value);render()}else if(t.matches('select[data-act=fsel]')){ui.fsel=Number(t.value);render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.hist||ui.table||ui.dlg)){ui.hist=null;ui.table=false;ui.dlg=null;ui.dmsg=null;ui.restSel=null;render()}});
+function fineFilter(){const box=$('#fres');if(!box)return;const q=(ui.fq||'').trim().toLowerCase();box.hidden=!q;let n=0;box.querySelectorAll('tbody tr').forEach(tr=>{const on=!!q&&tr.dataset.name.includes(q);tr.hidden=!on;if(on)n++});box.classList.toggle('empty',!!q&&!n)}
+document.addEventListener('input',e=>{if(e.target.id==='fq'){ui.fq=e.target.value;fineFilter()}});
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;ui.confirm=null;ui.rename=null;ui.pinFor=null;render()});
 
 refresh();
