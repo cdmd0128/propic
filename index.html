@@ -859,6 +859,55 @@ button.cd.mon.past{opacity:.5}
   .thslot{margin-bottom:2px}
 }
 @media (prefers-reduced-motion:reduce){.side{transition:none}}
+
+/* ===== v22 ===== */
+/* PC: 모니터 폭(창 폭이 아니라)에 맞춰 한 번만 정해지는 페이지 폭 → 창을 줄여도 배치는 그대로 */
+@media (hover:hover) and (pointer:fine){
+  body{min-width:var(--pw,1320px)}
+  .wrap{width:calc(var(--pw,1320px) - 80px)!important;max-width:none!important}
+  body:not(.locked) .wrap{width:calc(var(--pw,1320px) - 320px - 80px)!important}
+  .board{grid-template-columns:repeat(auto-fill,272px)!important;justify-content:start}
+  .top .meta{max-width:none!important}
+  .top .meta>.prog{flex:0 0 auto!important}
+  .topbtns{flex-wrap:nowrap!important}
+}
+/* 가로로 넓은 화면(PC·아이패드 가로): 내 정보·관리 창을 오른쪽 끝 세로 패널로 고정 */
+@media (min-width:1000px),(hover:hover) and (pointer:fine){
+  body:not(.locked){padding-right:320px}
+  .layout{grid-template-columns:minmax(0,1fr)!important}
+  .side{position:fixed!important;top:0!important;right:0;bottom:0;width:320px;max-height:none!important;border-radius:0!important;overflow-y:auto;z-index:40;padding:26px 22px 40px!important;box-shadow:-12px 0 30px -14px rgba(0,0,0,.6)}
+  body.locked .side{display:none}
+  /* 출석표·테마 캘린더 버튼: 도넛 오른쪽에 가로로 나란히, 같은 크기 */
+  .topbtns{position:static!important;flex-direction:row!important;align-items:center;gap:12px}
+  .topbtns .tbl-btn{width:272px;flex:none;justify-content:flex-start;white-space:nowrap!important}
+  .topbtns{flex:0 1 auto;max-width:100%;min-width:0;flex-wrap:wrap}
+  .prow{gap:20px;flex-wrap:wrap}
+}
+/* 터치 태블릿(폭 601px 이상): 카드가 남는 공간 없이 채워지게, 버튼은 도넛 옆 가로 배치 */
+@media (min-width:601px) and (pointer:coarse){
+  .board{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important}
+  .topbtns{position:static!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:10px;flex:0 1 auto;max-width:100%;min-width:0}
+  .top .meta>.prog{flex:1 1 100%}
+  .topbtns .tbl-btn{width:250px;flex:none;justify-content:flex-start;white-space:nowrap!important;font-size:13.5px}
+  .prow{flex-wrap:wrap;gap:16px}
+}
+/* 세로 화면 태블릿 등 중간 크기 터치 기기: 휴대폰처럼 왼쪽 아래 메뉴 버튼 */
+@media (min-width:601px) and (max-width:999px) and (pointer:coarse){
+  .fab{display:grid;place-items:center;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:2px solid #1a1600;background:var(--sun);color:#1a1600;box-shadow:0 10px 24px -8px rgba(0,0,0,.7);padding:0;cursor:pointer}
+  .fab svg{width:24px;height:24px}
+  body.locked .fab{display:none}
+  .side{position:fixed!important;left:10px;right:10px;bottom:calc(80px + env(safe-area-inset-bottom));top:auto;z-index:61;max-height:calc(100dvh - 120px);overflow-y:auto;transform:translateY(calc(100% + 120px));transition:transform .25s ease;box-shadow:0 20px 50px -10px rgba(0,0,0,.8)}
+  body.drawer-open .side{transform:none}
+  body.drawer-open .drawer-back{display:block;position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.5)}
+  .side{padding-top:52px!important}
+  .drawer-x{display:grid;place-items:center;position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:rgba(26,22,0,.12)!important;color:#1a1600!important;border:0!important;font-size:18px}
+}
+/* 삭제된 카드만 보기: 동그란 체크 */
+.gonechk input{-webkit-appearance:none;appearance:none;border-radius:50%!important;border:2px solid #e58a94!important;background:transparent!important;display:grid;place-items:center;cursor:pointer}
+.gonechk input::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .15s}
+.gonechk input:checked{background:#b84a55!important;border-color:#b84a55!important}
+.gonechk input:checked::after{transform:scale(1)}
+.gonechk input:focus-visible{outline:3px solid #ffc9ce;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -949,6 +998,9 @@ button.cd.mon.past{opacity:.5}
   </div>
 </main>
 </div>
+<script>
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.documentElement.style.setProperty('--pw',Math.max(1320,(screen.availWidth||screen.width||1320))+'px');
+</script>
 <script>
 {
 const API_URL='https://script.google.com/macros/s/AKfycbwHMFAtKJkLT9IDs8Am1GhFhz6ZipXdB53RthtV9DIwdO7hizBWTCE-V_yEMoEC6-N1Uw/exec';
