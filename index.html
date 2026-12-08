@@ -2247,6 +2247,37 @@ details.newfold .fbody.g-new{padding:12px 2px 2px!important}
   .cobar .thonly{margin-left:0;height:30px;padding:0 9px}
   .cobar .thonly .tl{display:none}.cobar .thonly .ts{display:inline}
 }
+
+/* ===== v50 ===== */
+.secA,.secF{border:0!important;background:none!important;padding:0!important;margin:0!important;border-radius:0!important}
+.secA>.sech,.secF>.sech{display:none}
+.asearch{margin:12px 0 10px}
+.asearch input{border-color:rgba(52,211,153,.55)!important}
+#ares.empty table{display:none}#ares .fnone{display:none;padding:10px}#ares.empty .fnone{display:block}
+.fres{margin-top:8px}
+details#foldAll{margin-top:16px}
+details#foldAll .fbody .fsearch{margin:0 0 8px}
+/* 벌금 그룹 구분 (틀 없이 굵은 구분선 · 여백 · 제목 앞 막대) */
+.finesheet .fh4{font-size:19px!important;font-weight:800!important;color:#fff!important;margin:30px 0 14px!important;padding-top:24px!important;border-top:2px solid rgba(255,255,255,.18)!important;display:flex;align-items:center;gap:10px}
+.finesheet .fh4::before{content:"";width:5px;height:20px;border-radius:3px;background:#ff5f9e;flex:none}
+.finesheet .fh4 small{font-size:13px!important}
+/* 이름 가운데 정렬 */
+table.fine th[scope=row],table.fine thead th:first-child{text-align:center!important}
+/* 벌금 창 머리: 사용 내역 버튼 */
+.hexp{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;margin-left:12px;border-radius:99px;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.16);color:#fff;font:800 14px 'Noto Sans KR',sans-serif;cursor:pointer;white-space:nowrap;align-self:center}
+.hexp:hover{background:rgba(255,255,255,.28)}
+.hexp b{font-size:18px;line-height:1}
+/* 창 높이: 화면 세로에 꽉 차게 고정, 안쪽만 스크롤 */
+@media (hover:hover) and (pointer:fine){
+  #float .sheet.wide,#float .sheet.wide.fit{height:calc(100vh - 40px)!important;max-height:calc(100vh - 40px)!important;display:flex!important;flex-direction:column!important}
+  #float .sheet.wide>.sheet-h{flex:none}
+  #float .sheet.wide>.sheet-b{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important}
+}
+@media (max-width:999px) and (pointer:coarse){
+  .sheet.thsheet,.sheet.attsheet,.sheet.finesheet:not(.fsub){height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;display:flex;flex-direction:column}
+  .sheet.thsheet>.sheet-b,.sheet.attsheet>.sheet-b,.sheet.finesheet:not(.fsub)>.sheet-b{flex:1 1 auto;min-height:0;overflow-y:auto}
+  .hexp{min-height:34px;padding:0 12px;font-size:13px;margin-left:6px}
+}
 </style>
 </head>
 <body>
@@ -2617,7 +2648,7 @@ function dlgModal(V){
 function tableModal(V,sub){
   const A=isAdmin(),ms=V.members.filter(m=>!isGone(m)||(A&&(totals(V,m).yes||totals(V,m).fine||totals(V,m).paid))),dis=ui.busy?'disabled':'';
   const FIN=ui.table==='fine';
-  const head=`<div class="sheet-h"><div style="flex:1"><h2 id="mh">${FIN?'벌금 기록 및 현황':'출석표'}</h2></div><button type="button" class="x" data-act="mclose" aria-label="닫기">닫기</button></div>`;
+  const head=`<div class="sheet-h"><div style="flex:1"><h2 id="mh">${FIN?'벌금 기록 및 현황':'출석표'}</h2></div>${FIN?`<button type="button" class="hexp" data-act="fsub" data-k="exps" aria-haspopup="dialog">사용 내역 <b aria-hidden="true">›</b></button>`:''}<button type="button" class="x" data-act="mclose" aria-label="닫기">닫기</button></div>`;
   if(!ms.length)return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head}<div class="sheet-b"><p>아직 멤버가 없습니다.</p></div></div>`;
   const n=pickSeason(V,ui.ts),per=ms.map(m=>({m,r:seasonRec(V,m,n),t:totals(V,m)}));
   const ks=seasonKeys(n);
@@ -2633,7 +2664,7 @@ function tableModal(V,sub){
     if(ui.attPick===k)return `<td class="attpick"><span class="apk"><button type="button" class="apy${w.y?' cur':''}" data-act="attset" data-k="${k}" data-y="1" ${dis}>출석</button><button type="button" class="apn${!w.y?' cur':''}" data-act="attset" data-k="${k}" data-y="0" ${dis}>결석</button><button type="button" class="apx" data-act="attpick" data-k="${k}" aria-label="취소">✕</button></span></td>`;
     return h.replace('<td>',`<td class="atted"><button type="button" class="attb" data-act="attpick" data-k="${k}" title="눌러서 출석/결석 고치기 (관리자)">`).replace(/<\/td>$/,'</button></td>')};
   const resCell=p=>!p.r.app?`<td class="res"><small>${p.r.ws.some(w=>w.why==='rest')?'휴식':p.r.ws.some(w=>w.why==='gone')?'삭제 후':'가입 전'}</small></td>`:`<td class="res"><b>${p.r.yes}/${p.r.app}</b>${p.r.no?`<small class="neg">결석 ${p.r.no}</small>`:''}${p.r.app<SEASON_WEEKS?`<small>${SEASON_WEEKS-p.r.app}주 제외</small>`:''}</td>`;
-  const rows=per.map(p=>`<tr class="${isGone(p.m)?'gone':''}"><th scope="row"><span class="mn">${esc(p.m.name)}</span>${isGone(p.m)?'<small class="gtag">카드 삭제됨</small>':isRest(p.m)?'<small class="rtag">휴식 중</small>':''}${joinInfo(p.m)?`<small>${joinInfo(p.m)}</small>`:''}</th>${ks.map((k,i)=>cell(p,i)).join('')}${resCell(p)}</tr>`).join('');
+  const rows=per.map(p=>`<tr class="${isGone(p.m)?'gone':''}" data-name="${esc(p.m.name.toLowerCase())}"><th scope="row"><span class="mn">${esc(p.m.name)}</span>${isGone(p.m)?'<small class="gtag">카드 삭제됨</small>':isRest(p.m)?'<small class="rtag">휴식 중</small>':''}${joinInfo(p.m)?`<small>${joinInfo(p.m)}</small>`:''}</th>${ks.map((k,i)=>cell(p,i)).join('')}${resCell(p)}</tr>`).join('');
   const foot=`<tr class="sum"><th scope="row">주차별 집계</th>${ks.map((k,i)=>{const fut=k>V.week,now=k===V.week,ok=per.filter(p=>p.r.ws[i].y).length,no=per.filter(p=>p.r.ws[i].no).length,wait=per.filter(p=>p.r.ws[i].now&&!p.r.ws[i].y&&!p.r.ws[i].na).length;return `<td>${fut?'':`<span class="wsum"><b class="ok">${ok}명 출석</b><b class="${now?'wt':'no'}">${now?wait+'명 미제출':no+'명 결석'}</b></span>`}</td>`}).join('')}<td></td></tr>`;
   const thead=`<tr><th scope="col">멤버</th>${ks.map((k,i)=>`<th scope="col" class="wkh${k===V.week?' cur':''}${k>V.week?' fut':''}">${i+1}주차<small>~${short(k)}</small></th>`).join('')}<th scope="col" class="resh">내 출석 결과</th></tr>`;
   /* 벌금 현황: 접어 두고 필요할 때 펼침 */
@@ -2655,26 +2686,21 @@ function tableModal(V,sub){
   const LS=lastSeason(V),fs=Math.min(Math.max(1,ui.fsel||LS),LS),fsp=seasonSpan(fs);
   const allSeasons=`<div class="tw"><table class="fine stbl"><thead><tr><th scope="col">시즌</th><th scope="col" class="speriod">기간</th><th scope="col">벌금 합계</th><th scope="col"><span class="sr">보기</span></th></tr></thead><tbody>${Array.from({length:LS},(_,k)=>LS-k).map(sn=>{const sp=seasonSpan(sn),tot=sTot(sn);return `<tr class="${sn===fs?'on':''}"><th scope="row">시즌 ${sn}${sn===seasonOf(V.week).n?' <small class="curtag">진행 중</small>':''}<small class="sper">${fmtYY(sp.from)} ~ ${fmtYY(sp.to)}</small></th><td class="speriod">${fmtYY(sp.from)} ~ ${fmtYY(sp.to)}</td><td>${tot?`<b class="neg">${won(tot)}</b>`:'<span class="okc">벌금 없음</span>'}</td><td><button type="button" class="sgob" data-act="fsel" data-sn="${sn}">${sn===fs?'보는 중':'보기 ›'}</button></td></tr>`}).join('')}</tbody></table></div>`;
   const exps=(V.expenses||[]).slice().sort((a,b)=>a.ymd<b.ymd?1:-1);
-  const fineTbl=`<section class="secF"><h3 class="sech"><span class="sdot"></span>벌금 기록 및 현황</h3>
+  const fineTbl=`<section class="secF">
     <div class="money"><div><span>부과된 벌금</span><b>${won(tsum(p=>p.t.fine-(p.t.waived||0)))}</b></div><div><span>모인 금액</span><b>${collected.toLocaleString()}원</b></div><div><span>사용 금액</span><b>${used.toLocaleString()}원</b></div><div class="left"><span>남은 돈</span><b>${left.toLocaleString()}원</b></div></div>${tsum(p=>p.t.waived||0)?`<p class="rnote wvnote">영구 삭제한 멤버의 미납분 ${won(tsum(p=>p.t.waived||0))}은 받지 않는 것으로 처리해 부과된 벌금·미납 합계에서 뺐습니다. 이미 받은 금액은 모인 금액에 그대로 포함됩니다.</p>`:''}
-    <h4 class="fh4">멤버별 합계 <small>모든 시즌 · 결석 1회 ${won(FINE)} · 미납 합계 ${won(tsum(p=>p.t.due))}</small></h4>
-    <div class="fsearch"><input id="fq" type="search" enterkeyhint="search" autocomplete="off" placeholder="닉네임으로 검색" aria-label="멤버별 합계에서 닉네임 검색" value="${esc(ui.fq||'')}"><button type="button" class="qx" data-act="qx" data-for="fq" aria-label="입력한 글자 모두 지우기">✕</button></div>
-    <div class="tw fres" id="fres"><table class="fine">${fhead}<tbody>${fr}</tbody></table><p class="rnote fnone">검색한 닉네임의 멤버가 없습니다.</p></div>
-    ${SUBB('all','전체 멤버 합계 보기',`${tt.length}명`)}
+    ${FOLD('foldAll','전체 멤버 합계 보기',`모든 시즌 · ${tt.length}명 · 미납 합계 ${won(tsum(p=>p.t.due))}`,`<div class="fsearch"><input id="fq" type="search" enterkeyhint="search" autocomplete="off" placeholder="닉네임으로 검색" aria-label="전체 멤버 합계에서 닉네임 검색" value="${esc(ui.fq||'')}"><button type="button" class="qx" data-act="qx" data-for="fq" aria-label="입력한 글자 모두 지우기">✕</button></div><div class="tw fres" id="fres"><table class="fine">${fhead}<tbody>${fr}</tbody></table><p class="rnote fnone">검색한 닉네임의 멤버가 없습니다.</p></div>`)}
     <h4 class="fh4">시즌별 벌금</h4>
     <div class="spick fsp"><label class="ssel"><span class="sr">시즌 선택</span><select data-act="fsel" aria-label="벌금을 볼 시즌 선택">${Array.from({length:LS},(_,k)=>LS-k).map(sn=>`<option value="${sn}" ${sn===fs?'selected':''}>시즌 ${sn}</option>`).join('')}</select></label><p class="sspan">${fmtY(fsp.from)} ~ ${fmtY(fsp.to)} · 합계 <b>${won(sTot(fs))}</b></p></div>
     ${seasonList(fs)}
-    ${SUBB('seasons','모든 시즌 목록 보기',`${LS}개 시즌`)}
-    <h4 class="fh4">사용 내역 <small>모인 금액 − 사용 금액 = 남은 돈</small></h4>
-    ${SUBB('exps','사용 내역 보기',`${exps.length}건 · 사용 ${used.toLocaleString()}원`)}
   </section>`;
   const expBody=`${exps.length?`<ul class="exps">${exps.map(e=>`<li><span class="ed">${esc(e.ymd.slice(2).replace(/-/g,'.'))}</span><span class="em">${esc(e.memo)}</span><b>−${e.amount.toLocaleString()}원</b>${A?`<button type="button" class="ghost" data-act="delexp" data-eid="${esc(e.eid)}" ${dis} aria-label="${esc(e.memo)} 삭제">삭제</button>`:''}</li>`).join('')}</ul>`:'<p class="rnote">아직 사용 내역이 없습니다.</p>'}
     ${A?`<form class="expf"><input name="d" type="date" value="${ymdKst(Date.now())}" aria-label="사용 날짜" ${dis}><input name="a" type="number" min="100" step="100" inputmode="numeric" placeholder="금액(원)" aria-label="사용 금액(100원 단위)" ${dis}><input name="m" maxlength="60" placeholder="사용 내용" aria-label="사용 내용" ${dis}><button ${dis}>기록</button></form>${ui.expMsg?`<p class="msg ${ui.expMsg.bad?'bad':''}">${esc(ui.expMsg.t)}</p>`:''}`:''}`;
   if(FIN&&sub){const SB={all:['전체 멤버 합계',`모든 시즌 · ${tt.length}명 · 미납 합계 ${won(tsum(p=>p.t.due))}`,`<div class="tw"><table class="fine">${fhead}<tbody>${fr}</tbody></table></div>`],seasons:['모든 시즌 목록',`${LS}개 시즌 · 보기를 누르면 그 시즌의 벌금을 보여 줍니다`,allSeasons],exps:['사용 내역','모인 금액 − 사용 금액 = 남은 돈',`<div class="money mini"><div><span>모인 금액</span><b>${collected.toLocaleString()}원</b></div><div><span>사용 금액</span><b>${used.toLocaleString()}원</b></div><div class="left"><span>남은 돈</span><b>${left.toLocaleString()}원</b></div></div>${expBody}`]}[sub];if(SB)return `<div class="sheet fsub finesheet" role="dialog" aria-modal="true" aria-labelledby="mh2"><div class="sheet-h"><div style="flex:1"><h2 id="mh2">${SB[0]}</h2><p>${SB[1]}</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">닫기</button></div><div class="sheet-b"><section class="secF">${SB[2]}</section></div></div>`}
   if(FIN)return `<div class="sheet wide finesheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head}<div class="sheet-b">${fineTbl}</div></div>`;
   return `<div class="sheet wide attsheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head}
-  <div class="sheet-b"><section class="secA"><h3 class="sech"><span class="sdot"></span>출석표</h3>${seasonTabs(V,n,'ts')}<div class="legend"><span>${ico('y','출석')}출석</span><span>${ico('n','결석')}결석</span><span>${ico('p','미제출')}이번 주 미제출</span><span>${ico('rv','게시 예약')}게시 예약</span><span>${ico('rs','휴식')}휴식</span><span>${ico('e','예정')}예정</span><span>${ico('x','가입 전·삭제 후')}가입 전·삭제 후</span><span class="lnote">휴식·가입 전·삭제 후는 결석이나 벌금으로 집계하지 않습니다.</span></div>
-  <div class="tw"><table class="att"><thead>${thead}</thead><tbody>${rows}</tbody></table></div></section>
+  <div class="sheet-b"><section class="secA">${seasonTabs(V,n,'ts')}<div class="legend"><span>${ico('y','출석')}출석</span><span>${ico('n','결석')}결석</span><span>${ico('p','미제출')}이번 주 미제출</span><span>${ico('rv','게시 예약')}게시 예약</span><span>${ico('rs','휴식')}휴식</span><span>${ico('e','예정')}예정</span><span>${ico('x','가입 전·삭제 후')}가입 전·삭제 후</span><span class="lnote">휴식·가입 전·삭제 후는 결석이나 벌금으로 집계하지 않습니다.</span></div>
+  <div class="fsearch asearch"><input id="aq" type="search" enterkeyhint="search" autocomplete="off" placeholder="닉네임으로 특정 멤버의 출결 보기" aria-label="닉네임으로 특정 멤버의 출결 보기" value="${esc(ui.aq||'')}"><button type="button" class="qx" data-act="qx" data-for="aq" aria-label="입력한 글자 모두 지우기">✕</button></div>
+  <div class="tw fres" id="ares"><table class="att"><thead>${thead}</thead><tbody>${rows}</tbody></table><p class="rnote fnone">검색한 닉네임의 멤버가 없습니다.</p></div></section>
 </div></div>`;
 }
 
@@ -2865,7 +2891,7 @@ function themeModal(V){
   const upsAll=ups.slice();
   if(!ui.thSel||(!upsAll.includes(ui.thSel)&&!pasts.includes(ui.thSel)))ui.thSel=upsAll[0];
   const chip=k=>{const so=seasonOf(k),list=byWeek[k]||[],myN=isMem?list.filter(t=>t.members.includes(me.id)).length:0,mine=myN>0,[,m,d]=k.split('-').map(Number);
-    return `<button type="button" class="dchip${k===ui.thSel?' sel':''}${list.length?' has':''}${mine?' mine':''}${k<cur?' past':''}" data-act="thday" data-w="${k}" aria-pressed="${k===ui.thSel}"><small>${so.n?`<b class="dw">${so.w}주차</b>`:'마감'}</small><b>${m}/${d}<i>(월)</i></b>${list.length?`<em>테마 제안 ${list.length}개</em>`:''}${mine?`<em class="me">${myN}개 참여 중</em>`:''}</button>`};
+    return `<button type="button" class="dchip${k===ui.thSel?' sel':''}${list.length?' has':''}${mine?' mine':''}${k<cur?' past':''}" data-act="thday" data-w="${k}" aria-pressed="${k===ui.thSel}"><small>${so.n?`<b class="dw">${so.w}주차</b>`:'마감'}</small><b>${m}/${d}<i>(월)</i></b>${list.length?`<em>제안 ${list.length}개</em>`:''}${mine?`<em class="me">내가 ${myN}개 참여</em>`:''}</button>`};
   const chipsBySeason=ks=>{const gs=[];ks.forEach(k=>{const n=seasonOf(k).n||0;if(!gs.length||gs[gs.length-1].n!==n)gs.push({n,ks:[]});gs[gs.length-1].ks.push(k)});return gs.map(g=>`<div class="dseason"><span class="dsl"><small>시즌</small><b>${g.n||'-'}</b></span><div class="dsrow">${g.ks.map(chip).join('')}</div></div>`).join('')};
   const w=ui.thSel,past=w<cur,myId=me&&me.id||'',list=(byWeek[w]||[]).slice().sort((a,b)=>((b.by===myId&&myId)?1:0)-((a.by===myId&&myId)?1:0)||b.members.length-a.members.length),[,wm,wd]=w.split('-').map(Number);
   /* 이 주 참여 인원 */
@@ -3330,9 +3356,9 @@ function centerBodies(){
 }
 addEventListener('resize',()=>requestAnimationFrame(centerBodies));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>centerBodies());
-function fineFilter(){const box=$('#fres');if(!box)return;const q=(ui.fq||'').trim().toLowerCase();box.hidden=!q;let n=0;box.querySelectorAll('tbody tr').forEach(tr=>{const on=!!q&&tr.dataset.name.includes(q);tr.hidden=!on;if(on)n++});box.classList.toggle('empty',!!q&&!n)}
+function fineFilter(){[['#fres','fq'],['#ares','aq']].forEach(([sel,k])=>{const box=$(sel);if(!box)return;const q=(ui[k]||'').trim().toLowerCase();let n=0;box.querySelectorAll('tbody tr').forEach(tr=>{const on=!q||(tr.dataset.name||'').includes(q);tr.hidden=!on;if(on)n++});box.classList.toggle('empty',!!q&&!n)})}
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.nchk'))nselSync()});
-document.addEventListener('input',e=>{if(e.target.id==='q2'){ui.q=e.target.value;document.querySelector('.sclear').hidden=!ui.q;$('#q').value=ui.q;$('#sdot').hidden=!ui.q.trim();render();return}if(e.target.id==='fq'){ui.fq=e.target.value;fineFilter()}else if(e.target.id==='coq'){const was=!!String(ui.coq||'').trim();ui.coq=e.target.value;const r=$('#coRes'),wb=$('#wkBody');if(!was&&ui.coq.trim()){const g=document.querySelector('.thsheet .g-week');if(g)setTimeout(()=>g.scrollIntoView({block:'start',behavior:'smooth'}),0)}if(r&&ui._coHtml)r.innerHTML=ui._coHtml();if(wb)wb.hidden=!!ui.coq.trim()}else if(e.target.id==='thq'){ui.thq=e.target.value;const r=$('#thres');if(r)r.innerHTML=thSearchHtml(S,ui.thq)}});
+document.addEventListener('input',e=>{if(e.target.id==='q2'){ui.q=e.target.value;document.querySelector('.sclear').hidden=!ui.q;$('#q').value=ui.q;$('#sdot').hidden=!ui.q.trim();render();return}if(e.target.id==='fq'){ui.fq=e.target.value;fineFilter()}else if(e.target.id==='aq'){ui.aq=e.target.value;fineFilter()}else if(e.target.id==='coq'){const was=!!String(ui.coq||'').trim();ui.coq=e.target.value;const r=$('#coRes'),wb=$('#wkBody');if(!was&&ui.coq.trim()){const g=document.querySelector('.thsheet .g-week');if(g)setTimeout(()=>g.scrollIntoView({block:'start',behavior:'smooth'}),0)}if(r&&ui._coHtml)r.innerHTML=ui._coHtml();if(wb)wb.hidden=!!ui.coq.trim()}else if(e.target.id==='thq'){ui.thq=e.target.value;const r=$('#thres');if(r)r.innerHTML=thSearchHtml(S,ui.thq)}});
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;ui.confirm=null;ui.rename=null;ui.pinFor=null;render()});
 
 applyView();
