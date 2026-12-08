@@ -1754,6 +1754,21 @@ body.acct-top #manage .adminhead h2#adminName{font-size:18px!important;color:#ff
 #who{font-size:16px}
 .pinreqf{display:flex;gap:6px;flex-wrap:wrap}.pinreqf input{flex:1 1 140px;min-width:0}
 .prnote{font-weight:700;opacity:1!important}
+
+/* ===== v40 ===== */
+body.acct-top #manage .adminhead{flex-wrap:nowrap!important;gap:5px!important}
+body.acct-top #manage .adminhead h2#adminName{width:auto!important;flex:0 0 auto;margin-right:auto!important}
+body.acct-top #manage .adminhead .acctbtn{flex:none!important;padding-left:7px!important;padding-right:7px!important}
+body.acct-top #manage .pendbtn{gap:4px!important}
+.pendbtn.zero{background:rgba(255,255,255,.16)!important;color:#fff!important;animation:none!important}
+.pendbtn.zero b{background:rgba(255,255,255,.25);color:#fff}
+#adminArea .adminhead .amy{display:none}
+body.acct-top #adminArea .adminhead .amy{display:inline-flex;align-items:center;gap:4px}
+.snsall input{flex:none!important;height:44px!important;min-height:44px!important;max-height:44px;padding:0 12px!important;box-sizing:border-box}
+.snsall{display:flex;flex-direction:column;gap:6px}
+.snsall .dl{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:700}
+.snsall .dl img{width:16px;height:16px;border-radius:3px}
+.npq .pqcur code{font-size:16px}
 </style>
 </head>
 <body>
@@ -1820,11 +1835,10 @@ body.acct-top #manage .adminhead h2#adminName{font-size:18px!important;color:#ff
         <p id="myPinMsg" class="msg" hidden></p></div>
       </div>
       <div id="adminArea" hidden>
-        <div class="adminhead"><h2 id="adminName">관리자</h2><button type="button" class="pendbtn" id="pendBtn" data-act="pend" hidden><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5h4.2l1.6 2.5h4.4l1.6-2.5H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6.2 5h11.6L20 13.5V19H4v-5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="pendt"> 알림</span> <b id="pendN">0</b></button><button type="button" class="acctbtn" data-act="acct" aria-expanded="false">설정</button></div>
+        <div class="adminhead"><h2 id="adminName">관리자</h2><button type="button" class="acctbtn mybtn amy" data-act="my"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4 21c.6-4.2 4-6.6 8-6.6s7.4 2.4 8 6.6z" fill="currentColor"/></svg>내 기록</button><button type="button" class="pendbtn" id="pendBtn" data-act="pend" aria-label="알림" hidden><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5h4.2l1.6 2.5h4.4l1.6-2.5H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6.2 5h11.6L20 13.5V19H4v-5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="pendt"> 알림</span> <b id="pendN">0</b></button><button type="button" class="acctbtn" data-act="acct" aria-expanded="false">설정</button></div>
         <div class="acct-back" data-act="acct"></div><div class="pwpanel" role="dialog" aria-label="관리자 설정"><div class="pwh"><b>관리자 설정</b><button type="button" class="x pwx" data-act="acct" aria-label="닫기">닫기</button></div><h3 class="sub3">멤버 추가</h3>
         <form id="addForm" class="add pwf">
           <input id="addName" maxlength="4" placeholder="새 멤버 이름 (한글 4자)" autocomplete="off" aria-label="새 멤버 이름">
-          <input id="addPin" maxlength="12" placeholder="패스워드 (4자 이상)" autocomplete="off" aria-label="새 멤버 패스워드">
           <button id="addBtn">추가</button>
         </form>
         <p id="addMsg" class="addmsg" hidden></p>
@@ -1884,7 +1898,7 @@ function call(fn,...args){
     google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(new Error(String(e&&e.message||e).replace(/^Error:\s*/,''))))[fn](...args);
   });
 }
-const BUSY={login:'로그인하는 중…',submitLink:'링크를 제출하는 중…',clearLink:'링크를 지우는 중…',reservePost:'게시 예약을 저장하는 중…',fulfillReserve:'예약 링크를 제출하는 중…',cancelReserve:'게시 예약을 취소하는 중…',setRest:'휴식을 저장하는 중…',endRest:'복귀를 저장하는 중…',addTheme:'테마를 제안하는 중…',toggleTheme:'테마 참여를 저장하는 중…',deleteTheme:'테마를 삭제하는 중…',deleteMember:'카드를 삭제하는 중…',purgeMember:'영구 삭제하는 중…',bulkMembers:'선택한 카드를 처리하는 중…',setCatMax:'카테고리 설정을 저장하는 중…',editTheme:'테마를 수정하는 중…',addCat:'카테고리를 추가하는 중…',resolvePinReq:'패스워드 요청을 처리하는 중…',suggestCat:'카테고리 제안을 보내는 중…',decideCat:'카테고리 제안을 처리하는 중…',approveSignup:'가입을 승인하는 중…',rejectSignup:'가입 신청을 거부하는 중…',reopenSignup:'가입 폼을 다시 여는 중…',restoreMember:'카드를 복구하는 중…',addMember:'멤버를 추가하는 중…',setPaid:'납부 기록을 저장하는 중…',addExpense:'사용 내역을 저장하는 중…',deleteExpense:'사용 내역을 지우는 중…'};
+const BUSY={login:'로그인하는 중…',submitLink:'링크를 제출하는 중…',clearLink:'링크를 지우는 중…',reservePost:'게시 예약을 저장하는 중…',fulfillReserve:'예약 링크를 제출하는 중…',cancelReserve:'게시 예약을 취소하는 중…',setRest:'휴식을 저장하는 중…',endRest:'복귀를 저장하는 중…',addTheme:'테마를 제안하는 중…',toggleTheme:'테마 참여를 저장하는 중…',deleteTheme:'테마를 삭제하는 중…',deleteMember:'카드를 삭제하는 중…',purgeMember:'영구 삭제하는 중…',bulkMembers:'선택한 카드를 처리하는 중…',setCatMax:'카테고리 설정을 저장하는 중…',editTheme:'테마를 수정하는 중…',addCat:'카테고리를 추가하는 중…',ackNewPin:'확인 처리하는 중…',updateSnsAll:'SNS 링크를 저장하는 중…',resolvePinReq:'패스워드 요청을 처리하는 중…',suggestCat:'카테고리 제안을 보내는 중…',decideCat:'카테고리 제안을 처리하는 중…',approveSignup:'가입을 승인하는 중…',rejectSignup:'가입 신청을 거부하는 중…',reopenSignup:'가입 폼을 다시 여는 중…',restoreMember:'카드를 복구하는 중…',addMember:'멤버를 추가하는 중…',setPaid:'납부 기록을 저장하는 중…',addExpense:'사용 내역을 저장하는 중…',deleteExpense:'사용 내역을 지우는 중…'};
 async function act(fn,args,after){
   if(ui.busy)return;
   ui.busy=true;ui.busyMsg=BUSY[fn]||'저장하는 중…';ui.err='';ui.errBad=false;render();
@@ -2071,10 +2085,13 @@ function dlgModal(V){
     return `<div class="sheet small" role="alertdialog" aria-modal="true" aria-labelledby="mh">${head(esc(d.title))}<div class="sheet-b"><div class="warnbox">${d.html}</div>${msg}<div class="dbtns"><button type="button" class="danger" data-act="doconfirm" ${dis}>${esc(d.ok)}</button><button type="button" class="ghost" data-act="mclose">취소</button></div></div></div>`;
   }
   if(d.t==='sns'){
-    const sl=[0,1,2,3].map(i=>(m.sns||[])[i]||'');
-    return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head('SNS 링크 관리',`${esc(m.name)} · 카드 이름 아래 버튼으로 표시됩니다`)}
-    <div class="sheet-b">${sl.map((u,i)=>`<form class="snsf" data-id="${esc(m.id)}" data-slot="${i}"><label class="dl" for="sns${i}">SNS ${i+1}${u?` <small>${esc(snsInfo(u)[0])}</small>`:''}</label><div class="row"><input id="sns${i}" name="u" type="url" inputmode="url" autocomplete="off" placeholder="https://" value="${esc(u)}" ${dis}><button ${dis}>저장</button>${u?`<button type="button" class="ghost" data-act="snsdel" data-slot="${i}" ${dis}>삭제</button>`:''}</div></form>`).join('')}
-    <p class="rnote">저장·삭제한 칸만 시트에 반영되며, 나머지 칸은 그대로 유지됩니다.</p>${msg}</div></div>`;
+    const K=['x','ig','as','px'],NM=['X','Instagram','ArtStation','Pixiv'],PH=['https://x.com/내아이디','https://instagram.com/내아이디','https://artstation.com/내아이디','https://pixiv.net/users/번호'];
+    const cur=['','','',''],etc=[];(m.sns||[]).forEach(u=>{if(!u)return;const k=K.indexOf(snsInfo(u)[1]);if(k>=0&&!cur[k])cur[k]=u;else etc.push(u)});
+    return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head('SNS 링크 관리',`${esc(m.name)} · 카드에 X · Instagram · ArtStation · Pixiv 순서로 표시됩니다`)}
+    <div class="sheet-b"><form class="snsall" novalidate data-id="${esc(m.id)}">${K.map((k,i)=>`<label class="dl" for="sns${i}">${favi(k==='x'?'x.com':k==='ig'?'instagram.com':k==='as'?'artstation.com':'pixiv.net')}${NM[i]}</label><input id="sns${i}" name="u${i}" type="text" inputmode="url" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="${PH[i]}" value="${esc(cur[i])}" ${dis}>`).join('')}
+    ${etc.length?`<p class="rnote">이 네 곳이 아닌 링크(${etc.map(esc).join(', ')})는 저장하면 지워집니다.</p>`:''}
+    <div class="dbtns"><button ${dis}>모두 저장</button><button type="button" class="ghost" data-act="mclose">닫기</button></div></form>
+    <p class="rnote">칸을 비우고 저장하면 그 링크가 지워집니다.</p>${msg}</div></div>`;
   }
   if(d.t==='links'){
     const L=linksOf(V,m.id);
@@ -2215,7 +2232,8 @@ function snsInfo(u){
 }
 const SNS_GLYPH={x:'𝕏',ig:'IG',as:'AS',px:'P',etc:'↗'};
 function snsBtns(m){
-  const L=(m.sns||[]).filter(u=>/^https?:\/\//i.test(u));
+  const ORD={x:0,ig:1,as:2,px:3,etc:4};
+  const L=(m.sns||[]).filter(u=>/^https?:\/\//i.test(u)).sort((a,b)=>ORD[snsInfo(a)[1]]-ORD[snsInfo(b)[1]]);
   if(!L.length)return '';
   return `<div class="sns">${L.map(u=>{const [nm,c]=snsInfo(u);const [,,dom]=snsInfo(u);return `<a class="sn ${c}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(m.name)}의 ${esc(nm)}" aria-label="${esc(m.name)}의 ${esc(nm)}">${dom?`<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span>${SNS_GLYPH[c]}</span></a>`}).join('')}</div>`;
 }
@@ -2299,9 +2317,10 @@ function pendModal(V){
   const P=V.pend||[],dis=ui.busy?'disabled':'';
   const blk=V.signupBlock?`<div class="warnbox danger-box"><b>⚠ 가입 폼이 자동으로 닫혀 있습니다.</b><br>${esc(V.signupBlock)} — 짧은 시간에 신청이 몰려 비정상 접수로 판단했습니다. 몰린 신청은 '차단'으로 표시되어 목록에 나오지 않습니다(‘가입 승인 대기’ 탭에서 확인 가능).<div class="dbtns"><button type="button" data-act="reopen" ${dis}>확인했습니다 · 폼 다시 열기</button></div></div>`:'';
   const list=P.length?`<ul class="plist">${P.map(p=>`<li><div class="pinfo"><b>${esc(p.name)}</b><small>${esc(p.at)} 신청</small>${p.dup?'<em class="pdup">같은 이름의 멤버가 이미 있습니다</em>':''}${p.sns.length?`<span class="psns">${p.sns.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,40))}</a>`).join('')}</span>`:''}</div><div class="pbtns"><button type="button" class="pok" data-act="papprove" data-pid="${esc(p.pid)}" ${dis||p.dup?'disabled':''}>승인</button><button type="button" class="pno" data-act="preject" data-pid="${esc(p.pid)}" ${dis}>거부</button></div></li>`).join('')}</ul>`:'<p class="rnote">승인을 기다리는 가입 신청이 없습니다.</p>';
+  const NP=V.newPins||[],newp=NP.length?`<h3 class="sech pnsec"><span class="sdot"></span>새 카드 임시 패스워드 <em>${NP.length}</em></h3><ul class="plist">${NP.map(q=>`<li class="npq"><div class="pinfo"><b>${esc(q.name)}</b><small>${esc(q.at)} 추가 · 신규 멤버에게 전달해 주세요</small><p class="pqcur">임시 패스워드 <code>${esc(q.pin)}</code></p></div><div class="pbtns"><button type="button" class="pok" data-act="npcopy" data-t="${esc(q.name+' / '+q.pin)}">복사</button><button type="button" class="pno" data-act="npack" data-id="${esc(q.id)}" ${dis}>확인</button></div></li>`).join('')}</ul>`:'';
   const PR=V.pinReq||[],pins=`<h3 class="sech pnsec"><span class="sdot"></span>패스워드 변경 요청 <em>${PR.length}</em></h3>${PR.length?`<ul class="plist">${PR.map(q=>`<li class="pinq"><div class="pinfo"><b>${esc(q.name)}</b><small>${esc(q.at)} 요청${q.gone?' · 삭제된 멤버':''}</small><p class="pqcur">기존 패스워드 <code>${esc(q.cur||'(없음)')}</code></p></div><form class="pinset" data-rid="${esc(q.rid)}"><input name="p" autocomplete="off" placeholder="새 패스워드 (4자 이상)" aria-label="${esc(q.name)}의 새 패스워드" ${dis}><button class="pok" ${dis}>변경</button><button type="button" class="pno" data-act="pinno" data-rid="${esc(q.rid)}" ${dis}>거절</button></form></li>`).join('')}</ul>`:'<p class="rnote">기다리는 패스워드 변경 요청이 없습니다.</p>'}`;
   const CS=V.catSug||[],cats=`<h3 class="sech pnsec"><span class="sdot"></span>카테고리 추가 제안 <em>${CS.length}</em></h3>${CS.length?`<ul class="plist">${CS.map(c=>`<li><div class="pinfo"><b>${esc(c.cat)}</b><small>${esc(c.name)} · ${esc(c.at)} 제안</small></div><div class="pbtns"><button type="button" class="pok" data-act="catok" data-sid="${esc(c.sid)}" ${dis}>승인</button><button type="button" class="pno" data-act="catno" data-sid="${esc(c.sid)}" ${dis}>거절</button></div></li>`).join('')}</ul>`:'<p class="rnote">기다리는 카테고리 제안이 없습니다.</p>'}`;
-  return `<div class="sheet pendsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">알림</h2><p>가입 신청 · 패스워드 변경 요청 · 카테고리 제안</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">닫기</button></div><div class="sheet-b">${blk}<h3 class="sech pnsec"><span class="sdot"></span>가입 신청 <em>${P.length}</em></h3>${list}${pins}${cats}</div></div>`;
+  return `<div class="sheet pendsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">알림</h2><p>새 카드 · 가입 신청 · 패스워드 변경 요청 · 카테고리 제안</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">닫기</button></div><div class="sheet-b">${blk}${newp}<h3 class="sech pnsec"><span class="sdot"></span>가입 신청 <em>${P.length}</em></h3>${list}${pins}${cats}</div></div>`;
 }
 function myModal(V){
   const me=S.me,m=me&&V.members.find(x=>x.id===me.id);if(!m)return '';
@@ -2463,8 +2482,8 @@ function render(){
     :`<div class="empty"><h3>아직 멤버가 없습니다</h3>${A?'<p>오른쪽에서 이름과 패스워드를 넣어 멤버를 추가해 주세요.</p>':'<p>관리자가 멤버를 등록하면 출석 카드가 표시됩니다.</p>'}</div>`;
   $('#board').classList.toggle('admin',A);bulkUi(shown);BD.scrollLeft=keepX;carSync();if(!BD.style.zoom||!BD.dataset.fit){fitCards();if(BD.querySelector('.card'))BD.dataset.fit=1}
   /* 오른쪽 패널 */
-  $('#meArea').hidden=!(me&&me.role==='member');$('#adminArea').hidden=!A;$('#myfab').hidden=!(me&&me.role==='member');
-  {const pn=(V.pend||[]).length+(V.catSug||[]).length+(V.pinReq||[]).length,blk=!!V.signupBlock,pb=$('#pendBtn');pb.hidden=!A||(!pn&&!blk);$('#pendN').textContent=blk?'차단됨':pn;pb.classList.toggle('alert',blk);if(A&&ui.pend===undefined&&pn){ui.pendSeen=pn}}
+  $('#meArea').hidden=!(me&&me.role==='member');$('#adminArea').hidden=!A;$('#myfab').hidden=!(me&&me.id);
+  {const pn=(V.pend||[]).length+(V.catSug||[]).length+(V.pinReq||[]).length+(V.newPins||[]).length,blk=!!V.signupBlock,pb=$('#pendBtn');pb.hidden=!A;pb.classList.toggle('zero',!pn&&!blk);$('#pendN').textContent=blk?'차단됨':pn;pb.classList.toggle('alert',blk);if(A&&ui.pend===undefined&&pn){ui.pendSeen=pn}}
   if(me&&me.role==='member')$('#meName').textContent=me.name;
   if(A)$('#adminName').textContent=me.name||'관리자';
   [['#pwMsg','pwMsg'],['#myPinMsg','myPinMsg'],['#addMsg','addMsg']].forEach(([s,k])=>{const el=$(s);el.hidden=!ui[k];el.textContent=ui[k]});
@@ -2537,12 +2556,11 @@ document.addEventListener('submit',e=>{if(e.target.classList&&e.target.classList
     after.fail=e=>{ui.myPinMsg=e.message;ui.err=''};
     act('changeMyPin',[tok.get(),o,a],after);
   }else if(f.id==='addForm'){
-    const n=$('#addName').value.trim(),p=$('#addPin').value.trim();
+    const n=$('#addName').value.trim();
     if(!n){ui.addMsg='이름을 입력해 주세요.';return render()}
-    if(p.length<4){ui.addMsg='패스워드는 4자 이상으로 정해 주세요.';return render()}
-    const after=r=>{ui.addMsg='';$('#addName').value='';$('#addPin').value='';ui.err=r.msg||''};
+    const after=r=>{ui.addMsg='';$('#addName').value='';ui.err=r.msg||'';$('#manage').classList.remove('open');document.body.classList.remove('drawer-open');ui.pend=true};
     after.fail=e=>{ui.addMsg=e.message;ui.err=''};
-    act('addMember',[tok.get(),n,p],after);
+    act('addMember',[tok.get(),n],after);
   }else if(f.classList.contains('resf')){
     const d=f.elements.d.value;if(!d){ui.dmsg={t:'올릴 날짜를 골라 주세요.',bad:1};return render()}
     const after=r=>{ui.dlg=null;ui.resDate='';ui.msg[id]={t:r.msg}};after.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};
@@ -2551,9 +2569,9 @@ document.addEventListener('submit',e=>{if(e.target.classList&&e.target.classList
     const u=f.elements.u.value;if(!tweetOk(u)){ui.dmsg={t:LINK_HELP,bad:1};return render()}
     const after=r=>{ui.dmsg=null;if(ui.dlg&&!pendingRes(S,ui.dlg.id).length)ui.dlg=null};after.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};
     act('fulfillReserve',[tok.get(),f.dataset.rid,u],after);
-  }else if(f.classList.contains('snsf')){
+  }else if(f.classList.contains('snsall')){
     const done=r=>{ui.dmsg={t:r.msg}};done.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};
-    act('updateSns',[tok.get(),f.dataset.id,Number(f.dataset.slot),f.elements.u.value],done);
+    act('updateSnsAll',[tok.get(),f.dataset.id,[0,1,2,3].map(i=>f.elements['u'+i].value)],done);
   }else if(f.classList.contains('thf')){
     const t=f.elements.t.value.trim();if(!t){ui.thMsg={t:'테마를 입력해 주세요.',bad:1};return render()}
     const done=r=>{ui.thMsg=null};done.fail=e=>{ui.thMsg={t:e.message,bad:1};ui.err=''};
@@ -2625,6 +2643,8 @@ document.addEventListener('click',e=>{
   else if(a==='thedit'){ui.thEdit=b.dataset.tid;ui.thDel=null;render()}
   else if(a==='thedno'){ui.thEdit=null;render()}
   else if(a==='catsug'){ui.catSugOpen=!ui.catSugOpen;render();if(ui.catSugOpen)setTimeout(()=>document.querySelector('.catsugf input')?.focus(),30)}
+  else if(a==='npack'){act('ackNewPin',[tok.get(),b.dataset.id],r=>{})}
+  else if(a==='npcopy'){try{navigator.clipboard.writeText(b.dataset.t);b.textContent='복사됨'}catch(e){}}
   else if(a==='pinno'){act('resolvePinReq',[tok.get(),b.dataset.rid,''],r=>{ui.err=r.msg||''})}
   else if(a==='catok'||a==='catno'){act('decideCat',[tok.get(),b.dataset.sid,a==='catok'],r=>{ui.err=r.msg||''})}
   else if(a==='thjoin'){const done=r=>{ui.thMsg=null};done.fail=e=>{ui.thMsg={t:e.message,bad:1};ui.err=''};act('toggleTheme',[tok.get(),b.dataset.tid],done)}
