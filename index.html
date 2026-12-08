@@ -1819,6 +1819,86 @@ input:placeholder-shown+.qx{display:none}
 .thqf .qbox input{width:100%!important;box-sizing:border-box;max-width:none!important}
 .thqf>button{flex:none}
 @media (max-width:999px) and (pointer:coarse){.catadd span i.adm{display:none}.catadd>span{flex:none!important}.catadd input{flex:1 1 0!important;width:0!important;min-width:0!important}}
+
+/* ===== v42 ===== */
+.qwrap .qico{top:50%!important;transform:translateY(-50%)!important;margin:0!important}
+/* 인기 테마 바 */
+.popbar{position:relative;z-index:2;display:flex;align-items:stretch;gap:10px;max-width:1240px;margin:14px auto 0;padding:8px;border-radius:16px;background:rgba(15,10,40,.32);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-sizing:border-box}
+.popbar[hidden]{display:none}
+.popcal{flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 16px;min-height:42px;border-radius:11px;border:1.5px solid #8fd3ff;background:linear-gradient(160deg,rgba(143,211,255,.35),rgba(143,211,255,.12));color:#fff;font:800 14px 'Noto Sans KR',sans-serif;cursor:pointer;white-space:nowrap}
+.popcal svg{width:17px;height:17px}
+.popsc{flex:1 1 auto;min-width:0;display:flex;gap:14px;align-items:center;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:2px}
+.popg{flex:none;display:flex;align-items:center;gap:6px;scroll-snap-align:start}
+.popg+.popg{padding-left:14px;border-left:1px solid rgba(255,255,255,.25)}
+.popn{display:flex;flex-direction:column;line-height:1.1;font-weight:800;font-size:13px;color:#ffd23f;white-space:nowrap;margin-right:2px}
+.popn small{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.7)}
+.popt{display:inline-flex;align-items:center;gap:6px;min-height:36px;max-width:220px;padding:0 10px 0 6px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:600 13px 'Noto Sans KR',sans-serif;cursor:pointer}
+.popt:hover{background:rgba(255,255,255,.22)}
+.popt b{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.85);color:#2a1c66;font-size:12px}
+.popt.r1 b{background:#ffd23f;color:#1a1600}
+.popt .ptt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.popt em{flex:none;font-style:normal;font-size:11.5px;color:#cfe9ff}
+.popnone{margin:0;padding:0 6px;font-size:13px;color:rgba(255,255,255,.75);align-self:center}
+.thlist li.focus{animation:thfocus 2.4s ease-out}
+@keyframes thfocus{0%,40%{box-shadow:0 0 0 4px #ffd23f}100%{box-shadow:0 4px 14px rgba(0,0,0,.25)}}
+/* 배너 버튼: 테마 캘린더는 인기 테마 바로 옮김, 도움말은 둘째 줄 전체 */
+.brow .tbl-btn.thm{display:none!important}
+.brow .tbl-btn.hlp{grid-column:1/-1;flex:1 1 100%}
+.drawer-help{display:none}
+/* 알림 여러 개 선택 */
+.nbar{position:sticky;top:-1px;z-index:3;display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#22262e;border:1px solid rgba(255,255,255,.14)}
+.nbar span{flex:1;font-size:13px;color:#cfd6df}
+.nsel,.ndel{min-height:34px;padding:0 12px;border-radius:10px;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer}
+.nsel{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff}
+.ndel{border:0;background:#e5484d;color:#fff}
+.ndel:disabled{opacity:.4;cursor:default}
+.plist li{position:relative}
+.nchk{flex:none;display:grid;place-items:center;width:30px;align-self:stretch;cursor:pointer}
+.nchk input{width:19px;height:19px;accent-color:#ffd23f;cursor:pointer}
+/* 관리자 출석 고치기 */
+.atted{padding:0!important}
+.attb{display:grid;place-items:center;width:100%;min-height:34px;padding:0;border:0;background:transparent;cursor:pointer;border-radius:8px}
+.attb:hover{background:rgba(255,210,63,.18);outline:1px dashed #ffd23f}
+.attpick{padding:2px!important}
+.apk{display:inline-flex;gap:3px;align-items:center}
+.apk button{min-height:28px;padding:0 7px;border-radius:7px;border:1px solid rgba(255,255,255,.35);background:#2b3038;color:#fff;font:700 12px 'Noto Sans KR',sans-serif;cursor:pointer;white-space:nowrap}
+.apk .apy.cur{background:#2bc4a4;border-color:#2bc4a4;color:#05231d}
+.apk .apn.cur{background:#e5484d;border-color:#e5484d}
+.apk .apx{padding:0 6px;background:transparent}
+.thfab,.admfab{display:none}
+.gsrow{display:contents}
+@media (max-width:999px) and (pointer:coarse){
+  /* 휴대폰 버튼 순서: 위에서부터 로그인 · 내 기록 · 닉네임 검색 (왼쪽), 테마 캘린더 · 관리 도구 (오른쪽) */
+  .fab{bottom:calc(148px + env(safe-area-inset-bottom))!important}
+  .myfab{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+  .sfab{bottom:calc(16px + env(safe-area-inset-bottom))!important}
+  .sfloat{bottom:calc(16px + env(safe-area-inset-bottom))!important}
+  .sfloat .sclear,.sfloat .sclose{flex:none;width:auto!important;min-height:40px;padding:0 14px!important;border-radius:99px!important;font-size:14px!important;font-weight:700}
+  .sfloat .sclear[hidden]{display:none!important}
+  .sfloat .qbox input{padding-right:10px!important}
+  .thfab,.admfab{display:grid;place-items:center;position:fixed;right:16px;z-index:60;width:54px;height:54px;border-radius:50%;padding:0;cursor:pointer;color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 12px 26px -12px rgba(0,0,0,.8)}
+  .thfab{bottom:calc(16px + env(safe-area-inset-bottom));background:linear-gradient(160deg,rgba(90,170,255,.55),rgba(40,110,230,.3));border:1px solid rgba(150,205,255,.7)}
+  .admfab{bottom:calc(16px + env(safe-area-inset-bottom));background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.35)}
+  body.is-admin .thfab{bottom:calc(82px + env(safe-area-inset-bottom))}
+  .thfab svg{width:24px;height:24px}.admfab svg{width:26px;height:26px}
+  body.admtools-open .admfab{background:#ffd23f;color:#1a1600;border-color:#1a1600}
+  .thfab[hidden],.admfab[hidden],body.locked .thfab,body.locked .admfab,body.modal-open .thfab,body.modal-open .admfab,body.selmode .thfab,body.selmode .admfab,body.drawer-open .thfab,body.drawer-open .admfab{display:none!important}
+  /* 관리 도구 서랍: 삭제된 카드만 보기 · 여러 장 선택 (바깥을 눌러도 접히지 않음) */
+  .gsrow{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;position:fixed;right:80px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:61;padding:10px;border-radius:18px;background:rgba(30,33,40,.92);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 30px -12px rgba(0,0,0,.8);transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s}
+  body.admtools-open .gsrow{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
+  body.selmode .gsrow,body.modal-open .gsrow,body.locked .gsrow{display:none!important}
+  .gsrow .gonechk,.gsrow .selbtn{justify-content:flex-start;margin:0!important}
+  .findbar{padding:0!important}
+  .findbar .wrap{display:block!important}
+  #mlist:not(:empty){margin:16px max(5vw,16px) 0!important}
+  main.band,body.acct-top main.band{padding-top:16px!important}
+  /* 배너: 출석표 · 벌금 한 줄, 테마 캘린더는 오른쪽 아래 버튼, 도움말은 로그인 창 안 */
+  .brow:has(.thm){display:none!important}
+  .popcal{display:none}
+  .popbar{margin:12px 0 0;padding:6px;border-radius:14px}
+  .drawer-help{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:14px;min-height:42px;padding:0 12px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer;z-index:3}
+  .drawer-help svg{width:15px;height:15px}
+}
 </style>
 </head>
 <body>
@@ -1837,12 +1917,13 @@ input:placeholder-shown+.qx{display:none}
     </div></div>
     </div>
   </div>
+  <div class="popbar" id="popBar" hidden><button type="button" class="popcal" data-act="theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/><circle cx="8" cy="10.5" r="1.6" fill="currentColor" stroke="none"/></svg><span>테마 캘린더</span></button><div class="popsc" id="popSc"></div></div>
 </header>
 <section class="findbar" id="findBox">
   <div class="wrap">
     <h3>멤버 찾기</h3>
     <div class="qwrap"><svg class="qico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="닉네임으로 카드 검색" aria-label="닉네임으로 카드 검색"><button type="button" class="qx" data-act="qx" data-for="q" aria-label="입력한 글자 모두 지우기">✕</button></div>
-    <label class="gonechk" id="goneChk" hidden><input type="checkbox" id="goneOnly"><span>삭제된 카드만 보기</span></label><button type="button" class="selbtn" id="selBtn" data-act="selmode" hidden><i class="selc" aria-hidden="true"></i><span id="selTxt">여러 장 선택</span></button>
+    <div class="gsrow" id="gsRow"><label class="gonechk" id="goneChk" hidden><input type="checkbox" id="goneOnly"><span>삭제된 카드만 보기</span></label><button type="button" class="selbtn" id="selBtn" data-act="selmode" hidden><i class="selc" aria-hidden="true"></i><span id="selTxt">여러 장 선택</span></button></div>
     <ul id="mlist" class="mlist"></ul>
   </div>
 </section>
@@ -1867,9 +1948,11 @@ input:placeholder-shown+.qx{display:none}
   <div class="wrap layout">
     <section id="board" class="board" aria-live="polite"><p class="loading">출석부를 불러오는 중…</p></section>
     <button type="button" class="sfab" id="sfab" data-act="sopen" aria-label="닉네임으로 카드 검색 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><i class="sdot" id="sdot" hidden></i></button>
-    <div class="sfloat" id="sfloat" aria-hidden="true"><svg class="sfico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="qbox"><input id="q2" type="search" enterkeyhint="search" autocomplete="off" placeholder="닉네임으로 카드 검색" aria-label="닉네임으로 카드 검색"><button type="button" class="qx" data-act="qx" data-for="q2" aria-label="입력한 글자 모두 지우기">✕</button></span><button type="button" class="sclose" data-act="sclose" aria-label="검색창 닫기">닫기</button></div>
+    <div class="sfloat" id="sfloat" aria-hidden="true"><svg class="sfico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="qbox"><input id="q2" type="search" enterkeyhint="search" autocomplete="off" placeholder="닉네임으로 카드 검색" aria-label="닉네임으로 카드 검색"></span><button type="button" class="sclear" data-act="qx" data-for="q2" hidden>지우기</button><button type="button" class="sclose" data-act="sclose" aria-label="검색창 닫기">닫기</button></div>
     <button type="button" class="myfab" id="myfab" data-act="my" aria-label="내 기록 보기" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <button type="button" class="fab" id="fab" data-act="drawer" aria-label="내 정보 · 관리 메뉴 열기" aria-controls="manage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.2" fill="currentColor"/><path d="M3.8 21.5c.7-4.4 4.2-7 8.2-7s7.5 2.6 8.2 7z" fill="currentColor"/></svg></button>
+    <button type="button" class="thfab" id="thfab" data-act="theme" aria-label="테마 캘린더 열기" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/><circle cx="8" cy="10.5" r="1.6" fill="currentColor" stroke="none"/></svg></button>
+    <button type="button" class="admfab" id="admfab" data-act="admtools" aria-label="카드 보기 도구 (삭제된 카드만 보기 · 여러 장 선택)" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
     <div class="drawer-back" data-act="drawer"></div>
     <aside class="side" id="manage"><button type="button" class="drawer-x" data-act="drawer" aria-label="닫기">닫기</button>
       <div id="meArea" hidden>
@@ -1911,7 +1994,7 @@ input:placeholder-shown+.qx{display:none}
           <li>카드의 ‘기록 보기’에서 시즌별 출석과 내 벌금·미납액을, 맨 위 ‘출석표 / 벌금 기록 및 현황’에서 모든 멤버의 시즌별 출석과 벌금을 한눈에 볼 수 있습니다.</li>
       </ul>
       <div class="logoutbar"><button type="button" class="logoutbtn" data-act="logout">로그아웃</button></div>
-    </aside>
+    <button type="button" class="drawer-help" data-act="help"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4"/><circle cx="8" cy="11.6" r=".9" fill="currentColor" stroke="none"/></svg><span>도움말</span></button></aside>
   </div>
 </main>
 </div>
@@ -1949,7 +2032,7 @@ function call(fn,...args){
     google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(new Error(String(e&&e.message||e).replace(/^Error:\s*/,''))))[fn](...args);
   });
 }
-const BUSY={login:'로그인하는 중…',submitLink:'링크를 제출하는 중…',clearLink:'링크를 지우는 중…',reservePost:'게시 예약을 저장하는 중…',fulfillReserve:'예약 링크를 제출하는 중…',cancelReserve:'게시 예약을 취소하는 중…',setRest:'휴식을 저장하는 중…',endRest:'복귀를 저장하는 중…',addTheme:'테마를 제안하는 중…',toggleTheme:'테마 참여를 저장하는 중…',deleteTheme:'테마를 삭제하는 중…',deleteMember:'카드를 삭제하는 중…',purgeMember:'영구 삭제하는 중…',bulkMembers:'선택한 카드를 처리하는 중…',setCatMax:'카테고리 설정을 저장하는 중…',editTheme:'테마를 수정하는 중…',addCat:'카테고리를 추가하는 중…',ackNewPin:'확인 처리하는 중…',updateSnsAll:'SNS 링크를 저장하는 중…',resolvePinReq:'패스워드 요청을 처리하는 중…',suggestCat:'카테고리 제안을 보내는 중…',decideCat:'카테고리 제안을 처리하는 중…',approveSignup:'가입을 승인하는 중…',rejectSignup:'가입 신청을 거부하는 중…',reopenSignup:'가입 폼을 다시 여는 중…',restoreMember:'카드를 복구하는 중…',addMember:'멤버를 추가하는 중…',setPaid:'납부 기록을 저장하는 중…',addExpense:'사용 내역을 저장하는 중…',deleteExpense:'사용 내역을 지우는 중…'};
+const BUSY={login:'로그인하는 중…',submitLink:'링크를 제출하는 중…',clearLink:'링크를 지우는 중…',reservePost:'게시 예약을 저장하는 중…',fulfillReserve:'예약 링크를 제출하는 중…',cancelReserve:'게시 예약을 취소하는 중…',setRest:'휴식을 저장하는 중…',endRest:'복귀를 저장하는 중…',addTheme:'테마를 제안하는 중…',toggleTheme:'테마 참여를 저장하는 중…',deleteTheme:'테마를 삭제하는 중…',deleteMember:'카드를 삭제하는 중…',purgeMember:'영구 삭제하는 중…',bulkMembers:'선택한 카드를 처리하는 중…',setCatMax:'카테고리 설정을 저장하는 중…',editTheme:'테마를 수정하는 중…',addCat:'카테고리를 추가하는 중…',ackNewPin:'확인 처리하는 중…',dismissNotices:'알림을 지우는 중…',setAttendance:'출석 기록을 고치는 중…',updateSnsAll:'SNS 링크를 저장하는 중…',resolvePinReq:'패스워드 요청을 처리하는 중…',suggestCat:'카테고리 제안을 보내는 중…',decideCat:'카테고리 제안을 처리하는 중…',approveSignup:'가입을 승인하는 중…',rejectSignup:'가입 신청을 거부하는 중…',reopenSignup:'가입 폼을 다시 여는 중…',restoreMember:'카드를 복구하는 중…',addMember:'멤버를 추가하는 중…',setPaid:'납부 기록을 저장하는 중…',addExpense:'사용 내역을 저장하는 중…',deleteExpense:'사용 내역을 지우는 중…'};
 async function act(fn,args,after){
   if(ui.busy)return;
   ui.busy=true;ui.busyMsg=BUSY[fn]||'저장하는 중…';ui.err='';ui.errBad=false;render();
@@ -2188,7 +2271,7 @@ function tableModal(V){
   if(!ms.length)return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh">${head}<div class="sheet-b"><p>아직 멤버가 없습니다.</p></div></div>`;
   const n=pickSeason(V,ui.ts),per=ms.map(m=>({m,r:seasonRec(V,m,n),t:totals(V,m)}));
   const ks=seasonKeys(n);
-  const cell=(p,i)=>{const w=p.r.ws[i],nm=esc(p.m.name);
+  const ED=A&&!FIN,cell0=(p,i)=>{const w=p.r.ws[i],nm=esc(p.m.name);
       if(w.y)return `<td>${ico('y',`${nm} · ${w.ms?fmt(w.ms,1)+' 게시':'출석'}`)}</td>`;
       if(w.why==='rest')return `<td>${ico('rs',`${nm} · 휴식 (결석·벌금 아님)`)}</td>`;
       if(w.na)return `<td>${ico('x',w.why==='gone'?'카드 삭제 후':'가입 전')}</td>`;
@@ -2196,6 +2279,9 @@ function tableModal(V){
       if(w.now)return `<td>${ico('p',`${nm} · 미제출`)}</td>`;
       if(w.fut)return `<td>${ico('e','예정')}</td>`;
       return `<td>${ico('n',`${nm} · 결석`)}</td>`};
+  const cell=(p,i)=>{const w=p.r.ws[i],h=cell0(p,i);if(!ED||w.na||w.now||w.fut||w.k>=V.week)return h;const k=p.m.id+'|'+w.k;
+    if(ui.attPick===k)return `<td class="attpick"><span class="apk"><button type="button" class="apy${w.y?' cur':''}" data-act="attset" data-k="${k}" data-y="1" ${dis}>출석</button><button type="button" class="apn${!w.y?' cur':''}" data-act="attset" data-k="${k}" data-y="0" ${dis}>결석</button><button type="button" class="apx" data-act="attpick" data-k="${k}" aria-label="취소">✕</button></span></td>`;
+    return h.replace('<td>',`<td class="atted"><button type="button" class="attb" data-act="attpick" data-k="${k}" title="눌러서 출석/결석 고치기 (관리자)">`).replace(/<\/td>$/,'</button></td>')};
   const resCell=p=>!p.r.app?`<td class="res"><small>${p.r.ws.some(w=>w.why==='rest')?'휴식':p.r.ws.some(w=>w.why==='gone')?'삭제 후':'가입 전'}</small></td>`:`<td class="res"><b>${p.r.yes}/${p.r.app}</b>${p.r.no?`<small class="neg">결석 ${p.r.no}</small>`:''}${p.r.app<SEASON_WEEKS?`<small>${SEASON_WEEKS-p.r.app}주 제외</small>`:''}</td>`;
   const rows=per.map(p=>`<tr class="${isGone(p.m)?'gone':''}"><th scope="row"><span class="mn">${esc(p.m.name)}</span>${isGone(p.m)?'<small class="gtag">카드 삭제됨</small>':isRest(p.m)?'<small class="rtag">휴식 중</small>':''}${joinInfo(p.m)?`<small>${joinInfo(p.m)}</small>`:''}</th>${ks.map((k,i)=>cell(p,i)).join('')}${resCell(p)}</tr>`).join('');
   const foot=`<tr class="sum"><th scope="row">주차별 출석</th>${ks.map((k,i)=>{const fut=k>V.week,app=per.filter(p=>!p.r.ws[i].na).length,ok=per.filter(p=>p.r.ws[i].y).length;return `<td>${fut?'':`<span class="rate${app&&ok===app?' full':''}">${ok}/${app}</span>`}</td>`}).join('')}<td></td></tr>`;
@@ -2364,14 +2450,18 @@ function bulkModal(V){
     ${k==='purge'?`<p>계속하려면 아래에 <b>영구 삭제</b>를 정확히 입력해 주세요.</p><input id="bulkConfirm" type="text" autocomplete="off" placeholder="영구 삭제" aria-label="확인 문구 입력" ${dis}>`:''}${msg}
     <div class="dbtns"><button type="button" class="${k==='purge'||k==='delete'?'danger':''}" data-act="bulkdo" ${dis}>${BULK_NM[k]}</button><button type="button" class="ghost" data-act="mclose">취소</button></div></div></div>`;
 }
+function nselSync(){const n=document.querySelectorAll('.nchk input:checked').length,c=document.getElementById('nCnt'),d=document.getElementById('nDel');if(c)c.textContent=n+'개 선택';if(d)d.disabled=!n||ui.busy}
 function pendModal(V){
   const P=V.pend||[],dis=ui.busy?'disabled':'';
+  const NC=(t,id)=>`<label class="nchk" title="선택"><input type="checkbox" data-nt="${t}" data-nid="${esc(id)}" aria-label="이 알림 선택"></label>`;
+  const total=P.length+(V.newPins||[]).length+(V.pinReq||[]).length+(V.catSug||[]).length;
+  const nbar=total?`<div class="nbar"><button type="button" class="nsel" data-act="nselall">전체 선택</button><span id="nCnt">0개 선택</span><button type="button" class="ndel" id="nDel" data-act="ndel" disabled>선택한 알림 삭제</button></div>`:'';
   const blk=V.signupBlock?`<div class="warnbox danger-box"><b>⚠ 가입 폼이 자동으로 닫혀 있습니다.</b><br>${esc(V.signupBlock)} — 짧은 시간에 신청이 몰려 비정상 접수로 판단했습니다. 몰린 신청은 '차단'으로 표시되어 목록에 나오지 않습니다(‘가입 승인 대기’ 탭에서 확인 가능).<div class="dbtns"><button type="button" data-act="reopen" ${dis}>확인했습니다 · 폼 다시 열기</button></div></div>`:'';
-  const list=P.length?`<ul class="plist">${P.map(p=>`<li><div class="pinfo"><b>${esc(p.name)}</b><small>${esc(p.at)} 신청</small>${p.dup?'<em class="pdup">같은 이름의 멤버가 이미 있습니다</em>':''}${p.sns.length?`<span class="psns">${p.sns.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,40))}</a>`).join('')}</span>`:''}</div><div class="pbtns"><button type="button" class="pok" data-act="papprove" data-pid="${esc(p.pid)}" ${dis||p.dup?'disabled':''}>승인</button><button type="button" class="pno" data-act="preject" data-pid="${esc(p.pid)}" ${dis}>거부</button></div></li>`).join('')}</ul>`:'<p class="rnote">승인을 기다리는 가입 신청이 없습니다.</p>';
-  const NP=V.newPins||[],newp=NP.length?`<h3 class="sech pnsec"><span class="sdot"></span>새 카드 임시 패스워드 <em>${NP.length}</em></h3><ul class="plist">${NP.map(q=>`<li class="npq"><div class="pinfo"><b>${esc(q.name)}</b><small>${esc(q.at)} 추가 · 신규 멤버에게 전달해 주세요</small><p class="pqcur">임시 패스워드 <code>${esc(q.pin)}</code></p></div><div class="pbtns"><button type="button" class="pok" data-act="npcopy" data-t="${esc(q.name+' / '+q.pin)}">복사</button><button type="button" class="pno" data-act="npack" data-id="${esc(q.id)}" ${dis}>확인</button></div></li>`).join('')}</ul>`:'';
-  const PR=V.pinReq||[],pins=`<h3 class="sech pnsec"><span class="sdot"></span>패스워드 변경 요청 <em>${PR.length}</em></h3>${PR.length?`<ul class="plist">${PR.map(q=>`<li class="pinq"><div class="pinfo"><b>${esc(q.name)}</b><small>${esc(q.at)} 요청${q.gone?' · 삭제된 멤버':''}</small><p class="pqcur">기존 패스워드 <code>${esc(q.cur||'(없음)')}</code></p></div><form class="pinset" data-rid="${esc(q.rid)}"><input name="p" autocomplete="off" placeholder="새 패스워드 (4자 이상)" aria-label="${esc(q.name)}의 새 패스워드" ${dis}><button class="pok" ${dis}>변경</button><button type="button" class="pno" data-act="pinno" data-rid="${esc(q.rid)}" ${dis}>거절</button></form></li>`).join('')}</ul>`:'<p class="rnote">기다리는 패스워드 변경 요청이 없습니다.</p>'}`;
-  const CS=V.catSug||[],cats=`<h3 class="sech pnsec"><span class="sdot"></span>카테고리 추가 제안 <em>${CS.length}</em></h3>${CS.length?`<ul class="plist">${CS.map(c=>`<li><div class="pinfo"><b>${esc(c.cat)}</b><small>${esc(c.name)} · ${esc(c.at)} 제안</small></div><div class="pbtns"><button type="button" class="pok" data-act="catok" data-sid="${esc(c.sid)}" ${dis}>승인</button><button type="button" class="pno" data-act="catno" data-sid="${esc(c.sid)}" ${dis}>거절</button></div></li>`).join('')}</ul>`:'<p class="rnote">기다리는 카테고리 제안이 없습니다.</p>'}`;
-  return `<div class="sheet pendsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">알림</h2><p>새 카드 · 가입 신청 · 패스워드 변경 요청 · 카테고리 제안</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">닫기</button></div><div class="sheet-b">${blk}${newp}<h3 class="sech pnsec"><span class="sdot"></span>가입 신청 <em>${P.length}</em></h3>${list}${pins}${cats}</div></div>`;
+  const list=P.length?`<ul class="plist">${P.map(p=>`<li>${NC('pend',p.pid)}<div class="pinfo"><b>${esc(p.name)}</b><small>${esc(p.at)} 신청</small>${p.dup?'<em class="pdup">같은 이름의 멤버가 이미 있습니다</em>':''}${p.sns.length?`<span class="psns">${p.sns.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,40))}</a>`).join('')}</span>`:''}</div><div class="pbtns"><button type="button" class="pok" data-act="papprove" data-pid="${esc(p.pid)}" ${dis||p.dup?'disabled':''}>승인</button><button type="button" class="pno" data-act="preject" data-pid="${esc(p.pid)}" ${dis}>거부</button></div></li>`).join('')}</ul>`:'<p class="rnote">승인을 기다리는 가입 신청이 없습니다.</p>';
+  const NP=V.newPins||[],newp=NP.length?`<h3 class="sech pnsec"><span class="sdot"></span>새 카드 임시 패스워드 <em>${NP.length}</em></h3><ul class="plist">${NP.map(q=>`<li class="npq">${NC('np',q.id)}<div class="pinfo"><b>${esc(q.name)}</b><small>${esc(q.at)} 추가 · 신규 멤버에게 전달해 주세요</small><p class="pqcur">임시 패스워드 <code>${esc(q.pin)}</code></p></div><div class="pbtns"><button type="button" class="pok" data-act="npcopy" data-t="${esc(q.name+' / '+q.pin)}">복사</button><button type="button" class="pno" data-act="npack" data-id="${esc(q.id)}" ${dis}>확인</button></div></li>`).join('')}</ul>`:'';
+  const PR=V.pinReq||[],pins=`<h3 class="sech pnsec"><span class="sdot"></span>패스워드 변경 요청 <em>${PR.length}</em></h3>${PR.length?`<ul class="plist">${PR.map(q=>`<li class="pinq">${NC('pin',q.rid)}<div class="pinfo"><b>${esc(q.name)}</b><small>${esc(q.at)} 요청${q.gone?' · 삭제된 멤버':''}</small><p class="pqcur">기존 패스워드 <code>${esc(q.cur||'(없음)')}</code></p></div><form class="pinset" data-rid="${esc(q.rid)}"><input name="p" autocomplete="off" placeholder="새 패스워드 (4자 이상)" aria-label="${esc(q.name)}의 새 패스워드" ${dis}><button class="pok" ${dis}>변경</button><button type="button" class="pno" data-act="pinno" data-rid="${esc(q.rid)}" ${dis}>거절</button></form></li>`).join('')}</ul>`:'<p class="rnote">기다리는 패스워드 변경 요청이 없습니다.</p>'}`;
+  const CS=V.catSug||[],cats=`<h3 class="sech pnsec"><span class="sdot"></span>카테고리 추가 제안 <em>${CS.length}</em></h3>${CS.length?`<ul class="plist">${CS.map(c=>`<li>${NC('cat',c.sid)}<div class="pinfo"><b>${esc(c.cat)}</b><small>${esc(c.name)} · ${esc(c.at)} 제안</small></div><div class="pbtns"><button type="button" class="pok" data-act="catok" data-sid="${esc(c.sid)}" ${dis}>승인</button><button type="button" class="pno" data-act="catno" data-sid="${esc(c.sid)}" ${dis}>거절</button></div></li>`).join('')}</ul>`:'<p class="rnote">기다리는 카테고리 제안이 없습니다.</p>'}`;
+  return `<div class="sheet pendsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">알림</h2><p>새 카드 · 가입 신청 · 패스워드 변경 요청 · 카테고리 제안</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">닫기</button></div><div class="sheet-b">${blk}${nbar}${newp}<h3 class="sech pnsec"><span class="sdot"></span>가입 신청 <em>${P.length}</em></h3>${list}${pins}${cats}</div></div>`;
 }
 function myModal(V){
   const me=S.me,m=me&&V.members.find(x=>x.id===me.id);if(!m)return '';
@@ -2387,9 +2477,9 @@ function myModal(V){
     :(TH.length?`<ol class="mythemes">${TH.map(li).join('')}</ol>`:'<p class="rnote">참여 예정인 테마가 없습니다. 테마 캘린더에서 참여할 수 있습니다.</p>');
   const sec=(cls,title,extra,html)=>`<section class="mys ${cls}"><div class="myth-h"><h3 class="sech"><span class="sdot"></span>${title}</h3>${extra||''}</div>${html}</section>`;
   const content=tiles
-    +sec('mys-th',past?`참여했던 테마 ${PT.length}개, 오래된 순`:'참여 예정인 테마',pastTgl,thBody)
     +sec('mys-att','출석','',att)
-    +(fine?sec('mys-fine','벌금','',fine):'');
+    +(fine?sec('mys-fine','벌금','',fine):'')
+    +sec('mys-th',past?`참여했던 테마 ${PT.length}개, 오래된 순`:'참여 예정인 테마',pastTgl,thBody);
   return `<div class="sheet mysheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h"><div style="flex:1"><h2 id="mh">${esc(m.name)} 님의 기록</h2><p>출석 · 벌금 · 참여 예정 테마를 한눈에</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">닫기</button></div><div class="sheet-b hist">${content}</div></div>`;
 }
 function helpModal(){
@@ -2397,6 +2487,16 @@ function helpModal(){
 }
 const THEME_CATS=['드로잉','해부학','배경','모작','색 공부','오리지널','2차 창작','합작','공부 내용'];
 const catTags=t=>(t.cats||[]).length?`<span class="ctags">${t.cats.map(c=>`<i class="ctag">${esc(c)}</i>`).join('')}</span>`:'';
+/* 시즌별 인기 테마 (참여 인원 많은 순, 시즌당 최대 3개) */
+function popThemes(V){
+  const by={};themesOf(V).filter(t=>t.members.length>0).forEach(t=>{const so=seasonOf(t.week);if(!so.n||so.brk||so.pre)return;(by[so.n]=by[so.n]||[]).push(t)});
+  return Object.keys(by).map(Number).sort((a,b)=>a-b).map(n=>({n,list:by[n].sort((a,b)=>b.members.length-a.members.length||(a.week<b.week?-1:a.week>b.week?1:0)).slice(0,3)}));
+}
+function popHtml(V){
+  const P=popThemes(V);
+  if(!P.length)return '<p class="popnone">인기 테마 · 아직 참여한 테마가 없습니다</p>';
+  return P.map(g=>`<div class="popg"><span class="popn">시즌 ${g.n}<small>인기 테마</small></span>${g.list.map((t,i)=>`<button type="button" class="popt r${i+1}" data-act="popgo" data-tid="${esc(t.tid)}" data-w="${esc(t.week)}" title="${esc(t.title)} · ${t.members.length}명 참여"><b>${i+1}</b><span class="ptt">${esc(t.title)}</span><em>${t.members.length}명</em></button>`).join('')}</div>`).join('');
+}
 const catsOf=V=>(V.cats&&V.cats.length?V.cats:THEME_CATS);
 /* 참여자 이름: 지금 멤버 이름, 없으면(영구 삭제 등) 저장된 이름 */
 const thNames=(V,t)=>{const saved=String(t.names||'').split(/\s*,\s*/).filter(Boolean);return t.members.map((id,i)=>nameOf(V,id)||saved[i]||'').filter(Boolean)};
@@ -2416,7 +2516,7 @@ function themeModal(V){
   const who={};list.forEach(t=>thNames(V,t).forEach(n=>{who[n]=1}));const whoL=Object.keys(who);
   const item=t=>{const on=isMem&&t.members.includes(me.id),mineT=me&&t.by===me.id,canEdit=A||(!past&&mineT),canDel=A||(!past&&mineT),names=thNames(V,t);
     if(ui.thEdit===t.tid)return `<li class="editing"><form class="thef" data-tid="${esc(t.tid)}"><input name="t" maxlength="20" value="${esc(t.title)}" aria-label="테마 제목" ${dis}><textarea name="d" maxlength="200" rows="3" aria-label="상세 내용" placeholder="상세 내용 (선택 · 200자 이내)" ${dis}>${esc(t.detail||'')}</textarea>${catPicker(V,CMAX,t.cats,dis)}<div class="dbtns"><button ${dis}>저장</button><button type="button" class="ghost" data-act="thedno">취소</button></div></form></li>`;
-    const minep=isMem&&mineT;return `<li class="${on?'on':''}${minep?' minep':''}">${minep?'<span class="mybadge">내가 제안한 테마</span>':''}<div class="tht"><b class="ttl">${esc(t.title)}</b>${catTags(t)}
+    const minep=isMem&&mineT;return `<li class="${on?'on':''}${minep?' minep':''}${ui.thFocus===t.tid?' focus':''}" data-tid="${esc(t.tid)}">${minep?'<span class="mybadge">내가 제안한 테마</span>':''}<div class="tht"><b class="ttl">${esc(t.title)}</b>${catTags(t)}
       <dl class="tmeta"><div><dt>제안</dt><dd>${esc(t.byName||'-')}</dd></div><div><dt>참여 ${names.length}명</dt><dd>${names.length?esc(names.join(', ')):'아직 없음'}</dd></div></dl>
       ${t.detail?`<details class="tdet"><summary>상세 내용 보기</summary><p>${esc(t.detail)}</p></details>`:''}</div>
       <div class="thb">${isMem&&!past?`<button type="button" class="${on?'thon':'thjoin'}" data-act="thjoin" data-tid="${esc(t.tid)}" ${dis}>${on?'✓ 참여 중 · 취소':'참여하기'}</button>`:''}
@@ -2534,7 +2634,8 @@ function render(){
     :`<div class="empty"><h3>아직 멤버가 없습니다</h3>${A?'<p>오른쪽에서 이름과 패스워드를 넣어 멤버를 추가해 주세요.</p>':'<p>관리자가 멤버를 등록하면 출석 카드가 표시됩니다.</p>'}</div>`;
   $('#board').classList.toggle('admin',A);bulkUi(shown);BD.scrollLeft=keepX;carSync();if(!BD.style.zoom||!BD.dataset.fit){fitCards();if(BD.querySelector('.card'))BD.dataset.fit=1}
   /* 오른쪽 패널 */
-  $('#meArea').hidden=!(me&&me.role==='member');$('#adminArea').hidden=!A;$('#myfab').hidden=!(me&&me.id);
+  $('#meArea').hidden=!(me&&me.role==='member');$('#adminArea').hidden=!A;$('#myfab').hidden=!(me&&me.id);$('#thfab').hidden=!me;$('#admfab').hidden=!A;document.body.classList.toggle('is-admin',!!A);if(!A)document.body.classList.remove('admtools-open');
+  {const pb=$('#popBar');pb.hidden=!me;if(pb.dataset.on!==String(!!me)){pb.dataset.on=String(!!me);const BD=$('#board');if(BD)delete BD.dataset.fit}if(me){const h=popHtml(V);const sc=$('#popSc');if(sc.dataset.v!==h){sc.innerHTML=h;sc.dataset.v=h}}}
   {const pn=(V.pend||[]).length+(V.catSug||[]).length+(V.pinReq||[]).length+(V.newPins||[]).length,blk=!!V.signupBlock,pb=$('#pendBtn');pb.hidden=!A;pb.classList.toggle('zero',!pn&&!blk);$('#pendN').textContent=blk?'차단됨':pn;pb.classList.toggle('alert',blk);if(A&&ui.pend===undefined&&pn){ui.pendSeen=pn}}
   if(me&&me.role==='member')$('#meName').textContent=me.name;
   if(A)$('#adminName').textContent=me.name||'관리자';
@@ -2683,7 +2784,7 @@ document.addEventListener('click',e=>{
   else if(a==='hs'||a==='ts'){}
   else if(a==='pay'){const m=S.members.find(x=>x.id===id)||(S.purged||[]).find(x=>x.id===id);if(m)act('setPaid',[tok.get(),id,Math.max(0,(m.paid||0)+FINE*Number(b.dataset.d))])}
   else if(a==='hist'){ui.hs=0;ui.hist=id;if(!isPC())ui.table=false;ui.menu={};render()}
-  else if(a==='sopen'){document.body.classList.add('search-open');$('#sfloat').setAttribute('aria-hidden','false');const i=$('#q2');i.value=ui.q;setTimeout(()=>i.focus(),260);return}
+  else if(a==='sopen'){document.body.classList.add('search-open');$('#sfloat').setAttribute('aria-hidden','false');const i=$('#q2');i.value=ui.q;document.querySelector('.sclear').hidden=!ui.q;setTimeout(()=>i.focus(),260);return}
   else if(a==='sclose'){document.body.classList.remove('search-open');$('#sfloat').setAttribute('aria-hidden','true');$('#q2').blur();return}
   else if(a==='qx'){const i=document.getElementById(b.dataset.for);if(i){i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));if(b.dataset.for==='thq')ui.thq=''}return}
   else if(a==='view'){ui.view=b.dataset.v;try{localStorage.setItem('propicView',ui.view)}catch(_){};applyView();return}
@@ -2705,7 +2806,13 @@ document.addEventListener('click',e=>{
   else if(a==='thdelask'){ui.thDel=b.dataset.tid;render()}
   else if(a==='thdelno'){ui.thDel=null;render()}
   else if(a==='thdel'){const done=r=>{ui.thDel=null;ui.thMsg=null};done.fail=e=>{ui.thMsg={t:e.message,bad:1};ui.err=''};act('deleteTheme',[tok.get(),b.dataset.tid],done)}
-  else if(a==='help'){ui.help=true;render()}
+  else if(a==='help'){ui.help=true;$('#manage').classList.remove('open');document.body.classList.remove('drawer-open');render()}
+  else if(a==='popgo'){ui.myth=null;ui.theme=true;ui.table=false;ui.hist=null;ui.menu={};ui.thMsg=null;ui.thDel=null;ui.thOnly=false;ui.thSel=b.dataset.w;ui.thFocus=b.dataset.tid;render();setTimeout(()=>{const el=document.querySelector(`.thlist li[data-tid="${CSS.escape(b.dataset.tid)}"]`);if(el)el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{ui.thFocus=null},2600)},80)}
+  else if(a==='admtools'){const o=document.body.classList.toggle('admtools-open');b.setAttribute('aria-expanded',o)}
+  else if(a==='nselall'){const bx=[...document.querySelectorAll('.nchk input')],all=bx.every(x=>x.checked);bx.forEach(x=>x.checked=!all);nselSync()}
+  else if(a==='ndel'){const it=[...document.querySelectorAll('.nchk input:checked')].map(x=>({t:x.dataset.nt,id:x.dataset.nid}));if(it.length)act('dismissNotices',[tok.get(),it],r=>{ui.err=r.msg||''})}
+  else if(a==='attpick'){ui.attPick=ui.attPick===b.dataset.k?null:b.dataset.k;render()}
+  else if(a==='attset'){const [id,w]=b.dataset.k.split('|');ui.attPick=null;act('setAttendance',[tok.get(),id,w,b.dataset.y==='1'],r=>{ui.err=r.msg||''})}
   else if(a==='acct'){$('#manage').classList.toggle('open');b.setAttribute('aria-expanded',String($('#manage').classList.contains('open')));return}
   else if(a==='table'){ui.ts=0;ui.table=b.dataset.sec==='fine'?'fine':'att';ui.theme=false;ui.thDel=null;ui.hist=null;ui.menu={};render()}
   else if(a==='mclose'||(a==='mback'&&e.target===b&&downEl===b)){closeTop(isPC()&&!!b.closest('#float'));render()}
@@ -2729,7 +2836,7 @@ document.addEventListener('click',e=>{
 });
 let downEl=null;document.addEventListener('pointerdown',e=>{downEl=e.target;if(document.body.classList.contains('search-open')&&!e.target.closest('#sfloat,#sfab')){document.body.classList.remove('search-open');$('#sfloat').setAttribute('aria-hidden','true');$('#q2').blur()}},true);
 /* 검색칸에서 Enter: 키보드를 내립니다 (검색어는 그대로) */
-document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches||!e.target.matches('input[type=search]'))return;if(e.target.id!=='thq')e.preventDefault();setTimeout(()=>e.target.blur(),0)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches||!e.target.matches('input[type=search]'))return;if(e.target.id!=='thq')e.preventDefault();setTimeout(()=>e.target.blur(),0);if(e.target.id==='q2'){document.body.classList.remove('search-open');$('#sfloat').setAttribute('aria-hidden','true')}});
 document.addEventListener('toggle',e=>{const t=e.target;if(t.matches&&t.matches('details.fold[id]')){ui.fold[t.id]=t.open;const M=$('#modal');if(M.dataset.v)M.dataset.v=M.dataset.v+'';}},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('.catpick input[name=c]')){const fs=t.closest('.catpick'),mx=Number(fs.dataset.max)||1,on=[...fs.querySelectorAll('input:checked')];if(t.checked&&on.length>mx){if(mx===1)on.forEach(x=>{if(x!==t)x.checked=false});else t.checked=false}return}if(t.matches&&t.matches('.catq input')){const v=t.value;ui.thCats=ui.thCats||[];ui.thCats=t.checked?[...new Set([...ui.thCats,v])]:ui.thCats.filter(x=>x!==v);const b=document.querySelector('[data-act=thcatgo]');if(b)b.disabled=!ui.thCats.length;return}if(t.id==='myPast'){ui.myPast=t.checked;return render()}if(t.id==='goneOnly'){ui.goneOnly=t.checked;ui.menu={};return render()}if(t.matches('form.restf input[name=ret]')){ui.restSel=t.value;return render()}if(t.matches('#resDate')){ui.resDate=t.value;return}if(t.matches('select[data-act=hs]')){ui.hs=Number(t.value);render()}else if(t.matches('select[data-act=ts]')){ui.ts=Number(t.value);render()}else if(t.matches('select[data-act=fsel]')){ui.fsel=Number(t.value);render()}});
 function isPC(){return matchMedia('(hover:hover) and (pointer:fine)').matches}
@@ -2785,7 +2892,10 @@ function fitCards(){
      카드 높이(MINCH 이상)와 배율을 함께 정해 글자가 너무 작아지지 않게 */
   const MINCH=PC_MINCH,top=B.getBoundingClientRect().top+scrollY,bot=16,gap=14;
   const hr=(vh-top-bot-gap)/2;
-  let z=Math.max(.55,Math.min(1,hr/MINCH));const ch=Math.max(MINCH,Math.min(620,hr/z));
+  /* 인기 테마 바만큼 배너가 높아져도 카드 가로 크기(배율)는 그대로, 세로 길이만 줄입니다 */
+  const pbar=$('#popBar'),popH=pbar&&!pbar.hidden?pbar.getBoundingClientRect().height+parseFloat(getComputedStyle(pbar).marginTop||0):0;
+  const hrOld=(vh-(top-popH)-bot-gap)/2;
+  let z=Math.max(.55,Math.min(1,hrOld/MINCH));let ch=Math.max(440,Math.min(620,hr/z));
   B.style.setProperty('--chx',ch.toFixed(1)+'px');
   const W=B.parentElement.clientWidth,cw=272;
   const setCols=()=>{const inner=W/z;let n=Math.max(1,Math.round((inner+gap)/(cw+gap)));while(n>1&&(inner-gap*(n-1))/n<240)n--;while((inner-gap*n)/(n+1)>=240&&(inner-gap*(n-1))/n>300)n++;const cnt=B.querySelectorAll(':scope>.card').length,w=(inner-gap*(n-1))/n;
@@ -2794,7 +2904,7 @@ function fitCards(){
   /* 실제 두 번째 줄 아래끝을 재서 한 번 더 맞춤 */
   const cs=[...B.querySelectorAll(':scope>.card')];
   if(cs.length&&z>.55&&z<1){const rs=cs.map(c=>c.getBoundingClientRect());const rows=[];rs.map(r=>r.top).sort((a,b)=>a-b).forEach(t=>{if(!rows.length||t-rows[rows.length-1]>40)rows.push(t)});
-    if(rows.length>=2){const b2=Math.max(...rs.filter(r=>Math.abs(r.top-rows[1])<40).map(r=>r.bottom))+scrollY;const z2=Math.max(.55,Math.min(1,z*(vh-top-bot)/(b2-top)));if(Math.abs(z2-z)>.002){z=z2;B.style.zoom=z.toFixed(4);setCols()}}}
+    if(rows.length>=2){const b2=Math.max(...rs.filter(r=>Math.abs(r.top-rows[1])<40).map(r=>r.bottom))+scrollY;const k=(vh-top-bot)/(b2-top);if(Math.abs(k-1)>.003){ch=Math.max(440,Math.min(620,ch*k));B.style.setProperty('--chx',ch.toFixed(1)+'px')}}}
 }
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{const B=$('#board');if(B&&B.dataset.fit)fitCards()});
 addEventListener('resize',()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)fitCards()});
@@ -2813,7 +2923,8 @@ function centerBodies(){
 addEventListener('resize',()=>requestAnimationFrame(centerBodies));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>centerBodies());
 function fineFilter(){const box=$('#fres');if(!box)return;const q=(ui.fq||'').trim().toLowerCase();box.hidden=!q;let n=0;box.querySelectorAll('tbody tr').forEach(tr=>{const on=!!q&&tr.dataset.name.includes(q);tr.hidden=!on;if(on)n++});box.classList.toggle('empty',!!q&&!n)}
-document.addEventListener('input',e=>{if(e.target.id==='q2'){ui.q=e.target.value;$('#q').value=ui.q;$('#sdot').hidden=!ui.q.trim();render();return}if(e.target.id==='fq'){ui.fq=e.target.value;fineFilter()}else if(e.target.id==='thq'){ui.thq=e.target.value;const r=$('#thres');if(r)r.innerHTML=thSearchHtml(S,ui.thq)}});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.nchk'))nselSync()});
+document.addEventListener('input',e=>{if(e.target.id==='q2'){ui.q=e.target.value;document.querySelector('.sclear').hidden=!ui.q;$('#q').value=ui.q;$('#sdot').hidden=!ui.q.trim();render();return}if(e.target.id==='fq'){ui.fq=e.target.value;fineFilter()}else if(e.target.id==='thq'){ui.thq=e.target.value;const r=$('#thres');if(r)r.innerHTML=thSearchHtml(S,ui.thq)}});
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;ui.confirm=null;ui.rename=null;ui.pinFor=null;render()});
 
 applyView();
