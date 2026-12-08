@@ -2176,10 +2176,6 @@ details.newfold .fbody.g-new{padding:12px 2px 2px!important}
   #float .sheet.attsheet .legend{max-width:640px}
   #float .sheet.attsheet .tw{display:flex;justify-content:center}
 }
-/* 출석표 · 벌금 버튼: 아이콘·문구 가운데 */
-.brow .tbl-btn[data-sec=att],.brow .tbl-btn.fin{justify-content:center!important;position:relative}
-.brow .tbl-btn[data-sec=att] span,.brow .tbl-btn.fin span{flex:none!important}
-.brow .tbl-btn[data-sec=att] .chev,.brow .tbl-btn.fin .chev{position:absolute;right:14px;top:50%;transform:translateY(-50%);margin:0!important}
 /* 인기 테마: 인원 수 · 구분선 · 시즌 표기 */
 .popt em{font:800 14px 'Noto Sans KR',sans-serif!important;padding-left:10px;margin-left:4px;border-left:1.5px solid currentColor;line-height:1.1;flex:none}
 .popn{font-size:15px!important;line-height:1.25!important;gap:3px}
@@ -2196,6 +2192,61 @@ details.newfold .fbody.g-new{padding:12px 2px 2px!important}
 }
 /* 배너: 현재 시각 */
 #nowT{display:block;margin-top:6px;font-size:16px!important;font-weight:700;color:#fff;opacity:.92;letter-spacing:.01em}
+
+/* ===== v49: 테마 색 정리 · 앞으로의 일정 2단 ===== */
+/* 앞으로의 일정: 왼쪽 일정 · 오른쪽 테마 제안하기 */
+.g-days{border:1px solid rgba(143,211,255,.22)!important;border-style:solid!important;background:rgba(143,211,255,.05)!important}
+.thgrp .thg-t,.g-days .thg-t,.g-new .thg-t,.g-find .thg-t{color:#fff!important}
+.dsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.dleft{min-width:0}
+.dright{position:relative;min-width:0;min-height:260px;border-left:1px solid rgba(255,255,255,.14);padding-left:18px}
+.drin{position:absolute;top:0;bottom:0;left:18px;right:0;overflow-y:auto;padding-right:6px}
+.dright .g-new,.dsplit .g-new{background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+.dright .g-new .thg-t{margin-bottom:10px}
+.dright .thf{margin:0}
+.thsheet .dchip{width:104px!important;padding:9px 10px!important}
+@media (max-width:999px) and (pointer:coarse){
+  .dsplit{grid-template-columns:1fr;gap:14px}
+  .dright{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.14);padding-top:14px;min-height:0}
+  .drin{position:static;overflow:visible;padding:0}
+  .thsheet .dchip{width:112px!important}
+}
+/* 시즌 묶음: 차분한 색 */
+.dseason{border:1px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.03)!important}
+.dsl{background:rgba(255,255,255,.08)!important;color:#e9eef5!important}
+.dsl small{font-size:10.5px!important;letter-spacing:0!important}
+/* 일정 칸: 기본은 모두 같게, 내가 참여 = 에메랄드, 선택 = 흰 테두리 */
+.thsheet .dchip,.thsheet .dchip.has{border:1.5px solid rgba(255,255,255,.16)!important;background:#232a33!important;box-shadow:none!important}
+.thsheet .dchip.mine{border-color:#34d399!important;box-shadow:inset 0 0 0 1px #34d399!important}
+.thsheet .dchip.sel{background:#33404f!important;box-shadow:0 0 0 2px #fff!important;border-color:#fff!important}
+.thsheet .dchip.mine.sel{border-color:#34d399!important;box-shadow:inset 0 0 0 1px #34d399,0 0 0 2px #fff!important}
+.dchip em:not(.me){background:rgba(255,255,255,.1)!important;color:#dfe6ee!important;border:1px solid rgba(255,255,255,.22)!important}
+.dchip em.me{background:#34d399!important;color:#04291c!important;border:0!important}
+/* 테마 카드: 기본 = 중립, 내가 참여 = 에메랄드, 내가 제안 = 색 변화 없음(작은 표시만), 인기 = 금·은·동 */
+.thlist li{border:1.5px solid rgba(255,255,255,.16)!important;background:#222833!important}
+.thlist li::before{background:rgba(255,255,255,.12)!important}
+.thlist li.minep{border-color:rgba(255,255,255,.16)!important;background:#222833!important}
+.thlist li.minep::before,.thlist li.minep.on::before{background:rgba(255,255,255,.12)!important}
+.mybadge{background:transparent!important;color:#e9eef5!important;border:1px solid rgba(255,255,255,.5);font-weight:700!important}
+.thlist li.rk1::before{background:linear-gradient(90deg,#f7dc6f,#c9921a)!important}
+.thlist li.rk2::before{background:linear-gradient(90deg,#f5f8fb,#8d99a6)!important}
+.thlist li.rk3::before{background:linear-gradient(90deg,#f6c193,#8f5427)!important}
+.thlist li.on,.thlist li.on.minep,.thlist li.on.rk1,.thlist li.on.rk2,.thlist li.on.rk3{border-color:#34d399!important;background:#18302a!important;box-shadow:0 0 0 1px #34d399}
+.thlist li.on::before,.thlist li.on.minep::before{background:#34d399!important}
+.thon{background:#0d3328!important;color:#6ee7b7!important;border:1.5px solid #34d399!important}
+.mythemes.mtc li.now{border-color:#34d399!important;background:rgba(52,211,153,.08)!important}
+.mythemes.mtc li.now .nowb{background:#34d399!important;color:#04291c!important}
+/* 휴대폰: 테마 캘린더 머리 줄이기 */
+.cobar .thonly .ts{display:none}
+@media (max-width:999px) and (pointer:coarse){
+  .thm-h{padding-top:12px!important;padding-bottom:10px!important;row-gap:8px!important}
+  .thm-h p{display:none}
+  .thm-h h2{font-size:20px!important}
+  .cobar .qbox{flex-wrap:nowrap!important;min-height:40px;padding:3px 4px 3px 10px!important}
+  .cobar input{flex:1 1 auto!important;height:32px!important;font-size:13px}
+  .cobar .thonly{margin-left:0;height:30px;padding:0 9px}
+  .cobar .thonly .tl{display:none}.cobar .thonly .ts{display:inline}
+}
 </style>
 </head>
 <body>
@@ -2811,11 +2862,11 @@ function themeModal(V){
   const byWeek={};T.forEach(t=>{(byWeek[t.week]=byWeek[t.week]||[]).push(t)});
   const cs=seasonOf(cur),lastN=(cs.pre?1:cs.brk?cs.n+1:cs.n)+2;const ups=[];for(let k=cur,g=0;g<80;g++,k=key(endOf(k)+1)){const so=seasonOf(k);if(so.n>lastN)break;if(!so.brk&&!so.pre)ups.push(k)}
   const pasts=Object.keys(byWeek).filter(w=>w<cur).sort().reverse();
-  const upsAll=ups.slice();if(ui.thOnly){for(let i=ups.length-1;i>=0;i--)if(!(byWeek[ups[i]]||[]).length)ups.splice(i,1)}
+  const upsAll=ups.slice();
   if(!ui.thSel||(!upsAll.includes(ui.thSel)&&!pasts.includes(ui.thSel)))ui.thSel=upsAll[0];
   const chip=k=>{const so=seasonOf(k),list=byWeek[k]||[],myN=isMem?list.filter(t=>t.members.includes(me.id)).length:0,mine=myN>0,[,m,d]=k.split('-').map(Number);
-    return `<button type="button" class="dchip${k===ui.thSel?' sel':''}${list.length?' has':''}${mine?' mine':''}${k<cur?' past':''}" data-act="thday" data-w="${k}" aria-pressed="${k===ui.thSel}"><small>${so.n?`<b class="dw">${so.w}주차</b>`:'마감'}</small><b>${m}/${d}<i>(월)</i></b>${list.length?`<em>테마 제안 ${list.length}개</em>`:'<em class="none">제안 없음</em>'}${mine?`<em class="me">${myN}개 참여 중</em>`:''}</button>`};
-  const chipsBySeason=ks=>{const gs=[];ks.forEach(k=>{const n=seasonOf(k).n||0;if(!gs.length||gs[gs.length-1].n!==n)gs.push({n,ks:[]});gs[gs.length-1].ks.push(k)});return gs.map(g=>`<div class="dseason"><span class="dsl"><small>Season</small><b>${g.n||'-'}</b></span><div class="dsrow">${g.ks.map(chip).join('')}</div></div>`).join('')};
+    return `<button type="button" class="dchip${k===ui.thSel?' sel':''}${list.length?' has':''}${mine?' mine':''}${k<cur?' past':''}" data-act="thday" data-w="${k}" aria-pressed="${k===ui.thSel}"><small>${so.n?`<b class="dw">${so.w}주차</b>`:'마감'}</small><b>${m}/${d}<i>(월)</i></b>${list.length?`<em>테마 제안 ${list.length}개</em>`:''}${mine?`<em class="me">${myN}개 참여 중</em>`:''}</button>`};
+  const chipsBySeason=ks=>{const gs=[];ks.forEach(k=>{const n=seasonOf(k).n||0;if(!gs.length||gs[gs.length-1].n!==n)gs.push({n,ks:[]});gs[gs.length-1].ks.push(k)});return gs.map(g=>`<div class="dseason"><span class="dsl"><small>시즌</small><b>${g.n||'-'}</b></span><div class="dsrow">${g.ks.map(chip).join('')}</div></div>`).join('')};
   const w=ui.thSel,past=w<cur,myId=me&&me.id||'',list=(byWeek[w]||[]).slice().sort((a,b)=>((b.by===myId&&myId)?1:0)-((a.by===myId&&myId)?1:0)||b.members.length-a.members.length),[,wm,wd]=w.split('-').map(Number);
   /* 이 주 참여 인원 */
   const who={};list.forEach(t=>thNames(V,t).forEach(n=>{who[n]=1}));const whoL=Object.keys(who);
@@ -2838,13 +2889,13 @@ function themeModal(V){
     const wk={};L.forEach(t=>{(wk[t.week]=wk[t.week]||[]).push(t)});
     return `<p class="cohead"><b>${esc(ms.map(m=>m.name).join(', '))}</b> 님과 함께 ${ui.coPast?'참여 중이거나 참여했던':'참여 예정인'} 테마 <em>${L.length}개</em></p>`+(L.length?Object.keys(wk).map(k=>{const [,mm,dd]=k.split('-').map(Number);return `<h4 class="coweek${k<cur?' past':''}">${seasonLabelH(k)} <small>${mm}/${dd}(월) 마감${k<cur?' · 지난 주':''}</small></h4><ul class="thlist">${wk[k].map(item).join('')}</ul>`}).join(''):`<p class="rnote">함께 ${ui.coPast?'참여한':'참여 예정인'} 테마가 없습니다.${ui.coPast?'':' 지난 테마도 보려면 ‘함께 참여했던 테마도 보기’를 켜 주세요.'}</p>`)};
   ui._coHtml=coHtml;const coOn=!!String(ui.coq||'').trim();
-  const coBar=isMem?`<div class="cobar"><span class="qbox"><svg class="cqi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m10.6 10.6 3.4 3.4"/></svg><input id="coq" type="search" enterkeyhint="search" autocomplete="off" placeholder="닉네임으로 나와 함께 참여하는 테마 찾기" aria-label="닉네임으로 나와 함께 참여하는 테마 찾기" value="${esc(ui.coq||'')}"><button type="button" class="qx" data-act="qx" data-for="coq" aria-label="입력한 글자 모두 지우기">✕</button><button type="button" class="thonly${ui.coPast?' on':''}" data-act="copast" aria-pressed="${!!ui.coPast}"><i aria-hidden="true"></i>함께 참여했던 테마도 보기</button></span></div>`:'';
+  const coBar=isMem?`<div class="cobar"><span class="qbox"><svg class="cqi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m10.6 10.6 3.4 3.4"/></svg><input id="coq" type="search" enterkeyhint="search" autocomplete="off" placeholder="${isPC()?'닉네임으로 나와 함께 참여하는 테마 찾기':'닉네임으로 함께하는 테마 찾기'}" aria-label="닉네임으로 나와 함께 참여하는 테마 찾기" value="${esc(ui.coq||'')}"><button type="button" class="qx" data-act="qx" data-for="coq" aria-label="입력한 글자 모두 지우기">✕</button><button type="button" class="thonly${ui.coPast?' on':''}" data-act="copast" aria-pressed="${!!ui.coPast}"><i aria-hidden="true"></i><span class="tl">함께 참여했던 테마도 보기</span><span class="ts">지난 테마도</span></button></span></div>`:'';
   const gWeek=`<section class="thgrp g-week">${bulkBar}<div id="coRes" class="cores">${coHtml()}</div><div id="wkBody"${coOn?' hidden':''}><h3 class="thh">${seasonLabelH(w)} <small>${wm}월 ${wd}일(월) 23:59 마감</small></h3>
     <p class="thwho"><b>해당 주 참여 총 ${whoL.length}명</b>${whoL.length?`<span>${esc(whoL.join(', '))}</span>`:'<span class="none">아직 참여한 멤버가 없습니다</span>'}</p>
     ${list.length?`<ul class="thlist">${list.map(item).join('')}</ul>`:'<p class="rnote">이 주에 제안된 테마가 없습니다.</p>'}</div>
     ${ui.thMsg?`<p class="msg ${ui.thMsg.bad?'bad':''}">${esc(ui.thMsg.t)}</p>`:''}</section>`;
   const sugBox=me&&me.role==='member'?(ui.catSugOpen?`<form class="catsugf"><input name="n" maxlength="12" autocomplete="off" placeholder="추가하고 싶은 카테고리 (12자 이내)" aria-label="추가할 카테고리" ${dis}><button ${dis}>관리자에게 제안</button><button type="button" class="ghost" data-act="catsug">닫기</button></form>`:`<button type="button" class="catsugbtn" data-act="catsug">＋ 카테고리 추가 제안</button>`):'';
-  const NF=(meta,body)=>`<details class="fold newfold" id="thNew"${ui.fold.thNew?' open':''}><summary><span class="fs-t">테마 제안하기</span><span class="fs-m">${meta}</span><span class="tgl" aria-hidden="true"><i>▾</i></span></summary><div class="fbody g-new">${body}</div></details>`;
+  const NF=(meta,body)=>`<div class="g-new"><h3 class="thg-t">테마 제안하기 <small>${meta}</small></h3>${body}</div>`;
   const gNew=past?NF('지난 주',`<p class="rnote">지난 주에는 테마를 제안하거나 참여할 수 없습니다.</p>`)
     :NF(`${wm}/${wd}(월) 마감 주`,`<form class="thf" data-w="${w}"><input name="t" maxlength="20" autocomplete="off" placeholder="테마 제목 (20자 이내)" aria-label="테마 제목" ${dis}><textarea name="d" maxlength="200" rows="3" placeholder="상세 내용 (선택 · 200자 이내)" aria-label="테마 상세 내용" ${dis}></textarea>${catPicker(V,CMAX,[],dis)}<button ${dis}>제안하기</button></form>
       <div class="thnew-foot">${sugBox}${A?`<div class="catadm"><span>카테고리 선택 가능 수 수정 (관리자)</span><button type="button" data-act="catmax" data-d="-1" ${dis||CMAX<=1?'disabled':''} aria-label="줄이기">−</button><b>${CMAX}개</b><button type="button" data-act="catmax" data-d="1" ${dis||CMAX>=catsOf(V).length?'disabled':''} aria-label="늘리기">+</button></div><form class="catadd"><span>카테고리 추가<i class="adm"> (관리자)</i></span><input name="n" maxlength="12" autocomplete="off" placeholder="새 카테고리" aria-label="새 카테고리 이름" ${dis}><button ${dis}>추가</button></form>`:''}</div>
@@ -2852,9 +2903,9 @@ function themeModal(V){
   const gFind=`<section class="thgrp g-find"><h3 class="thg-t">테마 찾기</h3><form class="thqf"><span class="qbox"><input id="thq" type="search" enterkeyhint="search" autocomplete="off" placeholder="닉네임 · 제목 · 내용" aria-label="멤버 닉네임, 테마 제목, 상세 내용으로 검색" value="${esc(ui.thq||'')}"><button type="button" class="qx" data-act="qx" data-for="thq" aria-label="입력한 글자 모두 지우기">✕</button></span><button type="submit">검색</button></form>
     <div class="catq"><span class="cql">카테고리로 찾기</span>${catsOf(V).map(c=>`<label class="catc"><input type="checkbox" value="${esc(c)}" ${(ui.thCats||[]).includes(c)?'checked':''}><span>${esc(c)}</span></label>`).join('')}<button type="button" class="cqgo" data-act="thcatgo" ${(ui.thCats||[]).length?'':'disabled'}>선택한 카테고리 보기</button></div></section>`;
   return `<div class="sheet wide thsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h thm-h"><div style="flex:1"><h2 id="mh">테마 캘린더</h2><p>마감일을 골라 테마를 제안하거나 참여하세요.</p></div>${coBar}<button type="button" class="x" data-act="mclose" aria-label="닫기">닫기</button></div>
-  <div class="sheet-b"><section class="thgrp g-days"><div class="gdh"><h3 class="thg-t">앞으로의 일정</h3><button type="button" class="thonly${ui.thOnly?' on':''}" data-act="thonly" aria-pressed="${!!ui.thOnly}"><i aria-hidden="true"></i>제안 있는 일정만 보기</button></div><div class="dchips">${ups.length?chipsBySeason(ups):'<p class="rnote">테마 제안이 있는 일정이 없습니다.</p>'}</div>
-  ${pasts.length?`<details class="fold" id="thPast"${ui.fold.thPast?' open':''}><summary><span class="fs-t">지난 테마 보기</span><span class="fs-m">${pasts.length}주</span><span class="tgl" aria-hidden="true"><i>▾</i></span></summary><div class="fbody"><div class="dchips">${chipsBySeason(pasts)}</div></div></details>`:''}
-  ${gNew}</section>
+  <div class="sheet-b"><section class="thgrp g-days"><div class="dsplit"><div class="dleft"><div class="gdh"><h3 class="thg-t">앞으로의 일정</h3></div><div class="dchips">${ups.length?chipsBySeason(ups):'<p class="rnote">테마 제안이 있는 일정이 없습니다.</p>'}</div>
+  ${pasts.length?`<details class="fold" id="thPast"${ui.fold.thPast?' open':''}><summary><span class="fs-t">지난 테마 보기</span><span class="fs-m">${pasts.length}주</span><span class="tgl" aria-hidden="true"><i>▾</i></span></summary><div class="fbody"><div class="dchips">${chipsBySeason(pasts)}</div></div></details>`:''}</div>
+  <div class="dright"><div class="drin">${gNew}</div></div></div></section>
   ${gWeek}${gFind}</div></div>`;
 }
 function myThemesModal(V,m){
