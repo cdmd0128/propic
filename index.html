@@ -2059,6 +2059,15 @@ body.acct-top #manage.open .acct-back{background:var(--dim)!important}
   .pnb{width:26px;height:26px!important;min-height:0!important;min-width:0!important;font-size:16px;border-radius:8px}
   .pni{min-width:26px;font-size:11px}
 }
+
+/* v46: 참여 중인 테마 → 누르면 테마 캘린더의 해당 테마로 */
+.mythemes.mtc li{padding:0!important;overflow:hidden;transition:transform .12s,background .12s}
+.mythemes.mtc li:hover{background:rgba(143,211,255,.14)}
+.mythemes.mtc li.now:hover{background:rgba(75,244,172,.16)}
+.mtgo{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;margin:0;padding:12px 40px 12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:0}
+.mtgo .mtch{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(143,211,255,.2);color:#cfe9ff;font:800 16px/1 'Noto Sans KR',sans-serif;font-style:normal;padding-bottom:2px;box-sizing:border-box}
+.mythemes.mtc li.now .mtch{background:rgba(75,244,172,.22);color:#b8ffe0}
+.mtgo:active{transform:scale(.99)}
 </style>
 </head>
 <body>
@@ -2705,8 +2714,8 @@ function themeModal(V){
 function myThemesModal(V,m){
   const L=themesOf(V).filter(t=>t.members.includes(m.id)&&t.week>=V.week).sort((a,b)=>a.week<b.week?-1:a.week>b.week?1:0);
   return `<div class="sheet small thsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h thm-h"><div style="flex:1"><h2 id="mh">참여 중인 테마</h2><p>${esc(m.name)} · ${L.length}개 · 마감이 가까운 순</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">닫기</button></div>
-  <div class="sheet-b">${L.length?`<ol class="mythemes mtc">${L.map(t=>{const [,mm,dd]=t.week.split('-').map(Number),now=t.week===V.week;return `<li class="${now?'now':''}">${now?'<span class="nowb">이번 주 제출</span>':''}<span class="mtw">${now?'이번 주':seasonLabel(t.week)} · ${mm}/${dd}(월) 마감</span><b class="ttl">${esc(t.title)}</b>${catTags(t)}</li>`}).join('')}</ol>`:'<p class="rnote">참여 중인 테마가 없습니다.</p>'}
-  <div class="dbtns"><button type="button" class="ghost" data-act="theme">테마 캘린더 열기</button></div></div></div>`;
+  <div class="sheet-b">${L.length?`<ol class="mythemes mtc">${L.map(t=>{const [,mm,dd]=t.week.split('-').map(Number),now=t.week===V.week;return `<li class="${now?'now':''}"><button type="button" class="mtgo" data-act="popgo" data-tid="${esc(t.tid)}" data-w="${esc(t.week)}" title="테마 캘린더에서 보기">${now?'<span class="nowb">이번 주 제출</span>':''}<span class="mtw">${now?'이번 주':seasonLabel(t.week)} · ${mm}/${dd}(월) 마감</span><b class="ttl">${esc(t.title)}</b>${catTags(t)}<i class="mtch" aria-hidden="true">›</i></button></li>`}).join('')}</ol>`:'<p class="rnote">참여 중인 테마가 없습니다.</p>'}
+  </div></div>`;
 }
 /* 카드의 테마 표시: 참여 중인 (마감 전) 테마 개수만 */
 function themeSlot(V,m){
