@@ -2438,6 +2438,20 @@ details#foldAll>summary{padding-right:16px!important}
   .thsheet .dchip em{font-size:9px!important;padding:1px 4px!important;letter-spacing:-.04em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip;box-sizing:border-box}
   .thsheet .dsrow>.dchip{padding:7px 4px!important}
 }
+
+/* ===== v55 ===== */
+@media (hover:hover) and (pointer:fine){
+  /* 관리자 도구 두 버튼: 인기 테마 바 바깥 바로 오른쪽 */
+  .popbar>#gsRow{position:absolute!important;left:calc(100% + 10px);top:0;bottom:0;margin:0!important;padding:0!important;border-left:0!important;max-height:none!important;justify-content:space-between!important;gap:6px!important}
+  .popbar>#gsRow .gonechk,.popbar>#gsRow .selbtn{flex:1 1 0;height:auto!important;font-size:12px!important;padding:0 12px!important}
+}
+@media (max-width:999px) and (pointer:coarse){
+  /* 보기 모드 스위치: 캘린더 버튼 위 */
+  .mtm:not([hidden]){left:16px!important;right:auto!important;bottom:calc(198px + env(safe-area-inset-bottom))!important}
+  /* 카드 검색칸: 왼쪽 버튼 줄과 겹치지 않게 */
+  .sfloat{left:64px!important;right:16px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;height:48px!important}
+  body.is-admin .sfloat{right:64px!important}
+}
 </style>
 </head>
 <body>
