@@ -1769,6 +1769,56 @@ body.acct-top #adminArea .adminhead .amy{display:inline-flex;align-items:center;
 .snsall .dl{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:700}
 .snsall .dl img{width:16px;height:16px;border-radius:3px}
 .npq .pqcur code{font-size:16px}
+
+/* ===== v41 ===== */
+/* 검색칸 오른쪽 지우기(X) */
+.qwrap,.qbox{position:relative;display:block}
+.qbox{flex:1 1 auto;min-width:0}
+.qwrap input,.qbox input,.fsearch input{padding-right:40px!important}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.qx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;min-height:30px!important;padding:0!important;margin:0;border:0!important;background:transparent!important;box-shadow:none!important;color:#6f6a55;font:700 15px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;z-index:2}
+.qx:hover{color:#1a1600}
+input:placeholder-shown+.qx{display:none}
+.fsearch{position:relative}
+.fsearch .qx,.thqf .qx,.g-find .qx{color:#9fb0c0}
+.thqf .qbox{display:block}
+/* 테마: 제안 있는 일정만 보기 */
+.gdh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.gdh .thg-t{margin:0!important}
+.thonly{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:99px;border:1.5px solid #ffd23f;background:transparent;color:#ffd23f;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer}
+.thonly i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}
+.thonly.on{background:#ffd23f;color:#1a1600}
+.thonly.on i{background:#1a1600;border-color:#1a1600}
+@media (max-width:999px) and (pointer:coarse){
+  /* 휴대폰: 검색은 돋보기 버튼 → 옆으로 미끄러져 나오는 서랍 */
+  .findbar .qwrap{display:none!important}
+  .sfab{display:grid!important;left:16px!important;right:auto!important;bottom:calc(148px + env(safe-area-inset-bottom))!important;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08))!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .sfab .sdot{border-color:#2b2f36!important;background:#ffd23f!important}
+  body.locked .sfab,body.modal-open .sfab,body.selmode .sfab,body.drawer-open .sfab{display:none!important}
+  .sfloat{display:flex!important;left:16px!important;right:16px!important;bottom:calc(148px + env(safe-area-inset-bottom))!important;padding:0 6px 0 14px!important;gap:6px;transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s}
+  body.search-open .sfloat{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
+  body.search-open .sfab{visibility:hidden}
+  body.locked .sfloat,body.modal-open .sfloat{display:none!important}
+  .sfloat .sfico{width:20px;height:20px;flex:none;color:#4b3aa8}
+  .sfloat .qbox input{width:100%;padding-right:36px!important}
+  .sfloat .sclose{width:auto!important;padding:0 14px!important;border-radius:99px!important;font-size:14px!important;font-weight:700}
+  /* 휴대폰: 배너 · 삭제된 카드/여러 장 선택 · 카드 사이 간격을 16px로 통일 */
+  .findbar{padding:16px max(5vw,16px) 0!important;margin:0!important}
+  .findbar .wrap{gap:10px!important;margin:0 auto!important;padding:0!important}
+  main.band,body.acct-top main.band{padding-top:16px!important;margin-top:0!important}
+  main.band .wrap.layout,#board{margin-top:0!important;padding-top:0!important}
+  /* 카테고리 추가(관리자): 한 줄 */
+  .catadd{flex-wrap:nowrap!important;width:100%;box-sizing:border-box;gap:6px!important}
+  .catadd span{font-size:12px!important;white-space:nowrap}
+  .catadd input{flex:1 1 auto!important;width:auto!important;min-width:0}
+  .catadd button{padding:0 12px!important}
+}
+.catadd span i{font-style:normal}
+.thqf{display:flex!important;gap:6px;align-items:center}
+.thqf .qbox{flex:1 1 auto!important;min-width:0;width:auto}
+.thqf .qbox input{width:100%!important;box-sizing:border-box;max-width:none!important}
+.thqf>button{flex:none}
+@media (max-width:999px) and (pointer:coarse){.catadd span i.adm{display:none}.catadd>span{flex:none!important}.catadd input{flex:1 1 0!important;width:0!important;min-width:0!important}}
 </style>
 </head>
 <body>
@@ -1791,7 +1841,7 @@ body.acct-top #adminArea .adminhead .amy{display:inline-flex;align-items:center;
 <section class="findbar" id="findBox">
   <div class="wrap">
     <h3>멤버 찾기</h3>
-    <div class="qwrap"><svg class="qico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="이름으로 검색" aria-label="멤버 이름 검색"></div>
+    <div class="qwrap"><svg class="qico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="닉네임으로 카드 검색" aria-label="닉네임으로 카드 검색"><button type="button" class="qx" data-act="qx" data-for="q" aria-label="입력한 글자 모두 지우기">✕</button></div>
     <label class="gonechk" id="goneChk" hidden><input type="checkbox" id="goneOnly"><span>삭제된 카드만 보기</span></label><button type="button" class="selbtn" id="selBtn" data-act="selmode" hidden><i class="selc" aria-hidden="true"></i><span id="selTxt">여러 장 선택</span></button>
     <ul id="mlist" class="mlist"></ul>
   </div>
@@ -1816,8 +1866,8 @@ body.acct-top #adminArea .adminhead .amy{display:inline-flex;align-items:center;
 <main class="band">
   <div class="wrap layout">
     <section id="board" class="board" aria-live="polite"><p class="loading">출석부를 불러오는 중…</p></section>
-    <button type="button" class="sfab" id="sfab" data-act="sopen" aria-label="멤버 찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><i class="sdot" id="sdot" hidden></i></button>
-    <div class="sfloat" id="sfloat"><input id="q2" type="search" autocomplete="off" placeholder="멤버 이름으로 찾기" aria-label="멤버 찾기"><button type="button" class="sclose" data-act="sclose" aria-label="닫기">닫기</button></div>
+    <button type="button" class="sfab" id="sfab" data-act="sopen" aria-label="닉네임으로 카드 검색 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><i class="sdot" id="sdot" hidden></i></button>
+    <div class="sfloat" id="sfloat" aria-hidden="true"><svg class="sfico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="qbox"><input id="q2" type="search" enterkeyhint="search" autocomplete="off" placeholder="닉네임으로 카드 검색" aria-label="닉네임으로 카드 검색"><button type="button" class="qx" data-act="qx" data-for="q2" aria-label="입력한 글자 모두 지우기">✕</button></span><button type="button" class="sclose" data-act="sclose" aria-label="검색창 닫기">닫기</button></div>
     <button type="button" class="myfab" id="myfab" data-act="my" aria-label="내 기록 보기" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <button type="button" class="fab" id="fab" data-act="drawer" aria-label="내 정보 · 관리 메뉴 열기" aria-controls="manage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.2" fill="currentColor"/><path d="M3.8 21.5c.7-4.4 4.2-7 8.2-7s7.5 2.6 8.2 7z" fill="currentColor"/></svg></button>
     <div class="drawer-back" data-act="drawer"></div>
@@ -1828,7 +1878,7 @@ body.acct-top #adminArea .adminhead .amy{display:inline-flex;align-items:center;
         <h3 class="sub3">내 패스워드 변경</h3>
         <form id="myPinForm" class="add pwf">
           <input id="oldPin" type="password" autocomplete="current-password" placeholder="현재 패스워드" aria-label="현재 패스워드">
-          <input id="newPin" type="password" autocomplete="new-password" placeholder="새 패스워드 (4자 이상)" aria-label="새 패스워드">
+          <input id="newPin" type="password" autocomplete="new-password" placeholder="새 패스워드 (영어+숫자 5자 이상)" aria-label="새 패스워드">
           <input id="newPin2" type="password" autocomplete="new-password" placeholder="새 패스워드 확인" aria-label="새 패스워드 확인">
           <button>변경</button>
         </form>
@@ -1882,6 +1932,7 @@ const ui={fold:{},edit:{},msg:{},draft:{},busy:false,err:'',confirm:null,rename:
 /* ── 로그인 토큰 (이 기기 브라우저에 30일 보관) ── */
 const tokOld=t=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(String(t).split('.')[0].replace(/-/g,'+').replace(/_/g,'/')))));return o.r==='member'&&(o.t||o.e-30*864e5)+7*864e5<Date.now()}catch(e){return false}};
 const LOGOUT7='마지막 로그인 후 7일이 지나 자동으로 로그아웃되었습니다. 다시 로그인해 주세요.';
+const PINRE=/^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{5,}$/;
 const tok={get(){try{return localStorage.getItem(TOKEN_KEY)||''}catch(e){return ''}},
   set(t){try{t?localStorage.setItem(TOKEN_KEY,t):localStorage.removeItem(TOKEN_KEY)}catch(e){}}};
 
@@ -2170,8 +2221,8 @@ function tableModal(V){
   const fineTbl=`<section class="secF"><h3 class="sech"><span class="sdot"></span>벌금 기록 및 현황</h3>
     <div class="money"><div><span>부과된 벌금</span><b>${won(tsum(p=>p.t.fine-(p.t.waived||0)))}</b></div><div><span>모인 금액</span><b>${collected.toLocaleString()}원</b></div><div><span>사용 금액</span><b>${used.toLocaleString()}원</b></div><div class="left"><span>남은 돈</span><b>${left.toLocaleString()}원</b></div></div>${tsum(p=>p.t.waived||0)?`<p class="rnote wvnote">영구 삭제한 멤버의 미납분 ${won(tsum(p=>p.t.waived||0))}은 받지 않는 것으로 처리해 부과된 벌금·미납 합계에서 뺐습니다. 이미 받은 금액은 모인 금액에 그대로 포함됩니다.</p>`:''}
     <h4 class="fh4">멤버별 합계 <small>모든 시즌 · 결석 1회 ${won(FINE)} · 미납 합계 ${won(tsum(p=>p.t.due))}</small></h4>
-    <div class="fsearch"><input id="fq" type="search" autocomplete="off" placeholder="이름으로 검색" aria-label="멤버별 합계에서 이름 검색" value="${esc(ui.fq||'')}"></div>
-    <div class="tw fres" id="fres"><table class="fine">${fhead}<tbody>${fr}</tbody></table><p class="rnote fnone">검색한 이름의 멤버가 없습니다.</p></div>
+    <div class="fsearch"><input id="fq" type="search" enterkeyhint="search" autocomplete="off" placeholder="닉네임으로 검색" aria-label="멤버별 합계에서 닉네임 검색" value="${esc(ui.fq||'')}"><button type="button" class="qx" data-act="qx" data-for="fq" aria-label="입력한 글자 모두 지우기">✕</button></div>
+    <div class="tw fres" id="fres"><table class="fine">${fhead}<tbody>${fr}</tbody></table><p class="rnote fnone">검색한 닉네임의 멤버가 없습니다.</p></div>
     ${FOLD('foldAll','전체 멤버 합계 보기',`${tt.length}명`,`<div class="tw"><table class="fine">${fhead}<tbody>${fr}</tbody></table></div>`)}
     <h4 class="fh4">시즌별 벌금</h4>
     <div class="spick fsp"><label class="ssel"><span class="sr">시즌 선택</span><select data-act="fsel" aria-label="벌금을 볼 시즌 선택">${Array.from({length:LS},(_,k)=>LS-k).map(sn=>`<option value="${sn}" ${sn===fs?'selected':''}>시즌 ${sn}</option>`).join('')}</select></label><p class="sspan">${fmtY(fsp.from)} ~ ${fmtY(fsp.to)} · 합계 <b>${won(sTot(fs))}</b></p></div>
@@ -2280,7 +2331,7 @@ function thResModal(V){
 function thSearchHtml(V,q){
   q=String(q||'').trim().toLowerCase();if(!q)return '';
   const ms=V.members.filter(m=>!isGone(m)&&m.name.toLowerCase().includes(q));
-  if(!ms.length)return '<p class="rnote">검색한 이름의 멤버가 없습니다.</p>';
+  if(!ms.length)return '<p class="rnote">검색한 닉네임의 멤버가 없습니다.</p>';
   const T=themesOf(V).slice().sort((a,b)=>a.week<b.week?-1:a.week>b.week?1:0);
   const li=t=>{const [,m,d]=t.week.split('-').map(Number);return `<li class="${t.week<V.week?'past':''}"><button type="button" data-act="thday" data-w="${t.week}"><span class="sw">${seasonLabel(t.week)} · ${m}/${d}</span><b>${esc(t.title)}</b></button></li>`};
   return ms.map(m=>{const by=T.filter(t=>t.by===m.id),jn=T.filter(t=>t.members.includes(m.id));
@@ -2356,7 +2407,8 @@ function themeModal(V){
   const byWeek={};T.forEach(t=>{(byWeek[t.week]=byWeek[t.week]||[]).push(t)});
   const cs=seasonOf(cur),lastN=(cs.pre?1:cs.brk?cs.n+1:cs.n)+2;const ups=[];for(let k=cur,g=0;g<80;g++,k=key(endOf(k)+1)){const so=seasonOf(k);if(so.n>lastN)break;if(!so.brk&&!so.pre)ups.push(k)}
   const pasts=Object.keys(byWeek).filter(w=>w<cur).sort().reverse();
-  if(!ui.thSel||(!ups.includes(ui.thSel)&&!pasts.includes(ui.thSel)))ui.thSel=ups[0];
+  const upsAll=ups.slice();if(ui.thOnly){for(let i=ups.length-1;i>=0;i--)if(!(byWeek[ups[i]]||[]).length)ups.splice(i,1)}
+  if(!ui.thSel||(!upsAll.includes(ui.thSel)&&!pasts.includes(ui.thSel)))ui.thSel=upsAll[0];
   const chip=k=>{const so=seasonOf(k),list=byWeek[k]||[],myN=isMem?list.filter(t=>t.members.includes(me.id)).length:0,mine=myN>0,[,m,d]=k.split('-').map(Number);
     return `<button type="button" class="dchip${k===ui.thSel?' sel':''}${list.length?' has':''}${mine?' mine':''}${k<cur?' past':''}" data-act="thday" data-w="${k}" aria-pressed="${k===ui.thSel}"><small>${so.n?`시즌 ${so.n} · ${so.w}주차`:'마감'}</small><b>${m}/${d}<i>(월)</i></b>${list.length?`<em>테마 제안 ${list.length}개</em>`:'<em class="none">제안 없음</em>'}${mine?`<em class="me">${myN}개 참여 중</em>`:''}</button>`};
   const w=ui.thSel,past=w<cur,myId=me&&me.id||'',list=(byWeek[w]||[]).slice().sort((a,b)=>((b.by===myId&&myId)?1:0)-((a.by===myId&&myId)?1:0)||b.members.length-a.members.length),[,wm,wd]=w.split('-').map(Number);
@@ -2377,12 +2429,12 @@ function themeModal(V){
   const sugBox=me&&me.role==='member'?(ui.catSugOpen?`<form class="catsugf"><input name="n" maxlength="12" autocomplete="off" placeholder="추가하고 싶은 카테고리 (12자 이내)" aria-label="추가할 카테고리" ${dis}><button ${dis}>관리자에게 제안</button><button type="button" class="ghost" data-act="catsug">닫기</button></form>`:`<button type="button" class="catsugbtn" data-act="catsug">＋ 카테고리 추가 제안</button>`):'';
   const gNew=past?`<section class="thgrp g-new"><h3 class="thg-t">테마 제안하기</h3><p class="rnote">지난 주에는 테마를 제안하거나 참여할 수 없습니다.</p></section>`
     :`<section class="thgrp g-new"><h3 class="thg-t">테마 제안하기 <small>${wm}/${wd}(월) 마감 주</small></h3><form class="thf" data-w="${w}"><input name="t" maxlength="20" autocomplete="off" placeholder="테마 제목 (20자 이내)" aria-label="테마 제목" ${dis}><textarea name="d" maxlength="200" rows="3" placeholder="상세 내용 (선택 · 200자 이내)" aria-label="테마 상세 내용" ${dis}></textarea>${catPicker(V,CMAX,[],dis)}<button ${dis}>제안하기</button></form>
-      <div class="thnew-foot">${sugBox}${A?`<div class="catadm"><span>카테고리 선택 가능 수 수정 (관리자)</span><button type="button" data-act="catmax" data-d="-1" ${dis||CMAX<=1?'disabled':''} aria-label="줄이기">−</button><b>${CMAX}개</b><button type="button" data-act="catmax" data-d="1" ${dis||CMAX>=catsOf(V).length?'disabled':''} aria-label="늘리기">+</button></div><form class="catadd"><span>카테고리 추가 (관리자)</span><input name="n" maxlength="12" autocomplete="off" placeholder="새 카테고리" aria-label="새 카테고리 이름" ${dis}><button ${dis}>추가</button></form>`:''}</div>
+      <div class="thnew-foot">${sugBox}${A?`<div class="catadm"><span>카테고리 선택 가능 수 수정 (관리자)</span><button type="button" data-act="catmax" data-d="-1" ${dis||CMAX<=1?'disabled':''} aria-label="줄이기">−</button><b>${CMAX}개</b><button type="button" data-act="catmax" data-d="1" ${dis||CMAX>=catsOf(V).length?'disabled':''} aria-label="늘리기">+</button></div><form class="catadd"><span>카테고리 추가<i class="adm"> (관리자)</i></span><input name="n" maxlength="12" autocomplete="off" placeholder="새 카테고리" aria-label="새 카테고리 이름" ${dis}><button ${dis}>추가</button></form>`:''}</div>
       <p class="rnote">테마에 참여하면 내 카드에 참여 중인 테마 개수가 표시됩니다.${isMem?' 제안한 테마도 참여하려면 ‘참여하기’를 눌러 주세요.':''}</p></section>`;
-  const gFind=`<section class="thgrp g-find"><h3 class="thg-t">테마 찾기</h3><form class="thqf"><input id="thq" type="search" autocomplete="off" placeholder="이름 · 제목 · 내용" aria-label="멤버 이름, 테마 제목, 상세 내용으로 검색" value="${esc(ui.thq||'')}"><button type="submit">검색</button></form>
+  const gFind=`<section class="thgrp g-find"><h3 class="thg-t">테마 찾기</h3><form class="thqf"><span class="qbox"><input id="thq" type="search" enterkeyhint="search" autocomplete="off" placeholder="닉네임 · 제목 · 내용" aria-label="멤버 닉네임, 테마 제목, 상세 내용으로 검색" value="${esc(ui.thq||'')}"><button type="button" class="qx" data-act="qx" data-for="thq" aria-label="입력한 글자 모두 지우기">✕</button></span><button type="submit">검색</button></form>
     <div class="catq"><span class="cql">카테고리로 찾기</span>${catsOf(V).map(c=>`<label class="catc"><input type="checkbox" value="${esc(c)}" ${(ui.thCats||[]).includes(c)?'checked':''}><span>${esc(c)}</span></label>`).join('')}<button type="button" class="cqgo" data-act="thcatgo" ${(ui.thCats||[]).length?'':'disabled'}>선택한 카테고리 보기</button></div></section>`;
   return `<div class="sheet wide thsheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet-h thm-h"><div style="flex:1"><h2 id="mh">테마 캘린더</h2><p>마감일을 골라 테마를 제안하거나 참여하세요.</p></div><button type="button" class="x" data-act="mclose" aria-label="닫기">닫기</button></div>
-  <div class="sheet-b"><section class="thgrp g-days"><h3 class="thg-t">앞으로의 일정</h3><div class="dchips">${ups.map(chip).join('')}</div>
+  <div class="sheet-b"><section class="thgrp g-days"><div class="gdh"><h3 class="thg-t">앞으로의 일정</h3><button type="button" class="thonly${ui.thOnly?' on':''}" data-act="thonly" aria-pressed="${!!ui.thOnly}"><i aria-hidden="true"></i>제안 있는 일정만 보기</button></div><div class="dchips">${ups.length?ups.map(chip).join(''):'<p class="rnote">테마 제안이 있는 일정이 없습니다.</p>'}</div>
   ${pasts.length?`<details class="fold" id="thPast"${ui.fold.thPast?' open':''}><summary><span class="fs-t">지난 테마 보기</span><span class="fs-m">${pasts.length}주</span><span class="tgl" aria-hidden="true"><i>▾</i></span></summary><div class="fbody"><div class="dchips">${pasts.map(chip).join('')}</div></div></details>`:''}</section>
   ${gWeek}${gNew}${gFind}</div></div>`;
 }
@@ -2476,7 +2528,7 @@ function render(){
   const shown=qq?LMs.filter(m=>m.name.toLowerCase().includes(qq)):LMs;
   $('#goneChk').hidden=!A;$('#goneOnly').checked=!!(A&&ui.goneOnly);if(!A)ui.sel=null;$('#selBtn').hidden=!A;$('#selBtn').classList.toggle('on',!!ui.sel);$('#selTxt').textContent=ui.sel?'선택 끝내기':'여러 장 선택';
   const BD=$('#board'),keepX=BD.scrollLeft;
-  $('#board').innerHTML=qq&&!shown.length?`<div class="empty"><h3>검색 결과가 없습니다</h3><p>‘${esc(ui.q.trim())}’ 이름의 멤버가 없습니다.</p></div>`
+  $('#board').innerHTML=qq&&!shown.length?`<div class="empty"><h3>검색 결과가 없습니다</h3><p>‘${esc(ui.q.trim())}’ 닉네임의 멤버가 없습니다.</p></div>`
     :A&&ui.goneOnly&&!GM.length?'<div class="empty big"><h3>삭제된 카드가 없습니다</h3><p>정리된 카드가 생기면 여기에 표시됩니다.</p></div>'
     :LMs.length?shown.map(m=>isGone(m)?goneCard(V,m,dis):card(V,m,dis)).join('')
     :`<div class="empty"><h3>아직 멤버가 없습니다</h3>${A?'<p>오른쪽에서 이름과 패스워드를 넣어 멤버를 추가해 주세요.</p>':'<p>관리자가 멤버를 등록하면 출석 카드가 표시됩니다.</p>'}</div>`;
@@ -2513,7 +2565,7 @@ function renderList(V,dis){
   const q=ui.q.trim().toLowerCase();
   if(!q||!isAdmin()){$('#mlist').innerHTML='';return}
   const found=liveMembers(V).filter(m=>m.name.toLowerCase().includes(q));
-  $('#mlist').innerHTML=found.map(m=>memberLi(m,V,dis)).join('')||'<li class="none">검색한 이름의 멤버가 없습니다.</li>';
+  $('#mlist').innerHTML=found.map(m=>memberLi(m,V,dis)).join('')||'<li class="none">검색한 닉네임의 멤버가 없습니다.</li>';
 }
 const resetUi=()=>{ui.edit={};ui.draft={};ui.menu={};ui.cdel=null;ui.crename=null;ui.rename=null;ui.pinFor=null;ui.confirm=null};
 
@@ -2550,7 +2602,7 @@ document.addEventListener('submit',e=>{if(e.target.classList&&e.target.classList
     act('changeAdminPw',[tok.get(),a],after);
   }else if(f.id==='myPinForm'){
     const o=$('#oldPin').value,a=$('#newPin').value,b=$('#newPin2').value;
-    if(a.length<4){ui.myPinMsg='새 패스워드는 4자 이상으로 정해 주세요.';return render()}
+    if(!PINRE.test(a)){ui.myPinMsg='새 패스워드는 영어와 숫자를 섞어 5자 이상으로 정해 주세요.';return render()}
     if(a!==b){ui.myPinMsg='새 패스워드 두 칸이 서로 다릅니다.';return render()}
     const after=r=>{ui.myPinMsg=r.msg;['#oldPin','#newPin','#newPin2'].forEach(s=>$(s).value='')};
     after.fail=e=>{ui.myPinMsg=e.message;ui.err=''};
@@ -2631,8 +2683,9 @@ document.addEventListener('click',e=>{
   else if(a==='hs'||a==='ts'){}
   else if(a==='pay'){const m=S.members.find(x=>x.id===id)||(S.purged||[]).find(x=>x.id===id);if(m)act('setPaid',[tok.get(),id,Math.max(0,(m.paid||0)+FINE*Number(b.dataset.d))])}
   else if(a==='hist'){ui.hs=0;ui.hist=id;if(!isPC())ui.table=false;ui.menu={};render()}
-  else if(a==='sopen'){document.body.classList.add('search-open');const i=$('#q2');i.value=ui.q;setTimeout(()=>i.focus(),50);return}
-  else if(a==='sclose'){document.body.classList.remove('search-open');return}
+  else if(a==='sopen'){document.body.classList.add('search-open');$('#sfloat').setAttribute('aria-hidden','false');const i=$('#q2');i.value=ui.q;setTimeout(()=>i.focus(),260);return}
+  else if(a==='sclose'){document.body.classList.remove('search-open');$('#sfloat').setAttribute('aria-hidden','true');$('#q2').blur();return}
+  else if(a==='qx'){const i=document.getElementById(b.dataset.for);if(i){i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));if(b.dataset.for==='thq')ui.thq=''}return}
   else if(a==='view'){ui.view=b.dataset.v;try{localStorage.setItem('propicView',ui.view)}catch(_){};applyView();return}
   else if(a==='carmove'){const B=$('#board'),cs=[...B.children];const i=carIdx();const t=cs[Math.max(0,Math.min(cs.length-1,i+Number(b.dataset.d)))];if(t)B.scrollTo({left:t.offsetLeft-(B.clientWidth-t.clientWidth)/2,behavior:'smooth'});return}
   else if(a==='drawer'){document.body.classList.toggle('drawer-open')}
@@ -2640,6 +2693,7 @@ document.addEventListener('click',e=>{
   else if(a==='theme'){ui.myth=null;ui.theme=true;ui.table=false;ui.hist=null;ui.menu={};ui.thMsg=null;ui.thDel=null;if(b.dataset.w){ui.thSel=b.dataset.w;ui.thMonth=b.dataset.w.slice(0,7)}render()}
   else if(a==='thmon'){const [y,m]=(ui.thMonth||ymdKst(Date.now()).slice(0,7)).split('-').map(Number),d=new Date(Date.UTC(y,m-1+Number(b.dataset.d),1));ui.thMonth=`${d.getUTCFullYear()}-${p2(d.getUTCMonth()+1)}`;render()}
   else if(a==='thday'){ui.thSel=b.dataset.w;ui.thMsg=null;ui.thDel=null;ui.thEdit=null;render()}
+  else if(a==='thonly'){ui.thOnly=!ui.thOnly;render()}
   else if(a==='thedit'){ui.thEdit=b.dataset.tid;ui.thDel=null;render()}
   else if(a==='thedno'){ui.thEdit=null;render()}
   else if(a==='catsug'){ui.catSugOpen=!ui.catSugOpen;render();if(ui.catSugOpen)setTimeout(()=>document.querySelector('.catsugf input')?.focus(),30)}
@@ -2673,8 +2727,9 @@ document.addEventListener('click',e=>{
   else if(a==='rcancel'||a==='pcancel'){ui.rename=null;ui.crename=null;ui.pinFor=null;render()}
   else if(a==='logout'){document.body.classList.remove('drawer-open');tok.set('');resetUi();ui.q='';$('#q').value='';ui.pwMsg=ui.myPinMsg=ui.addMsg='';refresh()}
 });
-let downEl=null;document.addEventListener('pointerdown',e=>{downEl=e.target;if(document.body.classList.contains('search-open')&&!e.target.closest('#sfloat,#sfab')){ui.q='';$('#q2').value='';$('#q').value='';$('#sdot').hidden=true;document.body.classList.remove('search-open');$('#q2').blur();render()}},true);
-document.addEventListener('keydown',e=>{if(e.target.id==='q2'&&e.key==='Enter'){e.preventDefault();e.target.blur();document.body.classList.remove('search-open')}});
+let downEl=null;document.addEventListener('pointerdown',e=>{downEl=e.target;if(document.body.classList.contains('search-open')&&!e.target.closest('#sfloat,#sfab')){document.body.classList.remove('search-open');$('#sfloat').setAttribute('aria-hidden','true');$('#q2').blur()}},true);
+/* 검색칸에서 Enter: 키보드를 내립니다 (검색어는 그대로) */
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches||!e.target.matches('input[type=search]'))return;if(e.target.id!=='thq')e.preventDefault();setTimeout(()=>e.target.blur(),0)});
 document.addEventListener('toggle',e=>{const t=e.target;if(t.matches&&t.matches('details.fold[id]')){ui.fold[t.id]=t.open;const M=$('#modal');if(M.dataset.v)M.dataset.v=M.dataset.v+'';}},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('.catpick input[name=c]')){const fs=t.closest('.catpick'),mx=Number(fs.dataset.max)||1,on=[...fs.querySelectorAll('input:checked')];if(t.checked&&on.length>mx){if(mx===1)on.forEach(x=>{if(x!==t)x.checked=false});else t.checked=false}return}if(t.matches&&t.matches('.catq input')){const v=t.value;ui.thCats=ui.thCats||[];ui.thCats=t.checked?[...new Set([...ui.thCats,v])]:ui.thCats.filter(x=>x!==v);const b=document.querySelector('[data-act=thcatgo]');if(b)b.disabled=!ui.thCats.length;return}if(t.id==='myPast'){ui.myPast=t.checked;return render()}if(t.id==='goneOnly'){ui.goneOnly=t.checked;ui.menu={};return render()}if(t.matches('form.restf input[name=ret]')){ui.restSel=t.value;return render()}if(t.matches('#resDate')){ui.resDate=t.value;return}if(t.matches('select[data-act=hs]')){ui.hs=Number(t.value);render()}else if(t.matches('select[data-act=ts]')){ui.ts=Number(t.value);render()}else if(t.matches('select[data-act=fsel]')){ui.fsel=Number(t.value);render()}});
 function isPC(){return matchMedia('(hover:hover) and (pointer:fine)').matches}
