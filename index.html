@@ -2472,8 +2472,14 @@ details#foldAll[open]>summary::after{transform:rotate(180deg)}
   body.search-open .sfab{visibility:visible!important}
   .sfloat{left:64px!important}
   /* 왼쪽 버튼 줄과 카드가 겹치지 않게: 카드 줄을 버튼 줄 오른쪽에서 시작 */
-  body.view-car #board{margin-left:40px!important;padding-left:8px!important;scroll-padding-left:8px}
 }
+
+/* ===== v57 ===== */
+/* 모드와 관계없이 카드 위쪽 줄 높이 고정 (메뉴 버튼이 없는 카드도 같은 높이) */
+.card .ctop{min-height:32px!important;box-sizing:border-box}
+/* 제안 없는 주: 점선 칸 정중앙에 문구 */
+.thsheet .thlist.thempty{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;cursor:default!important}
+.thsheet .thlist.thempty p{margin:0!important;width:100%;text-align:center}
 </style>
 </head>
 <body>
