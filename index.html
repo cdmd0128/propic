@@ -2538,7 +2538,7 @@ html body .modetgl:not([hidden]),html body .modetgl.is-mem:not([hidden]),html bo
   body.kb-open .modal .sheet{max-height:calc(var(--vvh,100dvh) - 24px)!important}
   body.kb-open .sfloat{bottom:calc(var(--kb,0px) + 8px)!important}
   body.kb-open #manage.side{bottom:calc(var(--kb,0px) + 8px)!important;max-height:calc(var(--vvh,100dvh) - 24px)!important}
-  body.kb-open .fab,body.kb-open .myfab,body.kb-open .thfab,body.kb-open .admfab,body.kb-open .mtm,body.kb-open .gsrow{visibility:hidden!important}
+  body.kb-open .fab,body.kb-open .myfab,body.kb-open .thfab,body.kb-open .admfab,body.kb-open .mtm,body.kb-open .gsrow,body.kb-closing .fab,body.kb-closing .myfab,body.kb-closing .thfab,body.kb-closing .admfab,body.kb-closing .mtm,body.kb-closing .gsrow{visibility:hidden!important;pointer-events:none!important}
 }
 </style>
 </head>
@@ -3598,14 +3598,31 @@ function spotlight(tid){
 }
 /* 휴대폰·태블릿: 버튼을 눌러 화면을 다시 그려도 스크롤 위치가 맨 위로 튀지 않게 그대로 유지 */
 {const _render=render;render=function(){const sy=window.scrollY;const r=_render.apply(this,arguments);if(!isPC()){const fix=()=>{const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]'))return;if(Math.abs(window.scrollY-sy)>2)window.scrollTo(0,sy)};fix();requestAnimationFrame(fix);setTimeout(fix,40)}return r}}
-/* 휴대폰·태블릿: 키보드가 올라와도 입력칸이 가려지지 않게 */
-(()=>{const vv=window.visualViewport;const ED='input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,[contenteditable=true]';
-  const kbH=()=>vv?Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop)):0;
-  const setKb=()=>{const k=kbH();document.documentElement.style.setProperty('--kb',k+'px');document.documentElement.style.setProperty('--vvh',(vv?Math.round(vv.height):window.innerHeight)+'px');document.body&&document.body.classList.toggle('kb-open',k>80)};
-  const reveal=()=>{const el=document.activeElement;if(!el||!el.matches||!el.matches(ED)||isPC())return;const r=el.getBoundingClientRect(),top=vv?vv.offsetTop:0,bot=top+(vv?vv.height:window.innerHeight);if(r.top<top+60||r.bottom>bot-16){el.scrollIntoView({block:'center',inline:'nearest',behavior:'smooth'})}};
+/* 휴대폰·태블릿: 키보드가 올라와도 입력칸이 가려지지 않게 + 입력 중에는 둥근 버튼 숨김 + 키보드 내릴 때 뒤 버튼이 눌리지 않게 */
+(()=>{const vv=window.visualViewport;const ED='input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),textarea,[contenteditable=true]';
+  const FABS='.fab,.myfab,.thfab,.admfab,.mtm,.gsrow';
+  let base=0,wasKb=false,guardT=0,closeAt=0;
+  const edFocused=()=>{const a=document.activeElement;return !!(a&&a.matches&&a.matches(ED))};
+  const vh=()=>vv?vv.height:window.innerHeight;
+  const kbH=()=>{if(!vv)return 0;const a=Math.round(window.innerHeight-vv.height-vv.offsetTop);const b=base?Math.round(base-vv.height):0;return Math.max(0,a,b)};
+  const guard=()=>{closeAt=Date.now();document.body.classList.add('kb-closing');clearTimeout(guardT);guardT=setTimeout(()=>document.body.classList.remove('kb-closing'),700)};
+  const setKb=()=>{if(!document.body)return;if(!edFocused())base=Math.max(window.innerHeight,Math.round(vh()));
+    const k=kbH(),open=!isPC()&&(edFocused()||k>80);
+    document.documentElement.style.setProperty('--kb',k+'px');document.documentElement.style.setProperty('--vvh',Math.round(vh())+'px');
+    /* 입력칸에 초점이 있는데 키보드만 내려간 경우(키보드 내리기 버튼): 초점도 풀어 상태를 맞춤 */
+    if(wasKb&&k<=80&&edFocused()&&!isPC()&&vv&&base&&base-vh()<80){wasKb=false;guard();document.activeElement.blur();return}
+    if(k>80)wasKb=true;
+    if(document.body.classList.contains('kb-open')&&!open)guard();
+    document.body.classList.toggle('kb-open',open)};
+  const reveal=()=>{const el=document.activeElement;if(!el||!el.matches||!el.matches(ED)||isPC())return;const r=el.getBoundingClientRect(),top=vv?vv.offsetTop:0,bot=top+vh();if(r.top<top+60||r.bottom>bot-16){el.scrollIntoView({block:'center',inline:'nearest',behavior:'smooth'})}};
+  addEventListener('orientationchange',()=>{base=0;setTimeout(setKb,400)});
   if(vv){vv.addEventListener('resize',()=>{setKb();setTimeout(reveal,30)});vv.addEventListener('scroll',setKb)}
-  document.addEventListener('focusin',e=>{if(isPC()||!e.target.matches||!e.target.matches(ED))return;setTimeout(()=>{setKb();reveal()},320);setTimeout(()=>{setKb();reveal()},650)});
-  document.addEventListener('focusout',()=>setTimeout(setKb,100));
+  document.addEventListener('focusin',e=>{if(isPC()||!e.target.matches||!e.target.matches(ED))return;setKb();setTimeout(()=>{setKb();reveal()},320);setTimeout(()=>{setKb();reveal()},650)});
+  document.addEventListener('focusout',()=>{wasKb=false;setTimeout(setKb,60)});
+  /* 키보드가 내려간 직후 0.7초 동안은 둥근 버튼이 눌리지 않게(키보드 내리기 터치가 뒤쪽 로그인 버튼으로 새는 것 방지) */
+  const block=e=>{if(isPC())return;const t=e.target&&e.target.closest&&e.target.closest(FABS);if(!t)return;if(document.body.classList.contains('kb-open')||Date.now()-closeAt<700){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation&&e.stopImmediatePropagation()}};
+  ['click','pointerup','touchend'].forEach(ev=>document.addEventListener(ev,block,true));
+  setKb();
 })();
 function sizeSheets(){
   /* PC: 출석표·벌금·테마 캘린더 창은 내용에 딱 맞는 높이로, 화면 가운데에. 화면보다 길어지면 그때부터 창 안에서 스크롤 */
