@@ -2558,7 +2558,9 @@ html body .modetgl:not([hidden]),html body .modetgl.is-mem:not([hidden]),html bo
 /* PC 창 축소: 배율만 (header·main에만 적용, 떠 있는 창들은 원래 크기로 창에 맞춤) */
 @media (hover:hover) and (pointer:fine){
   html.pzoom body{min-width:0!important;overflow-x:hidden}
-  html.pzoom header.band.top,html.pzoom main.band{zoom:var(--pz,1)}
+  html.pzoom main.band{zoom:var(--pz,1)}
+  html.pzoom header.band.top{zoom:var(--pzh,1)}
+  html.pzoom header.band.top>.wrap{width:calc(var(--pwh,1600px) - 80px)!important}
 }
 </style>
 </head>
@@ -2662,13 +2664,18 @@ html body .modetgl:not([hidden]),html body .modetgl.is-mem:not([hidden]),html bo
 </div>
 <script>
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){const mg=document.getElementById('manage'),tp=document.querySelector('.top');if(mg&&tp){tp.appendChild(mg);{const meta=tp.querySelector('.meta'),pg=tp.querySelector('.titlerow .prog'),sn=tp.querySelector('.sinfo.snext'),sc=tp.querySelector('.sinfo.scur');if(meta&&pg&&sn&&sc){const g=document.createElement('div');g.className='sgroup';const st=document.createElement('div');st.className='sstack';st.append(sn,sc);g.append(pg,st);meta.prepend(g)}}const fb=document.getElementById('findBox'),bc=document.querySelector('.btncol');if(fb&&bc)bc.appendChild(fb);{const wr=tp.querySelector('.wrap'),tr=tp.querySelector('.titlerow'),tb=tp.querySelector('.tblock'),sg=tp.querySelector('.sgroup');if(wr&&tr&&tb&&sg&&bc){const G=document.createElement('div');G.className='bgrid';const L=document.createElement('div');L.className='bl';const C=document.createElement('div');C.className='bc';const Rr=document.createElement('div');Rr.className='br';L.append(sg);C.append(tr,tb);Rr.append(mg,bc);G.append(L,C,Rr);wr.prepend(G)}}document.body.classList.add('acct-top')}}
-if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.documentElement.style.setProperty('--pw',Math.max(1320,(screen.availWidth||screen.width||1320))+'px');
-/* PC: 창을 전체 화면보다 좁게 줄이면 배치는 그대로 두고 배율만 줄여 창 너비에 맞춤 */
-var PZ=1;
-function pageZoom(){const de=document.documentElement;if(!matchMedia('(hover:hover) and (pointer:fine)').matches){PZ=1;de.style.setProperty('--pz','1');return}
-  const pw=Math.max(1320,(screen.availWidth||screen.width||1320)),full=innerWidth>=(screen.availWidth||screen.width||0)-2;
-  PZ=full?1:Math.max(.3,Math.min(1,de.clientWidth/pw));de.style.setProperty('--pz',PZ.toFixed(4));de.classList.toggle('pzoom',PZ<1)}
+/* PC: 창이 전체 화면보다 좁으면 배너는 창 너비(최소 1320)에 맞춰 깔고, 카드는 같은 크기로 한 줄에 들어가는 만큼만 놓음.
+   창이 1320보다 좁을 때만 배율을 줄임 */
+var PZ=1,PZH=1;
+const HMIN=1600;
+function pageZoom(){const de=document.documentElement;if(!matchMedia('(hover:hover) and (pointer:fine)').matches){PZ=1;de.style.setProperty('--pz','1');de.style.setProperty('--pzh','1');return}
+  const sw=screen.availWidth||screen.width||1320,full=innerWidth>=sw-2,cw=de.clientWidth||innerWidth;
+  const pw=full?Math.max(1320,sw):Math.max(960,cw),pwh=full?pw:Math.max(HMIN,cw);
+  de.style.setProperty('--pw',pw+'px');de.style.setProperty('--pwh',pwh+'px');
+  PZ=full?1:Math.min(1,cw/pw);const PZH=full?1:Math.min(1,cw/pwh);
+  de.style.setProperty('--pz',PZ.toFixed(4));de.style.setProperty('--pzh',PZH.toFixed(4));window.PZH=PZH;de.classList.toggle('pzoom',!full)}
 pageZoom();addEventListener('resize',pageZoom);
+addEventListener('resize',()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;clearTimeout(window._pzT);window._pzT=setTimeout(()=>{try{alignPop();fitCards()}catch(e){}},120)});
 </script>
 <script>
 {
@@ -2810,7 +2817,7 @@ function weeksOf(V,m){
 const isAdmin=()=>!!(S&&S.me&&S.me.role==='admin');
 const MODEK='propicMode';
 /* 브라우저가 예전 화면 파일을 기억하고 있으면(깃허브 페이지는 10분 동안 캐시) 서버 버전과 비교해 한 번 새 파일로 다시 불러옴 */
-const BUILD='70';
+const BUILD='71';
 function checkBuild(){try{if(!S||!S.build||S.build===BUILD||!/github\.io$/.test(location.hostname))return;const k='propicReload';if(sessionStorage.getItem(k)===S.build)return;sessionStorage.setItem(k,S.build);location.replace(location.pathname+'?v='+S.build+location.hash)}catch(e){}}
 function applyMode(){checkBuild();if(!S||!S.me)return;if(S.me.role==='admin'||S.me.realAdmin){S.me.realAdmin=true;let m='';try{m=localStorage.getItem(MODEK)||''}catch(_){}S.me.role=m==='member'?'member':'admin'}}
 const canEdit=m=>!!(S&&S.me&&(S.me.role==='admin'||S.me.id===m.id));
@@ -3596,10 +3603,10 @@ function alignPop(){
   const pr=document.querySelector('.bgrid .prog'),ss=document.querySelector('.bgrid .sstack'),br=document.querySelector('.bgrid .br');if(!pr||!br)return;
   {const mg=$('#manage');if(mg&&document.body.classList.contains('acct-top'))br.style.paddingTop=(mg.offsetHeight+8)+'px'}
   const L=pr.getBoundingClientRect().left,Rr=br.getBoundingClientRect().right,pad=parseFloat(getComputedStyle(pb).paddingLeft)||0;
-  const cur=parseFloat(pb.style.marginLeft)||0,base=pb.getBoundingClientRect().left-cur*PZ;
-  pb.style.marginLeft=Math.round((L-base)/PZ)+'px';pb.style.marginRight='0';pb.style.width=Math.round((Rr-L)/PZ)+'px';
-  if(cal){cal.style.width=Math.round((pr.getBoundingClientRect().right-L)/PZ-pad)+'px'}
-  if(ss)pb.style.columnGap=pb.style.gap=Math.max(6,Math.round((ss.getBoundingClientRect().left-pr.getBoundingClientRect().right)/PZ))+'px';
+  const cur=parseFloat(pb.style.marginLeft)||0,base=pb.getBoundingClientRect().left-cur*PZH;
+  pb.style.marginLeft=Math.round((L-base)/PZH)+'px';pb.style.marginRight='0';pb.style.width=Math.round((Rr-L)/PZH)+'px';
+  if(cal){cal.style.width=Math.round((pr.getBoundingClientRect().right-L)/PZH-pad)+'px'}
+  if(ss)pb.style.columnGap=pb.style.gap=Math.max(6,Math.round((ss.getBoundingClientRect().left-pr.getBoundingClientRect().right)/PZH))+'px';
 }
 addEventListener('resize',()=>alignPop());
 /* PC: 인기 테마 바를 눌러 끌면 옆으로 넘어감 (스크롤바 없이) */
@@ -3615,7 +3622,7 @@ addEventListener('resize',()=>popTo(popCur(),false));
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#popNav .pnb');if(!b)return;popTo(popCur()+(+b.dataset.d),true)});
 (()=>{let sc=null,sx=0,sl=0,moved=false,dx=0;
   document.addEventListener('mousedown',e=>{const el=e.target.closest&&e.target.closest('#popSc');if(!el||e.button!==0)return;sc=el;sx=e.clientX;sl=el.scrollLeft;moved=false;dx=0});
-  addEventListener('mousemove',e=>{if(!sc)return;dx=e.clientX-sx;if(Math.abs(dx)>4&&!moved){moved=true;sc.classList.add('drag');sc.style.scrollSnapType='none'}if(moved){sc.scrollLeft=sl-dx/PZ;e.preventDefault()}});
+  addEventListener('mousemove',e=>{if(!sc)return;dx=e.clientX-sx;if(Math.abs(dx)>4&&!moved){moved=true;sc.classList.add('drag');sc.style.scrollSnapType='none'}if(moved){sc.scrollLeft=sl-dx/PZH;e.preventDefault()}});
   addEventListener('mouseup',()=>{if(!sc)return;const el=sc;sc=null;el.classList.remove('drag');if(!moved)return;const w=el.clientWidth||1,b=Math.round(sl/w);const t=dx<-40?b+1:dx>40?b-1:b;el.scrollTo({left:Math.max(0,Math.min(popPages()-1,t))*w,behavior:'smooth'});setTimeout(()=>{el.style.scrollSnapType=''},450)});
   document.addEventListener('click',e=>{if(moved&&e.target.closest&&e.target.closest('#popSc')){e.stopPropagation();e.preventDefault();moved=false}},true);
 })();
@@ -3699,10 +3706,13 @@ function fitCards(){
   if(!pc){const z=Math.max(.66,Math.min(1.15,(vh-16*3)/2/base));B.style.zoom=z.toFixed(3);return}
   /* PC: 맨 위(배너 아래)에서 카드 두 줄이 화면 높이에 딱 맞게, 가로는 남는 공간 없이.
      카드 높이(MINCH 이상)와 배율을 함께 정해 글자가 너무 작아지지 않게 */
-  const MINCH=PC_MINCH,top=(B.getBoundingClientRect().top+scrollY)/PZ,bot=16,gap=14;
+  const _hd=document.querySelector('header.top'),_mn=document.querySelector('main.band');
+  /* 배율이 걸려 있어도 전체 화면일 때와 같은 기준(배율 적용 전 크기)으로 계산 */
+  const Y=y=>_hd&&_mn?(_hd.getBoundingClientRect().bottom+scrollY)/PZH+(y-_mn.getBoundingClientRect().top)/PZ:(y+scrollY)/PZ;
+  const MINCH=PC_MINCH,top=Y(B.getBoundingClientRect().top),bot=16,gap=14;
   const hr=(vh-top-bot-gap)/2;
   /* 인기 테마 바만큼 배너가 높아져도 카드 가로 크기(배율)는 그대로, 세로 길이만 줄입니다 */
-  const pbar=$('#popBar'),popH=pbar&&!pbar.hidden?pbar.getBoundingClientRect().height/PZ+parseFloat(getComputedStyle(pbar).marginTop||0):0;
+  const pbar=$('#popBar'),popH=pbar&&!pbar.hidden?pbar.getBoundingClientRect().height/PZH+parseFloat(getComputedStyle(pbar).marginTop||0):0;
   const hrOld=(vh-(top-popH)-bot-gap)/2;
   let z=Math.max(.55,Math.min(1,hrOld/MINCH));let ch=Math.max(440,Math.min(620,hr/z));
   B.style.setProperty('--chx',ch.toFixed(1)+'px');
@@ -3713,7 +3723,7 @@ function fitCards(){
   /* 실제 두 번째 줄 아래끝을 재서 한 번 더 맞춤 */
   const cs=[...B.querySelectorAll(':scope>.card')];
   if(cs.length&&z>.55&&z<1){const rs=cs.map(c=>c.getBoundingClientRect());const rows=[];rs.map(r=>r.top).sort((a,b)=>a-b).forEach(t=>{if(!rows.length||t-rows[rows.length-1]>40)rows.push(t)});
-    if(rows.length>=2){const b2=(Math.max(...rs.filter(r=>Math.abs(r.top-rows[1])<40).map(r=>r.bottom))+scrollY)/PZ;const k=(vh-top-bot)/(b2-top);if(Math.abs(k-1)>.003){ch=Math.max(440,Math.min(620,ch*k));B.style.setProperty('--chx',ch.toFixed(1)+'px')}}}
+    if(rows.length>=2){const b2=Y(Math.max(...rs.filter(r=>Math.abs(r.top-rows[1])<40).map(r=>r.bottom)));const k=(vh-top-bot)/(b2-top);if(Math.abs(k-1)>.003){ch=Math.max(440,Math.min(620,ch*k));B.style.setProperty('--chx',ch.toFixed(1)+'px')}}}
 }
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{const B=$('#board');if(B&&B.dataset.fit)fitCards()});
 addEventListener('resize',()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)fitCards()});
