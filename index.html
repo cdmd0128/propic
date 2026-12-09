@@ -2497,6 +2497,10 @@ details#foldAll[open]>summary::after{transform:rotate(180deg)}
 /* ===== v59: 관리자가 아니면 관리 도구 버튼 숨김 (v58의 display 지정이 hidden을 덮던 문제) ===== */
 .gonechk[hidden],.selbtn[hidden],#gsRow .gonechk[hidden],#gsRow .selbtn[hidden],.popbar>#gsRow .gonechk[hidden],.popbar>#gsRow .selbtn[hidden]{display:none!important}
 body:not(.is-admin) .popbar>#gsRow{display:none!important}
+
+/* ===== v60: 터치 기기에서 두 번 탭 확대 끄기 ===== */
+html,body{touch-action:manipulation}
+@media (pointer:coarse){*{touch-action:manipulation}}
 </style>
 </head>
 <body>
@@ -3273,7 +3277,7 @@ function render(){
   {const F=$('#float');if(F.dataset.v!==fhtml){const y=F.querySelector('.sheet-b')?.scrollTop||0,same=!!F.dataset.v&&!!fhtml&&F.dataset.k===(ui.theme?'theme':String(ui.table));F.dataset.v=fhtml;F.dataset.k=ui.theme?'theme':String(ui.table);F.innerHTML=fhtml?`<div class="fwin"><div class="fback" data-act="fback"></div>${fhtml}</div>`:'';if(same&&F.querySelector('.sheet-b'))F.querySelector('.sheet-b').scrollTop=y}}
   const M=$('#modal');
   if(M.dataset.v!==html){const y=M.querySelector('.sheet-b')?.scrollTop||0,same=!!M.dataset.v&&!!html;M.dataset.v=html;M.innerHTML=html?`<div class="modal" data-act="mback">${html}</div>`:'';
-    if(same&&M.querySelector('.sheet-b'))M.querySelector('.sheet-b').scrollTop=y;else if(html)M.querySelector('.x')?.focus()}
+    if(same&&M.querySelector('.sheet-b'))M.querySelector('.sheet-b').scrollTop=y;else if(html)M.querySelector('.x')?.focus({preventScroll:true})}
   {const L=[...document.querySelectorAll('#float .thlist,#modal .thlist')];L.forEach((x,i)=>{if(HS[i])x.scrollLeft=HS[i]})}
   fineFilter();sizeSheets();alignPop();
   document.body.style.overflow=html?'hidden':'';document.body.classList.toggle('modal-open',!!html);
@@ -3391,12 +3395,12 @@ document.addEventListener('click',e=>{
   if(a==='selmode'){ui.sel=ui.sel?null:new Set();ui.menu={};render();return}
   else if(a==='selcard'){if(!ui.sel)return;ui.sel.has(id)?ui.sel.delete(id):ui.sel.add(id);const c=b.closest('.card'),on=ui.sel.has(id);c.classList.toggle('picked',on);b.setAttribute('aria-pressed',on);b.querySelector('i').textContent=on?'✓':'';bulkBar();return}
   else if(a==='selall'){const vis=[...document.querySelectorAll('#board .card[data-id]')].map(c=>c.dataset.id);const all=vis.length&&vis.every(x=>ui.sel.has(x));vis.forEach(x=>all?ui.sel.delete(x):ui.sel.add(x));render();return}
-  else if(a==='bulkask'){ui.bulk=b.dataset.k;ui.dmsg=null;render();setTimeout(()=>$('#bulkConfirm')?.focus(),50);return}
+  else if(a==='bulkask'){ui.bulk=b.dataset.k;ui.dmsg=null;render();setTimeout(()=>$('#bulkConfirm')?.focus({preventScroll:true}),50);return}
   else if(a==='bulkdo'){const k=ui.bulk,v=$('#bulkConfirm')?.value||'';
     const list=[...ui.sel].map(mid=>{const pm=S.members.find(x=>x.id===mid);if(!pm)return null;if(k!=='purge')return {id:mid};const t=totals(S,pm),ssn=[];for(let n=1;n<=lastSeason(S);n++){const f=seasonRec(S,pm,n).fine;if(f)ssn.push(`시즌 ${n}: ${f}원`)}return {id:mid,no:t.no,fine:t.fine,seasons:ssn.join(', ')}}).filter(Boolean);
     const done=r=>{ui.bulk=null;ui.sel=new Set();ui.err=r.msg||''};done.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};
     act('bulkMembers',[tok.get(),k,list,v],done);return}
-  if(a==='edit'){ui.edit[id]=true;ui.menu={};delete ui.msg[id];render();document.querySelector(`form.sub[data-id="${id}"] input`)?.focus()}
+  if(a==='edit'){ui.edit[id]=true;ui.menu={};delete ui.msg[id];render();document.querySelector(`form.sub[data-id="${id}"] input`)?.focus({preventScroll:true})}
   else if(a==='cancel'){ui.edit[id]=false;delete ui.draft[id];render()}
   else if(a==='clear'){ui.menu={};delete ui.msg[id];act('clearLink',[tok.get(),id])}
   else if(a==='gactive'){ui.menu={};const m=S.members.find(x=>x.id===id);ui.dmsg=null;ui.dlg={t:'confirm',id,title:'활동 상태로 되살리기',ok:'되살리기',html:`${esc(m.name)} 님의 카드를 활동 상태로 되살리시겠습니까?<br>삭제돼 있던 기간은 휴식으로 처리되어 결석·벌금이 붙지 않으며, <b>${seasonLabel(S.week)}</b>부터 출석이 다시 집계됩니다.`,fn:'restoreMember',args:[id,'active']};render()}
@@ -3404,13 +3408,13 @@ document.addEventListener('click',e=>{
   else if(a==='askpurge'){ui.menu={};const m=S.members.find(x=>x.id===id);ui.dmsg=null;ui.dlg={t:'purge',id};render()}
   else if(a==='dopurge'){const v=$('#purgeName')?.value||'';const done=r=>{ui.dlg=null;ui.err=r.msg||''};done.fail=e=>{ui.dmsg={t:e.message,bad:1};ui.err=''};const pm=S.members.find(x=>x.id===id),t=pm?totals(S,pm):{no:0,fine:0},ssn=[];if(pm)for(let n=1;n<=lastSeason(S);n++){const f=seasonRec(S,pm,n).fine;if(f)ssn.push(`시즌 ${n}: ${f}원`)}act('purgeMember',[tok.get(),id,v,{no:t.no,fine:t.fine,seasons:ssn.join(', ')}],done)}
   else if(a==='menu'){const o=!ui.menu[id];ui.menu={};ui.cdel=null;if(o)ui.menu[id]=true;render()}
-  else if(a==='crename'){ui.crename=id;ui.menu={};render();document.querySelector('form.cren input')?.focus()}
+  else if(a==='crename'){ui.crename=id;ui.menu={};render();document.querySelector('form.cren input')?.focus({preventScroll:true})}
   else if(a==='cask'){ui.cdel=id;render()}
   else if(a==='cdcancel'){ui.cdel=null;render()}
   else if(a==='hs'||a==='ts'){}
   else if(a==='pay'){const m=S.members.find(x=>x.id===id)||(S.purged||[]).find(x=>x.id===id);if(m)act('setPaid',[tok.get(),id,Math.max(0,(m.paid||0)+FINE*Number(b.dataset.d))])}
   else if(a==='hist'){ui.hs=0;ui.hist=id;if(!isPC())ui.table=false;ui.menu={};render()}
-  else if(a==='sopen'){document.body.classList.add('search-open');$('#sfloat').setAttribute('aria-hidden','false');const i=$('#q2');i.value=ui.q;document.querySelector('.sclear').hidden=!ui.q;setTimeout(()=>i.focus(),260);return}
+  else if(a==='sopen'){document.body.classList.add('search-open');$('#sfloat').setAttribute('aria-hidden','false');const i=$('#q2');i.value=ui.q;document.querySelector('.sclear').hidden=!ui.q;setTimeout(()=>i.focus({preventScroll:true}),260);return}
   else if(a==='sclose'){document.body.classList.remove('search-open');$('#sfloat').setAttribute('aria-hidden','true');$('#q2').blur();return}
   else if(a==='qx'){const i=document.getElementById(b.dataset.for);if(i){i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));if(b.dataset.for==='thq')ui.thq='';if(b.dataset.for==='coq')ui.coq=''}return}
   else if(a==='view'){ui.view=b.dataset.v;try{localStorage.setItem('propicView',ui.view)}catch(_){};applyView();return}
@@ -3430,7 +3434,7 @@ document.addEventListener('click',e=>{
   else if(a==='copast'){ui.coPast=!ui.coPast;render()}
   else if(a==='thedit'){ui.thEdit=b.dataset.tid;ui.thDel=null;render()}
   else if(a==='thedno'){ui.thEdit=null;render()}
-  else if(a==='catsug'){ui.catSugOpen=!ui.catSugOpen;render();if(ui.catSugOpen)setTimeout(()=>document.querySelector('.catsugf input')?.focus(),30)}
+  else if(a==='catsug'){ui.catSugOpen=!ui.catSugOpen;render();if(ui.catSugOpen)setTimeout(()=>document.querySelector('.catsugf input')?.focus({preventScroll:true}),30)}
   else if(a==='npack'){act('ackNewPin',[tok.get(),b.dataset.id],r=>{})}
   else if(a==='npcopy'){try{navigator.clipboard.writeText(b.dataset.t);b.textContent='복사됨'}catch(e){}}
   else if(a==='pinno'){act('resolvePinReq',[tok.get(),b.dataset.rid,''],r=>{ui.err=r.msg||''})}
@@ -3469,8 +3473,8 @@ document.addEventListener('click',e=>{
   else if(a==='ask'){ui.confirm=id;render()}
   else if(a==='dcancel'){ui.confirm=null;render()}
   else if(a==='del'){act('deleteMember',[tok.get(),id],resetUi)}
-  else if(a==='rename'){ui.rename=id;ui.pinFor=null;ui.confirm=null;render();document.querySelector('form.ren input')?.focus()}
-  else if(a==='pin'){ui.pinFor=id;ui.rename=null;ui.confirm=null;render();document.querySelector('form.pinf input')?.focus()}
+  else if(a==='rename'){ui.rename=id;ui.pinFor=null;ui.confirm=null;render();document.querySelector('form.ren input')?.focus({preventScroll:true})}
+  else if(a==='pin'){ui.pinFor=id;ui.rename=null;ui.confirm=null;render();document.querySelector('form.pinf input')?.focus({preventScroll:true})}
   else if(a==='rcancel'||a==='pcancel'){ui.rename=null;ui.crename=null;ui.pinFor=null;render()}
   else if(a==='logout'){document.body.classList.remove('drawer-open');tok.set('');resetUi();ui.q='';$('#q').value='';ui.pwMsg=ui.myPinMsg=ui.addMsg='';refresh()}
 });
@@ -3553,6 +3557,8 @@ function spotlight(tid){
     requestAnimationFrame(tick)};
   requestAnimationFrame(tick);
 }
+/* 휴대폰·태블릿: 버튼을 눌러 화면을 다시 그려도 스크롤 위치가 맨 위로 튀지 않게 그대로 유지 */
+{const _render=render;render=function(){const sy=window.scrollY;const r=_render.apply(this,arguments);if(!isPC()){const fix=()=>{if(Math.abs(window.scrollY-sy)>2)window.scrollTo(0,sy)};fix();requestAnimationFrame(fix);setTimeout(fix,40)}return r}}
 function sizeSheets(){
   /* PC: 출석표·벌금·테마 캘린더 창은 내용에 딱 맞는 높이로, 화면 가운데에. 화면보다 길어지면 그때부터 창 안에서 스크롤 */
   if(!isPC())return;
