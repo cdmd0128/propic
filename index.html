@@ -2531,6 +2531,15 @@ html,body{touch-action:manipulation}
 @media (hover:hover) and (pointer:fine){.modetgl:not([hidden]){width:46px!important;height:46px!important}}
 
 html body .modetgl:not([hidden]),html body .modetgl.is-mem:not([hidden]),html body .mtm:not([hidden]),html body .mtm.is-mem:not([hidden]){color:var(--mc)!important}
+
+/* ===== v63: 키보드가 입력칸을 가리지 않게 (휴대폰·태블릿) ===== */
+@media (pointer:coarse){
+  .modal{bottom:var(--kb,0px)!important;height:auto!important;max-height:none!important}
+  body.kb-open .modal .sheet{max-height:calc(var(--vvh,100dvh) - 24px)!important}
+  body.kb-open .sfloat{bottom:calc(var(--kb,0px) + 8px)!important}
+  body.kb-open #manage.side{bottom:calc(var(--kb,0px) + 8px)!important;max-height:calc(var(--vvh,100dvh) - 24px)!important}
+  body.kb-open .fab,body.kb-open .myfab,body.kb-open .thfab,body.kb-open .admfab,body.kb-open .mtm,body.kb-open .gsrow{visibility:hidden!important}
+}
 </style>
 </head>
 <body>
@@ -3589,6 +3598,15 @@ function spotlight(tid){
 }
 /* 휴대폰·태블릿: 버튼을 눌러 화면을 다시 그려도 스크롤 위치가 맨 위로 튀지 않게 그대로 유지 */
 {const _render=render;render=function(){const sy=window.scrollY;const r=_render.apply(this,arguments);if(!isPC()){const fix=()=>{const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]'))return;if(Math.abs(window.scrollY-sy)>2)window.scrollTo(0,sy)};fix();requestAnimationFrame(fix);setTimeout(fix,40)}return r}}
+/* 휴대폰·태블릿: 키보드가 올라와도 입력칸이 가려지지 않게 */
+(()=>{const vv=window.visualViewport;const ED='input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,[contenteditable=true]';
+  const kbH=()=>vv?Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop)):0;
+  const setKb=()=>{const k=kbH();document.documentElement.style.setProperty('--kb',k+'px');document.documentElement.style.setProperty('--vvh',(vv?Math.round(vv.height):window.innerHeight)+'px');document.body&&document.body.classList.toggle('kb-open',k>80)};
+  const reveal=()=>{const el=document.activeElement;if(!el||!el.matches||!el.matches(ED)||isPC())return;const r=el.getBoundingClientRect(),top=vv?vv.offsetTop:0,bot=top+(vv?vv.height:window.innerHeight);if(r.top<top+60||r.bottom>bot-16){el.scrollIntoView({block:'center',inline:'nearest',behavior:'smooth'})}};
+  if(vv){vv.addEventListener('resize',()=>{setKb();setTimeout(reveal,30)});vv.addEventListener('scroll',setKb)}
+  document.addEventListener('focusin',e=>{if(isPC()||!e.target.matches||!e.target.matches(ED))return;setTimeout(()=>{setKb();reveal()},320);setTimeout(()=>{setKb();reveal()},650)});
+  document.addEventListener('focusout',()=>setTimeout(setKb,100));
+})();
 function sizeSheets(){
   /* PC: 출석표·벌금·테마 캘린더 창은 내용에 딱 맞는 높이로, 화면 가운데에. 화면보다 길어지면 그때부터 창 안에서 스크롤 */
   if(!isPC())return;
