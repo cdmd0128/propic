@@ -2493,6 +2493,10 @@ details#foldAll[open]>summary::after{transform:rotate(180deg)}
   /* 로그아웃 버튼: 빨간 배경 */
   #manage .logoutbtn{background:#d93a3a!important;border-color:#d93a3a!important;color:#fff!important}
 }
+
+/* ===== v59: 관리자가 아니면 관리 도구 버튼 숨김 (v58의 display 지정이 hidden을 덮던 문제) ===== */
+.gonechk[hidden],.selbtn[hidden],#gsRow .gonechk[hidden],#gsRow .selbtn[hidden],.popbar>#gsRow .gonechk[hidden],.popbar>#gsRow .selbtn[hidden]{display:none!important}
+body:not(.is-admin) .popbar>#gsRow{display:none!important}
 </style>
 </head>
 <body>
