@@ -2537,7 +2537,8 @@ html body .modetgl:not([hidden]),html body .modetgl.is-mem:not([hidden]),html bo
   .modal{bottom:var(--kb,0px)!important;height:auto!important;max-height:none!important}
   body.kb-open .modal .sheet{max-height:calc(var(--vvh,100dvh) - 24px)!important}
   body.kb-open .sfloat{bottom:calc(var(--kb,0px) + 8px)!important}
-  body.kb-open #manage.side{bottom:calc(var(--kb,0px) + 8px)!important;max-height:calc(var(--vvh,100dvh) - 24px)!important}
+  body.kb-open .sfab{bottom:calc(var(--kb,0px) + 13px)!important}
+  body.kb-open.drawer-open #manage.side{bottom:calc(var(--kb,0px) + 8px)!important;max-height:calc(var(--vvh,100dvh) - 24px)!important}
   body.kb-open .fab,body.kb-open .myfab,body.kb-open .thfab,body.kb-open .admfab,body.kb-open .mtm,body.kb-open .gsrow,body.kb-closing .fab,body.kb-closing .myfab,body.kb-closing .thfab,body.kb-closing .admfab,body.kb-closing .mtm,body.kb-closing .gsrow{visibility:hidden!important;pointer-events:none!important}
 }
 </style>
@@ -3604,14 +3605,16 @@ function spotlight(tid){
   let base=0,wasKb=false,guardT=0,closeAt=0;
   const edFocused=()=>{const a=document.activeElement;return !!(a&&a.matches&&a.matches(ED))};
   const vh=()=>vv?vv.height:window.innerHeight;
-  const kbH=()=>{if(!vv)return 0;const a=Math.round(window.innerHeight-vv.height-vv.offsetTop);const b=base?Math.round(base-vv.height):0;return Math.max(0,a,b)};
+  /* 키보드가 화면 아래를 가린 높이 = 레이아웃 화면 아래끝과 실제 보이는 화면 아래끝의 차이 (주소창이 접히고 펴지는 것은 키보드로 치지 않음) */
+  const kbH=()=>{if(!vv)return 0;return Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop))};
   const guard=()=>{closeAt=Date.now();document.body.classList.add('kb-closing');clearTimeout(guardT);guardT=setTimeout(()=>document.body.classList.remove('kb-closing'),700)};
-  const setKb=()=>{if(!document.body)return;if(!edFocused())base=Math.max(window.innerHeight,Math.round(vh()));
-    const k=kbH(),open=!isPC()&&(edFocused()||k>80);
+  const setKb=()=>{if(!document.body)return;if(!edFocused())base=window.innerHeight;
+    const k=kbH(),open=!isPC()&&edFocused();
     document.documentElement.style.setProperty('--kb',k+'px');document.documentElement.style.setProperty('--vvh',Math.round(vh())+'px');
     /* 입력칸에 초점이 있는데 키보드만 내려간 경우(키보드 내리기 버튼): 초점도 풀어 상태를 맞춤 */
-    if(wasKb&&k<=80&&edFocused()&&!isPC()&&vv&&base&&base-vh()<80){wasKb=false;guard();document.activeElement.blur();return}
-    if(k>80)wasKb=true;
+    const shrink=edFocused()&&base?base-window.innerHeight:0;const up=k>80||shrink>80;
+    if(wasKb&&!up&&edFocused()&&!isPC()){wasKb=false;guard();document.activeElement.blur();return}
+    if(up)wasKb=true;
     if(document.body.classList.contains('kb-open')&&!open)guard();
     document.body.classList.toggle('kb-open',open)};
   const reveal=()=>{const el=document.activeElement;if(!el||!el.matches||!el.matches(ED)||isPC())return;const r=el.getBoundingClientRect(),top=vv?vv.offsetTop:0,bot=top+vh();if(r.top<top+60||r.bottom>bot-16){el.scrollIntoView({block:'center',inline:'nearest',behavior:'smooth'})}};
