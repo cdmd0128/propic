@@ -2797,7 +2797,10 @@ function weeksOf(V,m){
 }
 const isAdmin=()=>!!(S&&S.me&&S.me.role==='admin');
 const MODEK='propicMode';
-function applyMode(){if(!S||!S.me)return;if(S.me.role==='admin'||S.me.realAdmin){S.me.realAdmin=true;let m='';try{m=localStorage.getItem(MODEK)||''}catch(_){}S.me.role=m==='member'?'member':'admin'}}
+/* 브라우저가 예전 화면 파일을 기억하고 있으면(깃허브 페이지는 10분 동안 캐시) 서버 버전과 비교해 한 번 새 파일로 다시 불러옴 */
+const BUILD='69';
+function checkBuild(){try{if(!S||!S.build||S.build===BUILD||!/github\.io$/.test(location.hostname))return;const k='propicReload';if(sessionStorage.getItem(k)===S.build)return;sessionStorage.setItem(k,S.build);location.replace(location.pathname+'?v='+S.build+location.hash)}catch(e){}}
+function applyMode(){checkBuild();if(!S||!S.me)return;if(S.me.role==='admin'||S.me.realAdmin){S.me.realAdmin=true;let m='';try{m=localStorage.getItem(MODEK)||''}catch(_){}S.me.role=m==='member'?'member':'admin'}}
 const canEdit=m=>!!(S&&S.me&&(S.me.role==='admin'||S.me.id===m.id));
 
 function wkChip(w){
